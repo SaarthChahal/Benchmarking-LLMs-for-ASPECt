@@ -1,0 +1,8 @@
+# Keep the original input unchanged; run only timestep zero.
+include regenerated.prm
+
+set Output directory = actual/regenerated
+
+subsection Termination criteria
+  set End step = 0
+end

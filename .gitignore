@@ -1,0 +1,16 @@
+# Local credentials
+key.txt
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Reproduced example output (reference output is tracked)
+/examples/annulus/actual/
+/examples/annulus/*-run.log
+
+# Optional fresh LLM run
+/runs/journal_annulus/

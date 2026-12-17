@@ -1,0 +1,13 @@
+{
+  "source": "source_prm_dataset/files/2d_annulus_visualization__2d_annulus_example.prm (also in the sibling Latest workspace)",
+  "upstream_source": "ASPECT cookbooks/2d_annulus_visualization/2d_annulus_example.prm",
+  "regenerated": "Sibling Latest/runs/roundtrip_annulus_demo/regenerated_prms/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.prm",
+  "model": "qwen/qwen3-32b",
+  "reverse_prompt": "Sibling Latest/runs/roundtrip_annulus_demo/reverse_prompts/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.txt",
+  "note": "Original files copied without edits. Historical summary reported validation timeouts, not success. Expected outputs are from fresh timestep-zero smoke runs, not the incomplete historical output.",
+  "sha256": {
+    "source.prm": "fda8a440f9dbb7bdb69f6e276e4a147238bb7bf66fdcd61cbde488538e9d1f05",
+    "regenerated.prm": "55d123712e6d4f18bc9ba487554cc2a6a652cdb3998442a29917c18669620108",
+    "reverse_prompt.txt": "b3e47b9a3b2f17f1e37cdbd981e5bd66404c3cfc4ee4da6c58cdbb615cfe0f30"
+  }
+}

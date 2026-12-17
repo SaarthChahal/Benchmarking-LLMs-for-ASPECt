@@ -1,0 +1,63 @@
+-----------------------------------------------------------------------------
+--                             This is ASPECT                              --
+-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --
+-----------------------------------------------------------------------------
+--     . version 3.1.0-pre (main, b69d0a4be)
+--     . using deal.II 9.6.0
+--     .       with 32 bit indices
+--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)
+--     . using Trilinos 13.2.0
+--     . using p4est 2.2.0
+--     . using Geodynamic World Builder 1.0.0
+--     . running in DEBUG mode
+--     . running with 1 MPI process
+-----------------------------------------------------------------------------
+
+
+-----------------------------------------------------------------------------
+The output directory <actual/source/> provided in the input file appears not to exist.
+ASPECT will create it for you.
+-----------------------------------------------------------------------------
+
+
+-----------------------------------------------------------------------------
+-- For information on how to cite ASPECT, see:
+--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code
+-----------------------------------------------------------------------------
+Number of active cells: 3,072 (on 5 levels)
+Number of degrees of freedom: 41,280 (25,344+3,264+12,672)
+
+*** Timestep 0:  t=0 years, dt=0 years
+   Solving temperature system... 0 iterations.
+   Solving Stokes system (GMG)... 14+0 iterations.
+
+   Postprocessing:
+     RMS, max velocity:        0.000404 m/year, 0.000679 m/year
+     Writing graphical output: actual/source/solution/solution-00000
+
+Termination requested by criterion: end step
+
+
++----------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start     |      58.7s |            |
+|                                              |            |            |
+| Section                          | no. calls |  wall time | % of total |
++----------------------------------+-----------+------------+------------+
+| Assemble Stokes system rhs       |         1 |       5.1s |       8.7% |
+| Assemble temperature system      |         1 |      9.53s |        16% |
+| Build Stokes preconditioner      |         1 |       1.9s |       3.2% |
+| Build temperature preconditioner |         1 |    0.0186s |         0% |
+| Initialization                   |         1 |      1.41s |       2.4% |
+| Postprocessing                   |         1 |     0.729s |       1.2% |
+| Setup dof systems                |         1 |      2.27s |       3.9% |
+| Setup initial conditions         |         1 |      1.83s |       3.1% |
+| Setup matrices                   |         1 |     0.405s |      0.69% |
+| Solve Stokes system              |         1 |      32.2s |        55% |
+| Solve temperature system         |         1 |    0.0114s |         0% |
++----------------------------------+-----------+------------+------------+
+
+-- Total wallclock time elapsed including restarts: 59s
+-----------------------------------------------------------------------------
+-- For information on how to cite ASPECT, see:
+--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code
+-----------------------------------------------------------------------------

@@ -1,0 +1,5 @@
+# Preserve provenance checksums across Windows/Linux checkouts.
+*.prm -text whitespace=cr-at-eol
+reverse_prompt.txt -text
+# ASPECT writes trailing spaces in statistics; retain the raw reference output.
+expected/** -text -whitespace

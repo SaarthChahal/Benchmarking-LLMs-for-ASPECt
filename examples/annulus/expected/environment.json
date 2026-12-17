@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-12-17T15:43:47.729424+00:00",
+  "aspect_version": "3.1.0-pre (main, b69d0a4be)",
+  "dealii_version": "9.6.0",
+  "build": "DEBUG",
+  "mpi_processes": 1,
+  "docker_image": "geodynamics/aspect@sha256:13194b45ca7b9d8d980380e76fce590ea0ed94ee9c2effb76664799dd464b649",
+  "image_id": "sha256:d7db42f6909c2821ecba143c7540cb5f648519b1c710020a4e5c7a7621d0ab66",
+  "scope": "Initial timestep only; not full-run convergence or physics equivalence.",
+  "cases": {
+    "source": {
+      "command": "aspect smoke-source.prm",
+      "exit_code": 0,
+      "step": 0,
+      "time_years": 0.0,
+      "mesh_cells": 3072,
+      "rms_velocity_m_per_year": 0.000404338862,
+      "max_velocity_m_per_year": 0.000678612275
+    },
+    "regenerated": {
+      "command": "aspect smoke-regenerated.prm",
+      "exit_code": 0,
+      "step": 0,
+      "time_years": 0.0,
+      "mesh_cells": 3072,
+      "rms_velocity_m_per_year": 0.000404338862,
+      "max_velocity_m_per_year": 0.000678612275
+    }
+  }
+}
