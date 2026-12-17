@@ -7,7 +7,10 @@ import re
 from pathlib import Path
 from typing import Any
 
-from run_metrics import execute_pairwise_run_metrics, find_aspect_executable
+if __package__:
+    from .run_metrics import execute_pairwise_run_metrics, find_aspect_executable
+else:
+    from run_metrics import execute_pairwise_run_metrics, find_aspect_executable
 
 
 def load_summary(summary_csv: Path) -> list[dict[str, str]]:
@@ -48,7 +51,7 @@ def safe_slug(value: str) -> str:
 
 
 def _catalog_index() -> dict[str, dict[str, str]]:
-    catalog_path = Path(__file__).resolve().parents[1] / "source_prm_dataset" / "catalog.csv"
+    catalog_path = Path(__file__).resolve().parents[2] / "source_prm_dataset" / "catalog.csv"
     if not catalog_path.exists():
         return {}
     with catalog_path.open("r", encoding="utf-8", newline="") as handle:
@@ -192,7 +195,7 @@ def write_outputs(run_dir: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate an F1 run with ASPECT execution metrics.")
+    parser = argparse.ArgumentParser(description="Evaluate a legacy CSV-summary run with ASPECT execution metrics.")
     parser.add_argument("--run-dir", required=True, help="Path to a pipeline run directory.")
     parser.add_argument("--aspect-executable", default="", help="Path to aspect executable.")
     parser.add_argument("--aspect-timeout-seconds", type=int, default=300)

@@ -1,5 +1,5 @@
 param(
-  [string]$BatchRoot = "C:\Users\chaha\OneDrive\Desktop\4-2\LLM\Semester Project\Latest\runs\aspect_comparison_selected\20260423_112326",
+  [Parameter(Mandatory = $true)][string]$BatchRoot,
   [string]$DockerImage = "geodynamics/aspect:latest",
   [string]$DockerCommand = "docker"
 )

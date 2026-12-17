@@ -6,15 +6,16 @@ import json
 from pathlib import Path
 from typing import Any
 
-from metrics import comprehensive_row_metrics
+if __package__:
+    from .metrics import comprehensive_row_metrics
+else:
+    from metrics import comprehensive_row_metrics
 
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG_CANDIDATES = [
-    ROOT / "Latest" / "source_prm_dataset" / "catalog.csv",
-    ROOT / "Latest" / "source_prm_dataset" / "catalog_full.csv",
-    ROOT / "F1" / "source_prm_dataset" / "catalog.csv",
-    ROOT / "F1" / "source_prm_dataset" / "catalog_full.csv",
+    ROOT / "source_prm_dataset" / "catalog.csv",
+    ROOT / "source_prm_dataset" / "catalog_full.csv",
 ]
 
 
@@ -37,6 +38,8 @@ def load_catalog_rows(path: Path) -> list[dict[str, str]]:
 
 
 def source_variants(path: Path) -> set[str]:
+    # Catalogs from the original study contain Windows paths, also on Linux.
+    path = Path(str(path).replace("\\", "/"))
     variants = {path.name.lower(), path.stem.lower(), str(path).lower()}
     try:
         variants.add(str(path.resolve()).lower())
@@ -94,9 +97,13 @@ def evaluate_run(run_dir: Path) -> list[dict[str, Any]]:
     total = len(summary_rows)
 
     for index, row in enumerate(summary_rows, start=1):
-        source_file = Path(str(row["source_file"]))
-        reverse_prompt_file = Path(str(row["reverse_prompt_file"]))
-        regenerated_file = Path(str(row["regenerated_prm_file"]))
+        def artifact(key: str) -> Path:
+            path = Path(str(row[key]))
+            return path if path.is_absolute() else run_dir / path
+
+        source_file = artifact("source_file")
+        reverse_prompt_file = artifact("reverse_prompt_file")
+        regenerated_file = artifact("regenerated_prm_file")
         model = str(row.get("model", ""))
         metadata = find_metadata(source_file, source_index)
 
@@ -157,8 +164,8 @@ def write_outputs(run_dir: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate a Latest/Pipe.py run with comprehensive metrics.")
-    parser.add_argument("--run-dir", required=True, help="Path to a Latest run directory.")
+    parser = argparse.ArgumentParser(description="Evaluate a Pipe.py JSON-summary run with comprehensive metrics.")
+    parser.add_argument("--run-dir", required=True, help="Run directory containing summary.json.")
     args = parser.parse_args()
 
     run_dir = Path(args.run_dir)

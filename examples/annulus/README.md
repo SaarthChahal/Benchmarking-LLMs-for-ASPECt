@@ -76,5 +76,5 @@ smoke runs. Original inputs and the reverse prompt are preserved byte for byte.
 
 To request a new LLM generation, follow the root README and run
 `python latest/Pipe.py --config examples/annulus/config.json` from the repository
-root. That optional workflow requires an OpenRouter API key and Windows/WSL;
+root. That optional workflow requires an OpenRouter API key and Docker;
 its full-run validation and generated text need not reproduce the smoke output.

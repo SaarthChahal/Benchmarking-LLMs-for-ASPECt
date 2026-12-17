@@ -29,10 +29,10 @@ it is also used as model context.
 ## Generate a new file (optional)
 
 The generation pipeline uses Python 3.10+ and the standard library. Its ASPECT
-validation command currently targets **Windows with WSL and Docker available
-inside WSL**. The supplied smoke example also works with native Docker on Linux.
+validation uses WSL Docker on Windows and native Docker on Linux/macOS by
+default. See [latest/README.md](latest/README.md) for backend selection.
 
-1. Put your OpenRouter API key in a local `latest/key.txt` file (ignored by Git).
+1. Set `OPENROUTER_API_KEY`, or put your key in local `latest/key.txt` (ignored by Git).
 2. From the repository root, run:
 
    ```powershell
@@ -42,9 +42,15 @@ inside WSL**. The supplied smoke example also works with native Docker on Linux.
 3. Inspect `runs/journal_annulus/`: reverse prompts, regenerated parameter files,
    attempt files, validation logs, and `summary.json`.
 
-This example config resolves source and output paths relative to `latest/Pipe.py`
-and matches this repository layout. The older `latest/config*.json` files assume
-a dataset inside `latest/`; adjust those paths before using them here.
+All bundled configs resolve source and output paths relative to `latest/Pipe.py`
+and match this repository layout. Check setup without an API key or paid calls:
+
+```bash
+python latest/Pipe.py --config examples/annulus/config.json --check-config
+```
+
+Generation receives the reverse prompt **and the original source file** as
+reference. This is source-assisted regeneration.
 Generation makes paid API requests. New LLM responses can differ from the saved
 example. The pipeline validates the full generated simulation, which can exceed
 the configured timeout; check validation logs rather than treating a timeout as
@@ -58,11 +64,11 @@ not establish full-run convergence or physical equivalence between an original
 and an LLM-generated model. Runtime and floating-point results depend on the
 ASPECT build and hardware.
 
-The historical comprehensive evaluator under `latest/comprehensive_metrics/`
-imports `novel` and `prm_parser` from a separate `aspect_eval/` directory that is
-not included in this repository. It is not needed for the runnable example;
-the complete metrics workflow requires those original dependencies. Historical
-catalogs and helper scripts also contain machine-specific paths.
+The comprehensive evaluator is self-contained; see its
+[README](latest/comprehensive_metrics/README.md) for commands and input formats.
+Historical catalogs and saved run summaries contain original machine paths;
+update absolute artifact paths when moving old runs. Heuristic metrics do not
+replace ASPECT execution or physical validation.
 
 ASPECT references: [user documentation](https://aspect-documentation.readthedocs.io/en/stable/user/index.html)
 and [upstream source](https://github.com/geodynamics/aspect). The source example

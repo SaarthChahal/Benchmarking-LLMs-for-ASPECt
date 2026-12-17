@@ -3,14 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
-import sys
-
-
-ROOT = Path(__file__).resolve().parents[2]
-ASPECT_EVAL_DIR = ROOT / "aspect_eval"
-sys.path.insert(0, str(ASPECT_EVAL_DIR))
-
-from prm_parser import flatten_params, parse_prm  # type: ignore
+if __package__:
+    from .prm_parser import flatten_params, parse_prm
+else:
+    from prm_parser import flatten_params, parse_prm
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,2 @@
+# Optional poster renderer only; pipeline and metrics use the standard library.
+selenium>=4.11,<5

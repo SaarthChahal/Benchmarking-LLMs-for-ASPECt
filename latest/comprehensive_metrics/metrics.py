@@ -2,25 +2,32 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
-import sys
-
-ROOT = Path(__file__).resolve().parents[2]
-ASPECT_EVAL_DIR = ROOT / "aspect_eval"
-sys.path.insert(0, str(ASPECT_EVAL_DIR))
-
-import novel  # type: ignore
-from prm_parser import flatten_params, get_sections, parse_prm  # type: ignore
-
-from concepts import (
-    as_sorted_list,
-    concept_f1,
-    concept_precision,
-    concept_recall,
-    extract_prm_concepts,
-    extract_reverse_concepts,
-    hallucination_set,
-    omission_set,
-)
+if __package__:
+    from . import novel
+    from .prm_parser import flatten_params, get_sections, parse_prm
+    from .concepts import (
+        as_sorted_list,
+        concept_f1,
+        concept_precision,
+        concept_recall,
+        extract_prm_concepts,
+        extract_reverse_concepts,
+        hallucination_set,
+        omission_set,
+    )
+else:
+    import novel
+    from prm_parser import flatten_params, get_sections, parse_prm
+    from concepts import (
+        as_sorted_list,
+        concept_f1,
+        concept_precision,
+        concept_recall,
+        extract_prm_concepts,
+        extract_reverse_concepts,
+        hallucination_set,
+        omission_set,
+    )
 
 CATEGORY_EXPECTATIONS: dict[str, set[str]] = {
     "Thermal Convection": {"fixed_temperature", "geometry", "material_or_rheology", "temperature_initial_or_formulation"},

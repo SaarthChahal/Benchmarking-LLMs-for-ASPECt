@@ -1,1 +1,1 @@
-"""Prompt-aware and roundtrip-aware metrics for the F1 pipeline."""
+"""Configuration and execution metrics for ASPECT roundtrip experiments."""

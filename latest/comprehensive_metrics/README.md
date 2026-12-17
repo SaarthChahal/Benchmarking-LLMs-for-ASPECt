@@ -1,123 +1,61 @@
-# Comprehensive Metrics
+# Comprehensive metrics
 
-This folder contains the refactored metric stack for the source-PRM roundtrip study.
+The current `Pipe.py` evaluator is self-contained and uses Python 3.10+ with no
+third-party Python dependencies. Run from the repository root:
 
-The comparison target is now:
-
-- source `.prm` -> reverse prompt -> regenerated `.prm`
-
-not the older prompt-first workflow.
-
-## Why This Exists
-
-`aspect_eval/novel.py` is useful, but it only scores the plausibility of a single `.prm`.
-
-For this study we also need to know:
-
-- how faithfully the reverse prompt captures the source `.prm`
-- how much information is lost from source `.prm` to regenerated `.prm`
-- whether category-defining physics survives the roundtrip
-- whether the regenerated model behaves similarly when actually run in ASPECT
-
-## Main Files
-
-- `concepts.py`
-  Extracts concept tags from `.prm` files and reverse prompts.
-
-- `metrics.py`
-  Computes config-level and category-aware roundtrip metrics.
-
-- `evaluate_run.py`
-  Batch evaluator for `summary.csv` that writes `comprehensive_summary.csv/json`.
-
-- `run_metrics.py`
-  Executes ASPECT on baseline and regenerated `.prm` files and compares run behavior.
-
-- `run_evaluate.py`
-  Batch evaluator for simulation metrics that writes `simulation_summary.csv/json`.
-
-## Reduced Config-Level Metrics
-
-The `Latest/` copy is intentionally reduced. The main output is now centered on
-the smallest useful set of headline metrics, while some lists are kept only as
-diagnostics.
-
-### Reverse Prompt Fidelity
-
-- `baseline_to_reverse_f1`
-- `reverse_omissions_vs_baseline`
-- `reverse_hallucinations_vs_baseline`
-
-### Baseline To Regenerated Retention
-
-- `baseline_to_regenerated_f1`
-- `regenerated_omissions_vs_baseline`
-- `regenerated_hallucinations_vs_baseline`
-
-### Structural Retention
-
-- `structural_retention_scs`
-- `structural_error`
-
-### Physics Retention
-
-- `physics_retention_ratio`
-- `physics_baseline_pps`
-- `physics_regenerated_pps`
-- `physics_regenerated_error`
-
-### Category And Source-Hint Alignment
-
-- `regenerated_category_expectation_score`
-- `source_hint_expectation_score`
-- regenerated expectation-missing lists
-- `category_alignment_loss`
-
-### Composite Config Score
-
-- `comprehensive_roundtrip_score`
-
-## Simulation Metric Families
-
-The simulation metric files are still present. They have not yet been reduced in
-this pass.
-
-### Run Success
-
-- `baseline_run_success`
-- `regenerated_run_success`
-- `run_success_rate`
-- `pair_run_success`
-
-### Execution Similarity
-
-- `time_similarity`
-- parsed iteration counts when available
-
-### Output Similarity
-
-- `output_presence_similarity`
-- `statistics_similarity`
-- `trajectory_similarity`
-- `derived_diagnostic_similarity`
-- `field_similarity_score`
-
-### Composite Simulation Score
-
-- `simulation_behavior_score`
-
-## Typical Usage
-
-The pipeline calls these automatically, but the evaluators can also be run directly after a completed run folder exists.
-
-Config-level evaluation:
-
-```powershell
-& C:\Users\mohdw\AppData\Local\Programs\Python\Python313\python.exe F1\comprehensive_metrics\evaluate_run.py --run-dir C:\Users\mohdw\OneDrive\Desktop\geo\F1\runs\source_prm_sanity_2x2
+```bash
+python -m latest.comprehensive_metrics.evaluate_pipe_run --run-dir runs/<run_name>
 ```
 
-Simulation evaluation:
+Direct script invocation also works:
 
-```powershell
-& C:\Users\mohdw\AppData\Local\Programs\Python\Python313\python.exe F1\comprehensive_metrics\run_evaluate.py --run-dir C:\Users\mohdw\OneDrive\Desktop\geo\F1\runs\source_prm_sanity_2x2 --aspect-executable C:\Users\mohdw\OneDrive\Desktop\geo\F1\aspect_docker_runner.cmd
+```bash
+python latest/comprehensive_metrics/evaluate_pipe_run.py --run-dir runs/<run_name>
 ```
+
+The run must contain `summary.json`, a list of rows with `source_file`,
+`reverse_prompt_file`, `regenerated_prm_file`, and optionally `model`,
+`parse_valid`, and `attempts_used`. Artifact paths may be absolute (as written
+by the current pipeline), or relative to the run directory. After moving a run
+between machines, update absolute artifact paths or convert them to relative
+paths. Catalog metadata comes from root `source_prm_dataset/catalog*.csv`;
+historical Windows paths are matched by filename across platforms.
+
+Outputs are `comprehensive_summary.json`, `comprehensive_summary.csv`, and
+`comprehensive_aggregate.json` in the run directory. The headline values are:
+
+| Metric | Meaning |
+| --- | --- |
+| `param_omission` | Fraction of baseline parameter keys absent from regeneration |
+| `hallucination` | Fraction of regenerated parameter keys absent from baseline |
+| `structural_retention` | Mean of section-set and parameter-key Jaccard similarity |
+| `category_alignment_loss` | Fraction of expected category concepts not detected |
+| `physics_retention` | Ratio of smaller to larger absolute heuristic PPS score |
+| `pps_delta` | Regenerated PPS minus baseline PPS |
+
+See [new_metrics.md](../new_metrics.md) for formulas. The current headline
+summary does not score reverse-prompt fidelity, although utility functions
+remain available in `metrics.py`. It compares structure using parameter keys,
+not equality of all numerical parameter values. PPS and category concept rules
+are heuristics; they do not prove physical validity or simulation equivalence.
+
+`prm_parser.py` and `novel.py` are the original local study implementations
+previously imported from the sibling `aspect_eval/` project. The PPS formulas
+are retained; only import wiring is changed. The parser is permissive and
+does not expand `include` directives; evaluate complete input files, not the
+smoke wrappers. Use ASPECT execution to establish actual validity. The legacy
+`parse_valid` value is copied from the run summary, not inferred by this parser.
+
+`evaluate_run.py` and `run_evaluate.py` support the older **CSV summary** format,
+not the JSON summary written by `Pipe.py`. `run_evaluate.py` additionally needs
+an ASPECT executable or wrapper via `--aspect-executable` (or
+`ASPECT_EXECUTABLE`). Historical catalogs contain absolute paths: adjust artifact
+paths before using moved legacy runs. These tools do not execute automatically
+as part of `Pipe.py`.
+
+The statistics reader now uses ASPECT's numbered comment headers and retains
+the initial data row even when its final column is a visualization filename.
+This corrects older behavior that could mistake that row for a header. Existing
+historical result tables are preserved and have not been recomputed.
+
+Tests: `python -m unittest discover -s tests -v` from repository root.

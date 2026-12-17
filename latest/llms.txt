@@ -3,8 +3,9 @@
 This documentation bundle supports generation, repair, and reverse-engineering
 of ASPECT `.prm` files.
 
-Target version: ASPECT stable docs plus repository examples. Replace this line
-with the exact ASPECT version you validate against.
+Validation reference: ASPECT 3.1.0-pre (commit b69d0a4be), using the Docker
+image digest pinned in config*.json. Documentation links refer to stable docs;
+check parameter compatibility against the validation build.
 
 Primary sources:
 

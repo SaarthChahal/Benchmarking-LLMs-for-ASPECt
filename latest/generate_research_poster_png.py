@@ -8,7 +8,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
 
-BASE = Path(r"C:\Users\mohdw\OneDrive\Desktop\geo\Latest")
+BASE = Path(__file__).resolve().parent
 HTML = BASE / "research_poster.html"
 OUT = BASE / "research_poster.png"
 
@@ -18,7 +18,6 @@ def main() -> None:
         raise FileNotFoundError(f"Missing poster HTML: {HTML}")
 
     opts = Options()
-    opts.binary_location = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
     opts.add_argument("--headless=new")
     opts.add_argument("--disable-gpu")
     opts.add_argument("--hide-scrollbars")

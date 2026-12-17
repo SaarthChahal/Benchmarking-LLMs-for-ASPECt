@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import shlex
 import subprocess
 import time
 from pathlib import Path
@@ -144,11 +145,19 @@ def _read_statistics(path: Path | None) -> dict[str, Any]:
             headers = list(reader.fieldnames or [])
             rows = [dict(row) for row in reader]
     else:
-        split_lines = [re.split(r"\s+", line) for line in data_lines]
+        split_lines = [shlex.split(line) for line in data_lines]
         if not split_lines:
             return {"path": str(path), "headers": [], "rows": [], "final_row": {}, "series": {}}
         maybe_header = split_lines[0]
-        if any(not _looks_numeric(token) for token in maybe_header):
+        numbered_headers = {}
+        for line in lines:
+            match = re.match(r"^#\s*(\d+)\s*:\s*(.+)$", line)
+            if match:
+                numbered_headers[int(match.group(1))] = match.group(2)
+        if numbered_headers:
+            headers = [numbered_headers.get(idx + 1, f"col_{idx}") for idx in range(len(maybe_header))]
+            body = split_lines
+        elif not _looks_numeric(maybe_header[0]):
             headers = maybe_header
             body = split_lines[1:]
         else:
@@ -245,8 +254,8 @@ def run_aspect_case(
     except subprocess.TimeoutExpired as exc:
         timed_out = True
         return_code = None
-        stdout = exc.stdout or ""
-        stderr = exc.stderr or ""
+        stdout = exc.stdout.decode("utf-8", errors="replace") if isinstance(exc.stdout, bytes) else exc.stdout or ""
+        stderr = exc.stderr.decode("utf-8", errors="replace") if isinstance(exc.stderr, bytes) else exc.stderr or ""
     end = time.perf_counter()
 
     stdout_path.write_text(stdout, encoding="utf-8", errors="replace")
@@ -300,7 +309,8 @@ CANONICAL_STAT_ALIASES: dict[str, tuple[str, ...]] = {
 def _canonicalize_stats(stats: dict[str, Any]) -> dict[str, list[float]]:
     series = stats.get("series", {})
     canonical: dict[str, list[float]] = {}
-    normalized_map = {_normalize_name(k): v for k, v in series.items()}
+    # ASPECT includes units in numbered column headers, e.g. RMS velocity (m/year).
+    normalized_map = {_normalize_name(re.sub(r"\s*\([^)]*\)", "", k)): v for k, v in series.items()}
     for target, aliases in CANONICAL_STAT_ALIASES.items():
         for alias in aliases:
             if alias in normalized_map:

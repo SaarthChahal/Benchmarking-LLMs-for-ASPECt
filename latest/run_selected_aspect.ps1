@@ -6,7 +6,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$workspace = Split-Path -Parent $MyInvocation.MyCommand.Path
+$workspace = Split-Path -Parent $PSScriptRoot
 $inputDir = Join-Path $workspace "source_prm_dataset\files"
 $runRoot = Join-Path $workspace "runs\aspect_selected"
 

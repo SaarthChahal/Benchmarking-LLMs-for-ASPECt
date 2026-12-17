@@ -7,8 +7,12 @@ import re
 from pathlib import Path
 from typing import Any
 
-from metrics import comprehensive_row_metrics
-from run_metrics import find_aspect_executable
+if __package__:
+    from .metrics import comprehensive_row_metrics
+    from .run_metrics import find_aspect_executable
+else:
+    from metrics import comprehensive_row_metrics
+    from run_metrics import find_aspect_executable
 
 
 def load_summary(summary_csv: Path) -> list[dict[str, str]]:
@@ -49,7 +53,7 @@ def safe_slug(value: str) -> str:
 
 
 def _catalog_index() -> dict[str, dict[str, str]]:
-    catalog_path = Path(__file__).resolve().parents[1] / "source_prm_dataset" / "catalog.csv"
+    catalog_path = Path(__file__).resolve().parents[2] / "source_prm_dataset" / "catalog.csv"
     if not catalog_path.exists():
         return {}
     with catalog_path.open("r", encoding="utf-8", newline="") as handle:
@@ -175,7 +179,10 @@ def attach_simulation_metrics(run_dir: Path, rows: list[dict[str, Any]], config:
     aspect_executable = find_aspect_executable(config)
     if not aspect_executable:
         return rows
-    from run_evaluate import evaluate_simulation_run
+    if __package__:
+        from .run_evaluate import evaluate_simulation_run
+    else:
+        from run_evaluate import evaluate_simulation_run
 
     sim_rows = evaluate_simulation_run(run_dir, config)
     sim_index = {(row["prompt_id"], row["reverse_model"], row["regeneration_model"]): row for row in sim_rows}
@@ -203,7 +210,7 @@ def write_outputs(run_dir: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate an F1 run with comprehensive source-prm metrics.")
+    parser = argparse.ArgumentParser(description="Evaluate a legacy CSV-summary run with comprehensive source-prm metrics.")
     parser.add_argument("--run-dir", required=True, help="Path to a pipeline run directory.")
     args = parser.parse_args()
     run_dir = Path(args.run_dir)

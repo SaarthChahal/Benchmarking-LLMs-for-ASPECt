@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$workspace = Split-Path -Parent $MyInvocation.MyCommand.Path
+$workspace = Split-Path -Parent $PSScriptRoot
 $sourceDir = Join-Path $workspace "source_prm_dataset\files"
 $regeneratedDir = Join-Path $workspace "runs\roundtrip_97prms_7models\regenerated_prms"
 $runRoot = Join-Path $workspace ("runs\aspect_comparison_selected\" + $RunId)

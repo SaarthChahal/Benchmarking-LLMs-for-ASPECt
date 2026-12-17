@@ -14,3 +14,10 @@ __pycache__/
 
 # Optional fresh LLM run
 /runs/journal_annulus/
+
+# New experiment runs and local environments
+/runs/roundtrip_*/
+/runs/aspect_*/
+/latest/runs/
+.venv/
+venv/

@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
+import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -172,7 +174,11 @@ def load_config(path: Path) -> dict[str, Any]:
 
 
 def load_key(path: Path) -> str:
-    key = read_text(path).strip()
+    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if not key:
+        if not path.is_file():
+            raise ValueError(f"Set OPENROUTER_API_KEY or create a local key file at {path}.")
+        key = read_text(path).strip()
     if not key or "PLACE" in key.upper():
         raise ValueError(
             f"Set a real OpenRouter API key in {path}. The current file is still a placeholder."
@@ -189,6 +195,13 @@ def gather_context_files(root: Path, config: dict[str, Any]) -> list[Path]:
         if candidate.is_file() and candidate not in seen:
             files.append(candidate)
             seen.add(candidate)
+
+    # A configured allowlist is complete; do not send unrelated local files.
+    if include_paths:
+        missing = [str(path) for path in include_paths if not path.is_file()]
+        if missing:
+            raise ValueError(f"Missing context files: {', '.join(missing)}")
+        return files
 
     for extension in config.get("context_extensions", [".md", ".txt"]):
         for candidate in sorted(root.rglob(f"*{extension}")):
@@ -331,20 +344,14 @@ def windows_path_to_wsl(path: Path) -> str:
     return f"/mnt/{drive}{tail}"
 
 
-def build_validation_command(workspace_dir: Path, filename: str, image: str) -> list[str]:
-    mount = f"{windows_path_to_wsl(workspace_dir)}:/workspace"
-    return [
-        "wsl",
-        "docker",
-        "run",
-        "--rm",
-        "-v",
-        mount,
-        image,
-        "bash",
-        "-lc",
-        f'cd /workspace && aspect "{filename}"',
-    ]
+def build_validation_command(workspace_dir: Path, filename: str, image: str, backend: str = "auto") -> list[str]:
+    if backend == "auto":
+        backend = "wsl" if sys.platform == "win32" else "docker"
+    if backend not in {"wsl", "docker"}:
+        raise ValueError("validation_backend must be auto, wsl, or docker")
+    directory = windows_path_to_wsl(workspace_dir) if backend == "wsl" else str(workspace_dir.resolve())
+    prefix = ["wsl", "docker"] if backend == "wsl" else ["docker"]
+    return prefix + ["run", "--rm", "-v", f"{directory}:/workspace", "-w", "/workspace", image, "aspect", filename]
 
 
 def validate_with_aspect(
@@ -353,8 +360,11 @@ def validate_with_aspect(
     attempt_number: int,
     image: str,
     timeout_seconds: int,
+    backend: str = "auto",
 ) -> ValidationResult:
-    command = build_validation_command(workspace_dir, filename, image)
+    command = build_validation_command(workspace_dir, filename, image, backend)
+    container_name = f"aspect-validation-{uuid.uuid4().hex}"
+    command[command.index("--rm") + 1:command.index("--rm") + 1] = ["--name", container_name]
     try:
         completed = subprocess.run(
             command,
@@ -372,12 +382,23 @@ def validate_with_aspect(
             command=command,
         )
     except subprocess.TimeoutExpired as exc:
+        def as_text(value: str | bytes | None) -> str:
+            return value.decode("utf-8", errors="replace") if isinstance(value, bytes) else value or ""
+
+        cleanup_error = ""
+        try:
+            cleanup_command = command[:command.index("run")] + ["rm", "-f", container_name]
+            cleanup = subprocess.run(cleanup_command, capture_output=True, text=True, timeout=15, check=False)
+            if cleanup.returncode and "No such container" not in cleanup.stderr:
+                cleanup_error = f"\nContainer cleanup failed: {cleanup.stderr}"
+        except (OSError, subprocess.TimeoutExpired) as cleanup_exc:
+            cleanup_error = f"\nContainer cleanup failed for {container_name}: {cleanup_exc}"
         return ValidationResult(
             success=False,
             attempt_number=attempt_number,
             returncode=None,
-            stdout=exc.stdout or "",
-            stderr=(exc.stderr or "") + "\nValidation timed out.",
+            stdout=as_text(exc.stdout),
+            stderr=as_text(exc.stderr) + "\nValidation timed out." + cleanup_error,
             command=command,
         )
 
@@ -432,6 +453,7 @@ def load_summary_index(path: Path) -> dict[tuple[str, str], dict[str, Any]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="ASPECT roundtrip prompt-generation pipeline.")
+    parser.add_argument("--check-config", action="store_true", help="Check source and context paths without an API key, Docker, or API calls.")
     parser.add_argument(
         "--config",
         default="config.json",
@@ -445,27 +467,28 @@ def main() -> int:
         config_path = root / config_path
 
     config = load_config(config_path)
+    source_files = select_source_files(root, config)
+    if not source_files:
+        raise ValueError("No source .prm files were selected. Paths are relative to latest/Pipe.py.")
+    context_bundle = build_context_bundle(root, config)
+    if not context_bundle:
+        raise ValueError("Context bundle is empty.")
+    if not config.get("models"):
+        raise ValueError("Config must define at least one model.")
+    if args.check_config:
+        print(f"Config OK: {len(source_files)} source file(s), {len(config['models'])} model(s), {len(context_bundle)} context characters.")
+        return 0
     key_path = Path(config.get("key_file", "key.txt"))
     if not key_path.is_absolute():
         key_path = root / key_path
     api_key = load_key(key_path)
 
     models = list(config.get("models", []))
-    if not models:
-        raise ValueError("Config must define at least one model.")
-
-    source_files = select_source_files(root, config)
-    if not source_files:
-        raise ValueError("No source .prm files were selected.")
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     run_name = config.get("run_name", f"roundtrip_{timestamp}")
     run_root = root / config.get("output_dir", "runs") / safe_slug(run_name)
     paths = ensure_run_dirs(run_root)
-
-    context_bundle = build_context_bundle(root, config)
-    if not context_bundle:
-        raise ValueError("Context bundle is empty. Check the Latest folder contents.")
 
     client = OpenRouterClient(
         api_key=api_key,
@@ -590,6 +613,7 @@ def main() -> int:
                     attempt_number=attempt_number,
                     image=validation_image,
                     timeout_seconds=validation_timeout_seconds,
+                    backend=str(config.get("validation_backend", "auto")),
                 )
                 last_validation = validation
                 append_log(

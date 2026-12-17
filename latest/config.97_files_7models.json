@@ -10,16 +10,16 @@
     "deepseek/deepseek-v3.2",
     "qwen/qwen3-32b"
   ],
-  "source_dir": "source_prm_dataset/files",
+  "source_dir": "../source_prm_dataset/files",
   "source_glob": "*.prm",
   "max_files": 97,
-  "output_dir": "runs",
+  "output_dir": "../runs",
   "temperature": 0.2,
   "timeout_seconds": 180,
   "max_attempts": 3,
   "retry_delay_seconds": 3.0,
   "request_delay_seconds": 1.0,
-  "validation_image": "geodynamics/aspect:latest",
+  "validation_image": "geodynamics/aspect@sha256:13194b45ca7b9d8d980380e76fce590ea0ed94ee9c2effb76664799dd464b649",
   "validation_timeout_seconds": 180,
   "max_validation_retries": 3,
   "context_extensions": [
@@ -46,5 +46,6 @@
     "examples/tests-index.md",
     "examples/roundtrip-index.md"
   ],
-  "context_max_chars": 120000
+  "context_max_chars": 120000,
+  "validation_backend": "auto"
 }
