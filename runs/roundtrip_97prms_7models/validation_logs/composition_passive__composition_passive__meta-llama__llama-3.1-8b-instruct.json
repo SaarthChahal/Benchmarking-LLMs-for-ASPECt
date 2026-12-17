@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-14T03:21:55+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 1,024 (on 6 levels)\nNumber of degrees of freedom: 22,214 (8,450+1,089+4,225+4,225+4,225)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving C_1 system ... 0 iterations.\n   Solving C_2 system ... 0 iterations.\n   Solving Stokes system (GMG)... 10+0 iterations.\n\n   Postprocessing:\n     Writing graphical output:  output/solution/solution-00000\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: 0/1/0.3854 // 0/1/0.3854\n\n*** Timestep 1:  t=0.015625 years, dt=0.015625 years\n   Solving temperature system... 13 iterations.\n   Solving C_1 system ... 9 iterations.\n   Solving C_2 system ... 11 iterations.\n   Solving Stokes system (GMG)... 13+0 iterations.\n\n   Postprocessing:\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: -0.04638/1.006/0.3854 // -0.04442/1.011/0.3854\n\n*** Timestep 2:  t=0.015638 years, dt=1.30072e-05 years\n   Solving temperature system... 22 iterations.\n   Solving C_1 system ... 24 iterations.\n   Solving C_2 system ... 23 iterations.\n   Solving Stokes system (GMG)... 13+0 iterations.\n\n   Postprocessing:\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: -0.04719/1.041/0.3854 // -0.05326/1.03/0.3854\n\n*** Timestep 3:  t=0.0156416 years, dt=3.61853e-06 years\n   Solving temperature system... 21 iterations.\n   Solving C_1 system ... 21 iterations.\n   Solving C_2 system ... 20 iterations.\n   Solving Stokes system (GMG)... 13+0 iterations.\n\n   Postprocessing:\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: -0.03924/1.028/0.3854 // -0.05406/1.025/0.3854\n\n*** Timestep 4:  t=0.0156437 years, dt=2.10591e-06 years\n   Solving temperature system... 19 iterations.\n   Solving C_1 system ... 19 iterations.\n   Solving C_2 system ... 18 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-14T03:25:07+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 1,024 (on 6 levels)\nNumber of degrees of freedom: 22,214 (8,450+1,089+4,225+4,225+4,225)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving C_1 system ... 0 iterations.\n   Solving C_2 system ... 0 iterations.\n   Solving Stokes system (GMG)... 10+0 iterations.\n\n   Postprocessing:\n     Writing graphical output:  output/solution/solution-00000\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: 0/1/0.3854 // 0/1/0.3854\n\n*** Timestep 1:  t=0.015625 years, dt=0.015625 years\n   Solving temperature system... 13 iterations.\n   Solving C_1 system ... 9 iterations.\n   Solving C_2 system ... 11 iterations.\n   Solving Stokes system (GMG)... 13+0 iterations.\n\n   Postprocessing:\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: -0.04638/1.006/0.3854 // -0.04442/1.011/0.3854\n\n*** Timestep 2:  t=0.015638 years, dt=1.30072e-05 years\n   Solving temperature system... 22 iterations.\n   Solving C_1 system ... 24 iterations.\n   Solving C_2 system ... 23 iterations.\n   Solving Stokes system (GMG)... 13+0 iterations.\n\n   Postprocessing:\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: -0.04719/1.041/0.3854 // -0.05326/1.03/0.3854\n\n*** Timestep 3:  t=0.0156416 years, dt=3.61853e-06 years\n   Solving temperature system... 21 iterations.\n   Solving C_1 system ... 21 iterations.\n   Solving C_2 system ... 20 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-14T03:28:21+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 1,024 (on 6 levels)\nNumber of degrees of freedom: 22,214 (8,450+1,089+4,225+4,225+4,225)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving C_1 system ... 0 iterations.\n   Solving C_2 system ... 0 iterations.\n   Solving Stokes system (GMG)... 10+0 iterations.\n\n   Postprocessing:\n     Writing graphical output:  output/solution/solution-00000\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: 0/1/0.3854 // 0/1/0.3854\n\n*** Timestep 1:  t=0.015625 years, dt=0.015625 years\n   Solving temperature system... 13 iterations.\n   Solving C_1 system ... 9 iterations.\n   Solving C_2 system ... 11 iterations.\n   Solving Stokes system (GMG)... 13+0 iterations.\n\n   Postprocessing:\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: -0.04638/1.006/0.3854 // -0.04442/1.011/0.3854\n\n*** Timestep 2:  t=0.015638 years, dt=1.30072e-05 years\n   Solving temperature system... 22 iterations.\n   Solving C_1 system ... 24 iterations.\n   Solving C_2 system ... 23 iterations.\n   Solving Stokes system (GMG)... 13+0 iterations.\n\n   Postprocessing:\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: -0.04719/1.041/0.3854 // -0.05326/1.03/0.3854\n\n*** Timestep 3:  t=0.0156416 years, dt=3.61853e-06 years\n   Solving temperature system... 21 iterations.\n   Solving C_1 system ... 21 iterations.\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-14T03:31:32+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 1,024 (on 6 levels)\nNumber of degrees of freedom: 22,214 (8,450+1,089+4,225+4,225+4,225)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving C_1 system ... 0 iterations.\n   Solving C_2 system ... 0 iterations.\n   Solving Stokes system (GMG)... 10+0 iterations.\n\n   Postprocessing:\n     Writing graphical output:  output/solution/solution-00000\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: 0/1/0.3854 // 0/1/0.3854\n\n*** Timestep 1:  t=0.015625 years, dt=0.015625 years\n   Solving temperature system... 13 iterations.\n   Solving C_1 system ... 9 iterations.\n   Solving C_2 system ... 11 iterations.\n   Solving Stokes system (GMG)... 13+0 iterations.\n\n   Postprocessing:\n     Temperature min/avg/max:   0 K, 0.5 K, 1 K\n     Compositions min/max/mass: -0.04638/1.006/0.3854 // -0.04442/1.011/0.3854\n\n*** Timestep 2:  t=0.015638 years, dt=1.30072e-05 years\n   Solving temperature system... 22 iterations.\n   Solving C_1 system ... 24 iterations.\n   Solving C_2 system ... 23 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\composition_passive__composition_passive__meta-llama__llama-3.1-8b-instruct.prm"
+  }
+]

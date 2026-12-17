@@ -1,0 +1,42 @@
+Here's a concise prompt to regenerate this 2D thermal convection box model:
+
+Generate an ASPECT parameter file for a 2D thermal convection benchmark in a square box domain. Use the following specifications:
+
+Geometry:
+- 2D Cartesian box
+- X and Y extents of 1
+- Heated from bottom, cooled from top
+
+Physics:
+- Boussinesq approximation
+- Vertical gravity with magnitude 1e4
+- Simple material model with constant material properties
+- Linear temperature initial condition with small sinusoidal perturbation
+- Tangential velocity boundaries on all sides
+
+Numerical Setup:
+- Global mesh refinement of 4 levels
+- End time of 0.5 years
+- No adaptive refinement
+
+Boundary Conditions:
+- Bottom temperature: 1
+- Top temperature: 0
+- Left and right temperatures: 0
+- Tangential velocity on all boundaries
+
+Postprocessing:
+- Velocity and temperature statistics
+- Heat flux statistics
+- Visualization output every 0.01 time units
+
+Material Properties:
+- Reference density: 1
+- Reference specific heat: 1
+- Reference temperature: 0
+- Thermal conductivity: 1
+- Thermal expansion coefficient: 1
+- Viscosity: 1
+
+Solver:
+- Temperature solver tolerance of 1e-10

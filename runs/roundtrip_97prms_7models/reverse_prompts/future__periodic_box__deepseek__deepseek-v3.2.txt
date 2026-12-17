@@ -1,0 +1,21 @@
+Generate a 2D periodic box convection model in ASPECT with the following specifications:
+
+**Geometry:** A 2D box geometry (`box`) with periodic boundaries in the x-direction. Domain extents: x = 1e6 m, y = 5e5 m, z = 5e5 m (2D, so z is nominal). Set `X periodic = true`.
+
+**Formulation:** Use a single Advection, single Stokes nonlinear solver scheme. Remove the nullspace via `net x translation` due to periodicity. Discretization uses polynomial degree 2 for both Stokes velocity and temperature, with locally conservative discretization disabled. Stabilization parameters: alpha = 2, beta = 0.078, cR = 0.5.
+
+**Material Model:** Simple material model with constant properties: reference density = 3300 kg/m³, reference specific heat = 1250 J/(kg·K), reference temperature = 0 K, thermal conductivity = 4.7 W/(m·K), thermal expansion coefficient = 4e-5 1/K, viscosity = 1e20 Pa·s.
+
+**Boundary Conditions:**
+- Temperature: Fixed temperatures on top (0 K) and bottom (1000 K) boundaries using the `box` model.
+- Velocity: Tangential velocity allowed on top and bottom boundaries; no prescribed velocity.
+
+**Initial Conditions:** Initial temperature defined by a function in Cartesian coordinates (x,y). The function sets two circular regions: one centered at (1e5, 4e5) with radius 5e4 m and another at (3e5, 2e5) with radius 1e5 m to 800 K; elsewhere 0 K.
+
+**Gravity:** Vertical gravity model with constant magnitude 10 m/s².
+
+**Mesh Refinement:** Initial global refinement level 6, plus 2 initial adaptive refinement steps. Use `thermal energy density` strategy with refinement fraction 0.3 and coarsening fraction 0.03. Refine mesh every 10 time steps.
+
+**Solver and Run Parameters:** CFL number = 1.0. End time = 1e9 years (using years instead of seconds). Adiabatic surface temperature = 0 K, surface pressure = 0 Pa, pressure normalization disabled.
+
+**Postprocessing and Output:** Visualization postprocessor outputting in VTU format, with graphical output every 1e3 years. Output directory: `output-periodic_box`.

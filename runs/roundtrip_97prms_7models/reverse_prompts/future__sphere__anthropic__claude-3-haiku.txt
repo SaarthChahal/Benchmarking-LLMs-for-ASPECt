@@ -1,0 +1,9 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the given ASPECT model:
+
+This is a 2D spherical shell convection model. The domain has a radius of 1,250,000 meters. The material model is a simple linear viscous model with a thermal expansion coefficient of 4e-5 and a reference viscosity of 1e20 Pa-s. 
+
+The boundary conditions include a fixed temperature of 0 degrees Celsius at the top surface, and a no-slip (tangential velocity only) condition at the top boundary. The initial temperature field has a hot anomaly in the center with a temperature of 100 degrees Celsius, surrounded by a cooler background of 0 degrees Celsius.
+
+Gravity is modeled as a radially-linear field, with a magnitude of 0 at the bottom and 4.5 m/s^2 at the surface. The model is run for 500 million years, with an initial global mesh refinement of 5 and an initial adaptive refinement of 2, using a temperature-based refinement strategy.
+
+Postprocessing includes visualization output in VTU format every 1 million years, as well as statistics on velocity, temperature, and heat flux.

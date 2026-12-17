@@ -1,0 +1,7 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided .prm file:
+
+This model simulates 3D convection in a spherical shell geometry representing the Earth's mantle. The domain has an inner radius of 3481 km and an outer radius of 6371 km. The temperature is prescribed as constant at 2000 K on the bottom boundary and 1000 K on the top boundary. Gravity is radially constant at 10 m/s^2. The initial temperature condition is a harmonic perturbation with lateral wave numbers 4 and 2, and a magnitude of 500 K around a reference temperature of 1600 K. 
+
+The material model is the simple model with a reference density of 3300 kg/m^3, viscosity of 1e21 Pa-s, thermal expansion of 3e-5 1/K, reference temperature of 1600 K, thermal conductivity of 4.125 W/m/K, and reference specific heat of 1250 J/kg/K. 
+
+The mesh is initially globally refined 2 times. Free-slip boundary conditions are applied on the top and bottom boundaries. The model is run for 0 years of simulation time, and output includes velocity statistics, dynamic topography, basic statistics, and geoid anomaly.

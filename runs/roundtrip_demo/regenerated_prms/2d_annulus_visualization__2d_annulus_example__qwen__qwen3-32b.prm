@@ -1,0 +1,65 @@
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = spherical shell
+  subsection Spherical shell
+    set Inner radius = 3481000
+    set Outer radius = 6371000
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple
+    set Viscosity = 1e23
+    set Density = 4000
+    set Thermal expansion coefficient = 3e-5
+    set Specific heat = 1250
+    set Thermal conductivity = 3
+  end
+end
+
+subsection Gravity model
+  set Model name = radial
+  subsection Radial
+    set Gravity = 10
+  end
+end
+
+subsection Boundary temperature model
+  set Model name = fixed values
+  set Boundary indicators = inner, outer
+  subsection Fixed values
+    set Temperatures = 2000, 0
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function = 1600 + 10*sin(10*phi)
+    set Coordinate system = spherical
+  end
+end
+
+subsection Termination criteria
+  set End time = 100
+  set Maximum number of time steps = 100
+  set Time step = 1
+end
+
+subsection Output
+  set Output directory = output
+  set Interval in seconds = 5
+  set Time units = years
+end
+
+subsection Boundary velocity model
+  set Model name = no-slip tangential
+end
+
+subsection Solver parameters
+  subsection Stokes
+    set Surface pressure normalization = true
+  end
+end

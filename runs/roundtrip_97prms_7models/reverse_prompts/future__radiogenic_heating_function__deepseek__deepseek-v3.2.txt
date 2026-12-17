@@ -1,0 +1,42 @@
+Generate a 2D ASPECT model in a square box domain (1000 km x 1000 km) with a simple material model and a time-dependent radiogenic heating function. The model simulates a cooling scenario with prescribed downward flow and insulating side boundaries.
+
+**Geometry and Dimension:**  
+- 2D Cartesian box geometry (`Model name = box`).  
+- Extents: X = 1,000,000 m, Y = 1,000,000 m.
+
+**Formulation and Major Physics:**  
+- Radiogenic heating only, using a `Heating model` with `List of model names = function`.  
+- Heating function: `if(t<2e6, x / length, 0.0)` in `Function` subsection, where `length=1000000`, variable names `x,y,t`. This provides spatially and temporally varying internal heating, turning off after 2 million years.  
+- Gravity: vertical constant gravity with magnitude 10.0 (`Model name = vertical`).  
+- No thermal expansion, constant viscosity, zero thermal conductivity, and no temperature-dependent viscosity (thermal viscosity exponent = 0).  
+- Material properties: reference density = 3400 kg/m³, reference specific heat = 1000 J/(kg·K), reference temperature = 1000 K, viscosity = 1e21 Pa·s.
+
+**Boundary Conditions:**  
+- Temperature: Fixed temperature only at top boundary (`top`) at 1000 K; other boundaries are insulating.  
+- Velocity: Prescribed downward velocity (`0;-1`) on top and bottom boundaries (`bottom:function, top:function`). Free-slip (tangential velocity) on left and right sides (`left, right`).  
+- Use `Prescribed velocity boundary indicators` and `Tangential velocity boundary indicators` accordingly.
+
+**Initial Conditions:**  
+- Uniform initial temperature of 1000 K (`Model name = function`).
+
+**Mesh Refinement:**  
+- Initial global refinement = 6.  
+- No adaptive refinement (`Initial adaptive refinement = 0`).  
+- No mesh refinement during simulation (`Time steps between mesh refinement = 0`).
+
+**Postprocessing and Output:**  
+- Output directory: `output-radiogenic_heating_function`.  
+- Visualization postprocessor outputs VTU files every 1e4 years (`Time between graphical output = 1e4`).  
+- Output variables include material properties, specifically density.  
+- Use `Number of grouped files = 0` and `Output format = vtu`.  
+
+**Solver and Termination:**  
+- End time = 3e6 years.  
+- Use seconds for time units (`Use years instead of seconds = false`).  
+- Start time = 0.
+
+**Key Features:**  
+- Focus on radiogenic heating effects with a custom time- and space-dependent heating function.  
+- Steady downward flow enforced via prescribed velocity boundaries.  
+- Simplified material model with constant properties and no thermal coupling.  
+- Output only at the final steady state (large time between graphical output).

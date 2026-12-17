@@ -1,0 +1,43 @@
+Here's a concise reverse prompt for regenerating this ASPECT model:
+
+Create a 3D spherical shell convection model with the following key characteristics:
+
+Geometry:
+- 3D spherical shell geometry
+- Inner radius at 3,481 km
+- Outer radius at 6,336 km
+
+Time and Units:
+- Use years instead of seconds
+- Total simulation time of 1.5 billion years
+
+Physics:
+- Simple material model with thermal expansion
+- Thermal expansion coefficient of 4e-5
+- Constant viscosity of 1e22 Pa·s
+
+Boundary Conditions:
+- Bottom boundary: zero velocity
+- Top boundary: tangential velocity
+- Fixed temperature boundaries
+  - Top boundary temperature: 973 K
+  - Bottom boundary temperature: 1973 K
+
+Initial Conditions:
+- Uniform initial temperature of 1,473 K
+
+Numerical Setup:
+- Initial global mesh refinement: 2
+- Initial adaptive refinement: 3
+- Mesh refinement strategy based on temperature
+- Refinement every 15 time steps
+
+Postprocessing:
+- Visualization output in VTU format
+- Graphical output every 1 million years
+- Depth averaging
+- Velocity, temperature, and heat flux statistics
+- Checkpointing every 50 steps
+
+Gravity Model:
+- ASCII data gravity model

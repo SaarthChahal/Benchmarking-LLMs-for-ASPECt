@@ -1,0 +1,9 @@
+Generate an ASPECT model based on the `coupled-two-phase-tian-parameterization-kinematic-slab.prm` setup, but with the following modifications:  
+- **Uncoupled fluid advection**: Fluid is advected only via Darcy velocity (compositional field methods include "darcy field").  
+- **Disable melt transport**: Set `Include melt transport = false`.  
+- **Solver parameters**: Reduce Stokes linear solver tolerance to `1e-8` and increase cheap Stokes solver steps to `1000`.  
+- **Output directory**: `output_uncoupled_two_phase_tian_parameterization_kinematic_slab`.  
+- **Postprocessing**: Include visualization of material properties (density, viscosity, thermal expansivity) and melt fraction (even though melt transport is disabled), along with composition and velocity statistics.  
+- **Compositional fields**: Define six fields with the first as a Darcy field and the rest as standard fields.  
+
+Preserve all inherited geometry, material model, and boundary condition configurations from the original coupled model.

@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-15T17:13:23+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"global_melt__global_no_melt__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n\n-----------------------------------------------------------------------------\nThe output directory <output-melt_global/> provided in the input file appears not to exist.\nASPECT will create it for you.\n-----------------------------------------------------------------------------\n\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 3,072 (on 6 levels)\nNumber of degrees of freedom: 40,836 (25,090+3,201+12,545)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 56+0 iterations.\n\nNumber of active cells: 3,648 (on 7 levels)\nNumber of degrees of freedom: 50,258 (30,858+3,971+15,429)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\global_melt__global_no_melt__qwen__qwen3-32b__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\global_melt__global_no_melt__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T17:16:56+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"global_melt__global_no_melt__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 3,072 (on 6 levels)\nNumber of degrees of freedom: 40,836 (25,090+3,201+12,545)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 40+0 iterations.\n\nNumber of active cells: 3,648 (on 7 levels)\nNumber of degrees of freedom: 50,258 (30,858+3,971+15,429)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 30+0 iterations.\n\nNumber of active cells: 4,800 (on 8 levels)\nNumber of degrees of freedom: 69,088 (42,386+5,509+21,193)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\global_melt__global_no_melt__qwen__qwen3-32b__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\global_melt__global_no_melt__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T17:21:50+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"global_melt__global_no_melt__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 3,072 (on 6 levels)\nNumber of degrees of freedom: 40,836 (25,090+3,201+12,545)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 40+0 iterations.\n\nNumber of active cells: 3,648 (on 7 levels)\nNumber of degrees of freedom: 50,258 (30,858+3,971+15,429)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 30+0 iterations.\n\nNumber of active cells: 4,800 (on 8 levels)\nNumber of degrees of freedom: 69,088 (42,386+5,509+21,193)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\global_melt__global_no_melt__qwen__qwen3-32b__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\global_melt__global_no_melt__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T17:28:40+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"global_melt__global_no_melt__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 3,072 (on 6 levels)\nNumber of degrees of freedom: 40,836 (25,090+3,201+12,545)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 40+0 iterations.\n\nNumber of active cells: 3,648 (on 7 levels)\nNumber of degrees of freedom: 50,258 (30,858+3,971+15,429)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 30+0 iterations.\n\nNumber of active cells: 4,800 (on 8 levels)\nNumber of degrees of freedom: 69,088 (42,386+5,509+21,193)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\global_melt__global_no_melt__qwen__qwen3-32b__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\global_melt__global_no_melt__qwen__qwen3-32b.prm"
+  }
+]

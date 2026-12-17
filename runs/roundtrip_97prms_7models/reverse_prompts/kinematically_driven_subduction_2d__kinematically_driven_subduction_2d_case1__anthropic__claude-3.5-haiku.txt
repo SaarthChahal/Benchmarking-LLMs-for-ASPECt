@@ -1,0 +1,44 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D subduction model in a 3000 x 670 km box representing oceanic plate dynamics. The model should include:
+
+Geometry:
+- 2D Cartesian box
+- 3000 km x 670 km domain
+- Rectangular grid with 4 x-repetitions
+
+Physics:
+- Boussinesq approximation
+- Vertical gravity (9.81 m/s²)
+- Multicomponent material model with 7 compositional fields
+- No temperature-dependent effects
+- Subduction driven by prescribed velocity boundary conditions
+
+Compositional Fields:
+- 7 fields representing plate components:
+  1. BOC_OP (Bulk Oceanic Composition, Overriding Plate)
+  2. BOC_SP (Bulk Oceanic Composition, Subducting Plate)
+  3. SHB_OP (Serpentinized HarzBurgite, Overriding Plate)
+  4. SHB_SP (Serpentinized HarzBurgite, Subducting Plate)
+  5. thermal_OP (Thermal Layer, Overriding Plate)
+  6. thermal_SP (Thermal Layer, Subducting Plate)
+  7. WZ (Weak Zone)
+
+Boundary Conditions:
+- Tangential velocity on left, bottom, top boundaries
+- Prescribed inflow/outflow velocity on right boundary
+- Fixed composition on right boundary
+- Zero temperature on all boundaries
+
+Numerical Setup:
+- CFL number: 0.5
+- Time units in years
+- Total simulation time: 15 million years
+- Adaptive mesh refinement (initial 6, max 10 levels)
+- Mesh refinement strategies based on minimum function and viscosity
+
+Postprocessing:
+- Visualization of material properties
+- Velocity and heating statistics
+- Trench location tracking
+- Composition velocity statistics

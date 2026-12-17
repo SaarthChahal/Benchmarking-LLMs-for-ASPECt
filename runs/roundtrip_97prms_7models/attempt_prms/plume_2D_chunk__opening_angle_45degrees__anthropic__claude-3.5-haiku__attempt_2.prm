@@ -1,0 +1,73 @@
+Here's the repaired ASPECT parameter file:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = chunk
+  
+  subsection Chunk
+    set Chunk minimum longitude = 45
+    set Chunk maximum longitude = 90
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function expression = 273 + (1600 - 273) * (1 - z/660000)
+    set Variable names = z
+    set Coordinate system = cartesian
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top, left, right
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference viscosity = 1e21
+    set Reference temperature = 1000
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Mesh refinement
+  set Initial adaptive refinement = 2
+  set Initial global refinement = 3
+  set Strategy = temperature
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, temperature statistics
+  
+  subsection Visualization
+    set Output format = vtu
+    set Time between visualization output = 1e5
+  end
+end
+
+subsection Termination criteria
+  set End time = 1e7
+end
+
+Key repairs:
+- Changed `Coordinate system = Cartesian` to `Coordinate system = cartesian` (lowercase)
+- Replaced `Boundary temperature model` subsection `Box` with `Spherical constant`
+- Preserved all other parameters and structure

@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-17T04:02:46+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 81,920 (on 5 levels)\nNumber of degrees of freedom: 2,809,109 (2,040,675+88,209+680,225)\n\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-17T04:07:30+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 81,920 (on 5 levels)\nNumber of degrees of freedom: 2,809,109 (2,040,675+88,209+680,225)\n\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-17T04:11:45+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 81,920 (on 5 levels)\nNumber of degrees of freedom: 2,809,109 (2,040,675+88,209+680,225)\n\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-17T04:15:40+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 81,920 (on 5 levels)\nNumber of degrees of freedom: 2,809,109 (2,040,675+88,209+680,225)\n\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\transform_fault_behn_2007__transform_fault_behn_2007__qwen__qwen3-32b.prm"
+  }
+]

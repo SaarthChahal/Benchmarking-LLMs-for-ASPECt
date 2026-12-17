@@ -1,0 +1,9 @@
+The model is a 3D crustal deformation simulation using a box geometry with dimensions 128 km x 96 km x 16 km, divided into 8 x 3 repetitions. The simulation runs for 1 million years with a CFL number of 0.5 and outputs to the directory "output-crustal_model_3D". The nonlinear solver scheme is set to "single Advection, iterated Stokes" with a tolerance of 1e-8 and a maximum of 100 iterations. Pressure normalization is not applied.
+
+The material model is "drucker prager" with harmonic averaging for viscosity. The reference density is 2800 kg/m³, and the viscosity ranges between 1e19 and 1e25 Pa·s, with a reference strain rate of 1e-20 s⁻¹. The angle of internal friction is 30 degrees, and cohesion is 20 MPa. Gravity is modeled as vertical with a magnitude of 9.81 m/s².
+
+Boundary conditions include tangential velocity on the front and back boundaries, and prescribed velocity on the left, right, and bottom boundaries using a function. The function defines a spreading center with velocities based on x and y positions.
+
+The initial temperature is set to zero using a function model. Mesh refinement starts with two global and two adaptive refinements, refining 90% of cells based on strain rate, with a minimum refinement level of 2. Mesh refinement occurs every timestep, and postprocessors run on the initial refinement.
+
+Postprocessing includes visualization of material properties, strain rate, error indicator, and partition, with graphical outputs at every timestep. Additional postprocessors compute velocity statistics, topography, and pressure statistics. The Stokes solver uses a linear solver tolerance of 1e-9 with no expensive steps allowed.

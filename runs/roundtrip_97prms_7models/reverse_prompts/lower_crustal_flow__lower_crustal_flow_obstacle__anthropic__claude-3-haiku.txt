@@ -1,0 +1,18 @@
+Here is a concise prompt that could be used to regenerate the given ASPECT model:
+
+The model is a 3D box geometry with a lower crustal flow around an obstacle. The domain has dimensions of 1200 km x 600 km x 15 km, with 10 x 5 repetitions in the horizontal directions.
+
+The model has one compositional field that defines the obstacle, with a circular shape and radius of 200 km centered at (600 km, 0 km). The material model is a simple model with a viscosity of 2e18 Pa s and a density difference of 10 kg/m^3 for the compositional field.
+
+Boundary conditions include:
+- Tangential velocity on the front and back boundaries
+- Zero velocity on the bottom and top boundaries 
+- Prescribed velocity on the left and right boundaries, with a parabolic profile in the vertical direction
+
+The initial temperature is set to 0 degrees. Gravity is vertical with a magnitude of 0 m/s^2.
+
+Mesh refinement is based on the composition field, with an initial global refinement of 3 and a refinement fraction of 0.9.
+
+Postprocessing includes visualization output of material properties and strain rate, as well as velocity and pressure statistics.
+
+The model is run for 0 years of simulation time.

@@ -1,0 +1,9 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D box geometry model with a fixed temperature boundary condition on the bottom and top, and a prescribed velocity boundary condition on the top. The initial temperature is a linear function decreasing from 1 at the bottom to 0 at the top. The material model is a simple model with constant thermal conductivity, thermal expansion, and viscosity.
+
+The model has two compositional fields that are advected along with the flow. The first field is 1 in the bottom 20% of the domain and 0 elsewhere, while the second field is 1 in the top 20% of the domain and 0 elsewhere. 
+
+Particles are randomly seeded throughout the domain and their positions are tracked over time. The model is run for 7.2 time units with output every 0.1 time units. The mesh is initially globally refined 5 times, with no further adaptive refinement during the run.
+
+The key outputs are visualization data and particle data, which are written in VTU format.

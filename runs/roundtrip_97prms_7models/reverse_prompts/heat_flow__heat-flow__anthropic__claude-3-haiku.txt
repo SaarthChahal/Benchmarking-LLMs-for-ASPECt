@@ -1,0 +1,27 @@
+This ASPECT parameter file describes a 2D model of spreading at a mid-ocean ridge. The key features of this model are:
+
+Geometry:
+- 2D box domain with dimensions of 400 km wide and 100 km deep
+- The model has 4 repetitions in the x-direction, with the origin at -200,000 m
+
+Boundary Conditions:
+- Fixed temperature boundary conditions at the top (293 K) and bottom (1600 K)
+- Prescribed velocity boundary conditions on the left, right, and top boundaries to model a spreading center
+- Open bottom boundary to allow material inflow
+
+Material Model:
+- Composition reaction material model with constant properties except for temperature-dependent density
+
+Initial Conditions:
+- Constant initial temperature of 1600 K throughout the domain
+
+Mesh Refinement:
+- Initial global refinement of 2 levels
+- 4 levels of initial adaptive refinement using a minimum refinement function based on depth
+- No further mesh refinement during the simulation
+
+Postprocessing:
+- Visualization output every 100,000 years, including material properties, heat flux, and vertical heat flux
+- Temperature and heat flux statistics
+
+This model is designed to simulate the thermal and flow structure of a mid-ocean ridge spreading center, with the goal of capturing the conductive cooling of the plates as they move away from the ridge axis.

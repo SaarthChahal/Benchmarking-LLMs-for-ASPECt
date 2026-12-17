@@ -1,0 +1,43 @@
+Here's a concise prompt to regenerate this mid-ocean ridge spreading model:
+
+Create a 2D geodynamic model of seafloor spreading with the following key characteristics:
+
+Geometry:
+- 2D box domain, 400 km wide and 100 km deep
+- X-coordinate range from -200 km to 200 km
+- 4 mesh repetitions in X direction
+
+Physics:
+- Mid-ocean ridge spreading center model
+- Thermal convection with prescribed spreading velocity
+- Temperature-dependent density
+- Vertical gravity model
+- Conductive plate cooling simulation
+
+Boundary Conditions:
+- Bottom boundary: Fixed temperature at 1600 K, material inflow allowed
+- Top boundary: Fixed temperature at 293 K
+- Side boundaries: Prescribed horizontal velocity simulating spreading
+- Spreading rate of 5 cm/year
+- Lithostatic pressure traction on side boundaries
+
+Material Model:
+- Composition reaction material model
+- Thermal conductivity: 4.7
+- Thermal expansion coefficient: 1e-4
+- Viscosity: 1e23 Pa·s
+
+Numerical Setup:
+- Initial global mesh refinement: 2
+- Initial adaptive refinement: 4
+- Adaptive refinement strategy targeting surface resolution
+- Refinement levels vary with depth (6-3 levels)
+
+Postprocessing:
+- Visualization output every 100,000 years
+- Track temperature and heat flux statistics
+- Output material properties, heat flux maps
+
+Time:
+- Total simulation time: 5 million years
+- Use years instead of seconds

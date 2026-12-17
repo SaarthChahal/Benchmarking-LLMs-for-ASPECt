@@ -1,0 +1,11 @@
+This ASPECT parameter file describes a simple model of crystal preferred orientation (CPO) development in a unit cube under simple shear. Here is a concise prompt that could be used to regenerate this model:
+
+The model is a 3D box geometry with unit extents. It simulates the development of CPO in a material with two mineral phases (70% olivine, 30% enstatite) under simple shear deformation. The initial temperature is uniform at 1, and the boundary temperatures are also fixed at 1 on all sides. A vertical gravity field with zero magnitude is applied. 
+
+The material model is the simple ASPECT model, with reference density, specific heat, temperature, thermal conductivity, expansion, and viscosity all set to 1. 
+
+The model uses a single compositional field for water, with an initial uniform composition of 0. Mesh refinement is set to an initial global refinement of 1, with adaptive refinement disabled and mesh updates every 10,000 time steps.
+
+The key postprocessing includes velocity statistics, visualization of stress, material properties and strain rate, particle tracking with integrated strain, CPO, and elastic tensor data, and CPO analysis using the D-Rex 2004 model.
+
+The solver parameters set a tight temperature tolerance of 1e-10. Particle properties, CPO, and Bingham averaging are also configured in detail.

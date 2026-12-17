@@ -1,0 +1,5 @@
+Here is the natural-language prompt that another model could use to regenerate the same model:
+
+"Generate a 2D ASPECT model with a box geometry, a simple material model, and a fixed temperature boundary condition at the top and bottom. The model should have a prescribed velocity boundary condition at the left, right, and bottom, with a tangential velocity of 1. The initial temperature should be a function of x and z, with a value of 1-z. The gravity model should be vertical. The mesh refinement should be global with an initial refinement of 5. The postprocessing should include visualization, temperature statistics, and composition statistics. There should be two compositional fields that are advected along, with initial conditions given by a function that is one for the lowermost 0.2 height units of the domain and zero otherwise in the first case, and one in the top most 0.2 height units in the latter."
+
+Note that this prompt preserves the exact ASPECT concepts, valid model names, and important boundary-indicator conventions from the source file.

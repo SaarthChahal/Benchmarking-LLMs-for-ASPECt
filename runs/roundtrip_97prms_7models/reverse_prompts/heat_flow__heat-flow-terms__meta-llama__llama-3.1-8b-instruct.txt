@@ -1,0 +1,5 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same model:
+
+"Generate a 2D ASPECT model with a spherical shell geometry, using the composition reaction material model with thermal conductivity 4.7 and thermal expansion coefficient 1e-4. Include radiogenic heat production and shear heating, and output the different heating terms in a visualization postprocessor. Use the function heating model with a variable names x, y, t, and a function expression if(y>93000, Hcrust, Hmantle) with constants Hcrust=2e-8 and Hmantle=7.38e-12. Output the material properties density and viscosity, heat flux map, vertical heat flux, and heating in a visualization postprocessor."
+
+This prompt covers the geometry, formulation, material model, boundary conditions, initial conditions, mesh refinement, postprocessing, output settings, and major physics of the original model. It uses the exact ASPECT concepts, valid model names, and important boundary-indicator conventions from the source file.

@@ -1,0 +1,23 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Generate a 2D thermal convection model with latent heat phase transition, focusing on a 1000x1000 km box domain. Key features:
+
+- Dimensional setup: 2D Cartesian box, 1 million meters in both x and y
+- Time scale: Run for approximately 15 billion years (5e17 seconds)
+- Gravity: Vertical, 10 m/s²
+- Heating: Latent heat model only
+- Boundary conditions:
+  * Top boundary: Fixed temperature at 1000 K
+  * Velocity: Prescribed downward flow at bottom and top
+  * Side boundaries: Free slip
+- Initial temperature: Uniform 1000 K
+- Material model: Latent heat with specific phase transition parameters
+  * Density jump of 115.6 kg/m³
+  * Phase transition at 500 km depth
+  * Transition temperature 1000 K
+  * Clapeyron slope 1e7 Pa/K
+  * Constant viscosity of 8.44e21 Pa·s
+- Mesh: Globally refined to level 7
+- Output: VTU format, material properties visualization at end of run
+
+Preserve the specific latent heat material model configuration, especially the phase transition parameters and thermal properties.

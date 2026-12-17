@@ -1,0 +1,14 @@
+Generate a 2D convection model in a box geometry with the following setup: 
+
+- **Geometry**: A 2D box with X and Y extents of 1 unit each.
+- **Initial Temperature**: A linear profile with a small sinusoidal perturbation defined by the function `(1.0 - z) - p*cos(k*pi*x/L)*sin(pi*z)`, where `p=0.01`, `L=1`, `pi=3.1415926536`, and `k=1`.
+- **Boundary Conditions**:
+  - **Temperature**: Fixed temperatures of 1 at the bottom and 0 at the top; insulated on the left and right sides.
+  - **Velocity**: Tangential flow allowed on all four sides (left, right, bottom, top).
+- **Material Model**: A simple model with constant reference density, specific heat, thermal conductivity, thermal expansion coefficient, and viscosity all set to 1.
+- **Gravity**: A vertical gravity model with a magnitude of `1e4`.
+- **Formulation**: Boussinesq approximation.
+- **Mesh Refinement**: Initial global refinement of 4, no adaptive refinement.
+- **Postprocessing**: Compute velocity and temperature statistics, heat flux statistics, and generate visualization output every 0.01 time units.
+- **Solver**: Temperature solver tolerance of `1e-10`.
+- **Simulation**: Run for an end time of 0.5 in seconds (not years), with output saved to the directory `output-convection-box`.

@@ -1,0 +1,25 @@
+Generate an ASPECT parameter file for a 2D periodic box setup with the following specifications: 
+
+- **Geometry**: Use a box model with dimensions of 1,000,000 meters in the x-direction, and 500,000 meters in both the y and z-directions. The x-direction should be periodic.
+  
+- **Boundary Conditions**: Implement a boundary temperature model with fixed temperature indicators at the bottom and top. Set the top temperature to 0.0°C and the bottom temperature to 1000.0°C.
+
+- **Initial Conditions**: Use a function model for the initial temperature, defined by the expression: `if((sqrt((x-1.e5)^2+(y-4.0e5)^2)<5.0e4) | (sqrt((x-3.e5)^2+(y-2.e5)^2)<1.0e5) , 800.0, 0)`.
+
+- **Material Model**: Select a simple material model with a reference density of 3300 kg/m³, reference specific heat of 1250 J/(kg·K), reference temperature of 0.0°C, thermal conductivity of 4.7 W/(m·K), thermal expansion coefficient of 4e-5 1/K, and viscosity of 1e20 Pa·s.
+
+- **Gravity Model**: Use a vertical gravity model with a magnitude of 10.0 m/s².
+
+- **Discretization**: Set the Stokes velocity polynomial degree and temperature polynomial degree to 2, and use locally conservative discretization set to false. Include stabilization parameters with alpha = 2, beta = 0.078, and cR = 0.5.
+
+- **Mesh Refinement**: Set initial adaptive refinement to 2, initial global refinement to 6, with a refinement fraction of 0.3 and a coarsening fraction of 0.03. The strategy should be based on thermal energy density, with mesh refinement occurring every 10 time steps.
+
+- **Boundary Velocity Model**: Specify tangential velocity boundary indicators at the bottom and top.
+
+- **Nullspace Removal**: Remove the nullspace using net x translation.
+
+- **Postprocessing**: Include a visualization postprocessor with output format set to vtu, number of grouped files set to 1, and time between graphical output set to 1000 seconds.
+
+- **Run Control**: Set the CFL number to 1.0, end time to 1e9 seconds, output directory to "output-periodic_box", and resume computation to false. Use years instead of seconds for time representation, and set the adiabatic surface temperature and surface pressure to 0. 
+
+This setup should be structured according to ASPECT's parameter file syntax, using appropriate subsections and parameters.

@@ -1,0 +1,21 @@
+Here's a concise reverse-engineering prompt for the source .prm file:
+
+Generate a 2D rectangular domain model with prescribed velocity boundary conditions representing a simple shear deformation. The model uses a function-based velocity prescription where:
+
+- Domain is rectangular
+- Velocity is prescribed on all four boundaries
+- Vertical velocity varies with y-coordinate
+- Bottom half of the domain moves in the negative x direction
+- Top half of the domain moves in the positive x direction
+- Horizontal velocity is zero
+- Velocity magnitude is 0.5 units
+- Output directory is set to "output-rectangle-simple-shear"
+
+Key configuration requirements:
+- Use 2D geometry
+- Implement function-based boundary velocity model
+- Set up velocity function with x and y variables
+- Include velocity constant of 0.5
+- Prescribe boundary velocities for left, right, bottom, and top boundaries
+
+The goal is to create a simple shear deformation scenario with uniform velocity across the domain's vertical boundaries.

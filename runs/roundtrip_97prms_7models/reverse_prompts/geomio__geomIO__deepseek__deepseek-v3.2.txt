@@ -1,0 +1,23 @@
+Generate a 2D box model using the ascii data plugin to read an initial composition file created with geomIO. The domain is a 7350 m by 10500 m box, matching an A4 page in pixels. Use years instead of seconds, set end time to 0, and adiabatic surface temperature to 1613.0 K.
+
+Geometry: Box with X extent 7350, Y extent 10500.
+
+Initial temperature: Adiabatic model with amplitude 300 K and radius 250000 m.
+
+Compositional fields: One field to hold values from the ascii data file.
+
+Initial composition: Ascii data model reading file "jelly.txt" from the data directory.
+
+Boundary temperature: Fixed temperature on top and bottom boundaries using the box model.
+
+Boundary velocity: Prescribed velocity on all boundaries (bottom, left, right, top) using a function with expression "1;0".
+
+Gravity: Vertical model with magnitude 10.
+
+Material model: Simple model with viscosity 1e21.
+
+Mesh refinement: Initial global refinement 5, initial adaptive refinement 4, refinement fraction 0.99, coarsening fraction 0, strategy composition, no refinement over time.
+
+Postprocessing: Include velocity statistics, temperature statistics, heat flux statistics, and visualization with graphical output every 0.01 time units.
+
+Output directory: output-geomIO.

@@ -1,0 +1,9 @@
+The ASPECT model is a 2D simulation of melt transport within the lowermost mantle, designed to run to a steady state without melt transport before restarting with melt migration enabled. The geometry is a box with dimensions 600 km by 200 km, and the model is divided into three repetitions along the X-axis. The simulation uses a nonlinear solver scheme with iterated Advection and Stokes, and includes operator splitting for reaction processes.
+
+The material model is "melt boukare," which incorporates melting and freezing processes, with specific parameters for thermal conductivity, shear and bulk viscosities, and melting temperatures for Fe and Mg mantles. Melt transport is initially disabled by setting a high melt scaling factor threshold, which will be reduced in a restart to enable melt transport.
+
+The initial temperature is set using both adiabatic and function models, with a specific function expression to define temperature variations. The initial composition model includes fields for porosity and molar fractions of Fe in solid and melt, with a function-based initialization.
+
+Boundary conditions include fixed temperature boundaries at the top and bottom, with tangential velocity boundaries on the bottom, left, and right. The gravity model is vertical with a magnitude of 10.0 m/s². Heating includes adiabatic, shear, and latent heat from melting.
+
+Mesh refinement is adaptive, based on composition thresholds and a minimum refinement function, with initial global refinement set to 4. The postprocessing setup includes various statistics and visualization outputs, with graphical output every 1 million years. Checkpointing is set to occur every 900 seconds of wall time, and the simulation will checkpoint upon termination.

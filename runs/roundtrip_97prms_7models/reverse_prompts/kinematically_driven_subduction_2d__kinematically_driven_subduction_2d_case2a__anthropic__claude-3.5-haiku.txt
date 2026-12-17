@@ -1,0 +1,41 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D subduction model in a 3000 x 670 km box representing oceanic plate dynamics. Use a kinematically driven subduction setup with the following key characteristics:
+
+Physics and Geometry:
+- 2D Cartesian domain
+- Subducting plate driven by inflow on right boundary
+- Density and viscosity variations based on composition
+- Temperature does not directly affect material parameters
+- Plate cooling initial temperature model
+- Mantle adiabatic gradient of 0.25 degrees/km
+
+Compositional Fields:
+- 7 total fields representing plate compositions:
+  * Bulk Oceanic Composition (OP and SP)
+  * Serpentinized HarzBurgite (OP and SP)
+  * Thermal layers (OP and SP)
+  * Weak zone
+
+Boundary Conditions:
+- Fixed temperature on bottom, top, and right boundaries
+- Temperature from initial temperature plugin
+- Prescribed velocity boundary conditions
+
+Material Model:
+- Multicomponent model
+- Reference temperature of 473.15 K
+- Zero thermal expansion
+- Varied thermal conductivities and heat capacities per composition
+
+Postprocessing:
+- Visualization
+- Velocity statistics
+- Heating statistics
+- Trench location tracking
+- Isotherm depth tracking
+- Composition RMS temperature statistics
+
+Additional Requirements:
+- Use shared library for initial temperature and postprocessing plugins
+- High resolution to resolve weak zone between plates

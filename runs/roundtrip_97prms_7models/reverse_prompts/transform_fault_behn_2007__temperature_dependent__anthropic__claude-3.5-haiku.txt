@@ -1,0 +1,25 @@
+Here's a concise prompt to regenerate this ASPECT model of a mid-ocean ridge transform fault:
+
+Generate a 3D geodynamic model of a transform fault with the following key characteristics:
+
+Geometry:
+- Dimension: 3D Cartesian
+- Uses World Builder file for complex transform fault geometry
+- Includes configuration from an external reference file (transform_fault_behn_2007.prm)
+
+Physics:
+- Thermal-mechanical coupling
+- Temperature-dependent viscosity
+- Diffusion creep rheology
+- Activation energy of 250 kJ/mol for viscosity
+
+Material Model:
+- Use "visco plastic" material model
+- Diffusion creep prefactor: 9.99479239e-12
+- Diffusion creep activation energy: 250,000 J/mol
+
+Output:
+- Specific output directory for transform fault simulation
+- Based on Behn et al. 2007 transform fault case study (case 2)
+
+Reproduce the thermal and mechanical structure of an oceanic transform fault, emphasizing temperature-dependent viscosity and diffusion creep rheological behavior.

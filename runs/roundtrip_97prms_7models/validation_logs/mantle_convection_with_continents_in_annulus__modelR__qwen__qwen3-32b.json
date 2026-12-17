@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-16T09:01:11+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&cbfheatflux=1&mf=1&particles=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 768 (on 4 levels)\nNumber of degrees of freedom: 17,184 (6,528+864+3,264+3,264+3,264)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 90+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 1: 0.07359\n\n   Solving Stokes system (GMG)... 83+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 2: 0.019629\n\n   Solving Stokes system (GMG)... 77+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 3: 0.0167545\n\n   Solving Stokes system (GMG)... 66+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 4: 0.00331023\n\n   Solving Stokes system (GMG)... 60+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 5: 0.000577933\n\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T09:05:29+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&cbfheatflux=1&mf=1&particles=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 768 (on 4 levels)\nNumber of degrees of freedom: 17,184 (6,528+864+3,264+3,264+3,264)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 90+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 1: 0.07359\n\n   Solving Stokes system (GMG)... 83+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 2: 0.019629\n\n   Solving Stokes system (GMG)... 77+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 3: 0.0167545\n\n   Solving Stokes system (GMG)... 66+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 4: 0.00331023\n\n   Solving Stokes system (GMG)... 60+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 5: 0.000577933\n\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T09:08:18+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n",
+    "stderr": "---------------------------------------------------------\nTimerOutput objects finalize timed values printed to the\nscreen by communicating over MPI in their destructors.\nSince an exception is currently uncaught, this\nsynchronization (and subsequent output) will be skipped\nto avoid a possible deadlock.\n---------------------------------------------------------\n\n\n----------------------------------------------------\nException 'ExcMessage (\"The string for property <\" + options.property_name + \"> does not have the expected format. \" + \"Check that the string is either a \" + \"comma separated list of `<double>' or \" + \"`<key1> : <double>|<double>|..., \" + \"<key2> : <double>|... , ... '. \" + \"If the string looks correct, \" + \"it is likely that the length of the \" + \"list of keys passed to \" + \"parse_map_to_double_array does not \" + \"match the length of the \" + \"comma separated property list.\")' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <209> of file </home/dealii/aspect/source/utilities.cc> in function\n    std::multimap<std::__cxx11::basic_string<char>, double> aspect::Utilities::MapParsing::{anonymous}::parse_string_to_map(const string&, const aspect::Utilities::MapParsing::Options&)\nAdditional information: \n    The string for property <Phase transition temperatures> does not have\n    the expected format. Check that the string is either a comma separated\n    list of `<double>' or `<key1> : <double>|<double>|..., <key2> :\n    <double>|... , ... '. If the string looks correct, it is likely that\n    the length of the list of keys passed to parse_map_to_double_array\n    does not match the length of the comma separated property list.\n\nStacktrace:\n-----------\n#0  aspect: \n#1  aspect: aspect::Utilities::MapParsing::parse_map_to_double_array(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, aspect::Utilities::MapParsing::Options&)\n#2  aspect: aspect::MaterialModel::MaterialUtilities::PhaseFunction<2>::parse_parameters(dealii::ParameterHandler&)\n#3  aspect: aspect::MaterialModel::LatentHeat<2>::parse_parameters(dealii::ParameterHandler&)\n#4  aspect: aspect::MaterialModel::Compositing<2>::parse_parameters(dealii::ParameterHandler&)\n#5  aspect: aspect::Simulator<2>::Simulator(ompi_communicator_t*, dealii::ParameterHandler&)\n#6  aspect: \n#7  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T09:12:30+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&cbfheatflux=1&mf=1&particles=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 768 (on 4 levels)\nNumber of degrees of freedom: 17,184 (6,528+864+3,264+3,264+3,264)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 90+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 1: 0.07359\n\n   Solving Stokes system (GMG)... 83+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 2: 0.019629\n\n   Solving Stokes system (GMG)... 77+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 3: 0.0167545\n\n   Solving Stokes system (GMG)... 66+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 4: 0.00331023\n\n   Solving Stokes system (GMG)... 60+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 5: 0.000577933\n\n   Solving Stokes system (GMG)... 53+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 6: 0.000121281\n\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\mantle_convection_with_continents_in_annulus__modelR__qwen__qwen3-32b.prm"
+  }
+]

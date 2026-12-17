@@ -1,0 +1,13 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 2D geometry.
+2. **Material Model**: Use a visco plastic material model with the following parameters:
+   - Prefactors for diffusion creep set to 5.05e-24
+   - Activation energies for diffusion creep set to 6317.6
+3. **Boundary Conditions**: Include necessary boundary conditions as per the model requirements.
+4. **Initial Conditions**: Specify any initial conditions that are relevant to the setup.
+5. **Mesh Refinement**: Define the mesh refinement settings appropriate for the model.
+6. **Postprocessing and Output Behavior**: Include settings for postprocessing and output behavior to visualize results.
+7. **Solver and Termination Criteria**: Specify any notable solver settings and termination criteria that are important for the simulation.
+
+Ensure to follow the ASPECT syntax rules, using `set` for parameter assignments and `subsection` for nested configurations.

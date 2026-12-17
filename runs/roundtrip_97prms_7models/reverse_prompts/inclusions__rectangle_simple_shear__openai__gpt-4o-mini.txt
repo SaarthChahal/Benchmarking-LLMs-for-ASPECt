@@ -1,0 +1,19 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 2. Use a rectangular geometry model.
+
+2. **Material Model**: Specify a simple material model with a reference viscosity of 1e21.
+
+3. **Boundary Conditions**: Define a boundary velocity model with prescribed velocity boundary indicators on the left, right, bottom, and top boundaries. Each boundary should use a function defined in a nested subsection.
+
+4. **Function Definitions**: In the boundary velocity model subsection, create a nested subsection for the function. Set the variable names to `x` and `y`, define function constants with `v=0.5`, and set the function expression to `if (y<0.5,-v,+v) ; 0`.
+
+5. **Initial Conditions**: Include initial temperature and composition models as needed, specifying their respective parameters.
+
+6. **Mesh Refinement**: Add a subsection for mesh refinement, detailing the levels of refinement required for the simulation.
+
+7. **Postprocessing and Output Settings**: Specify output settings, including the output directory for results.
+
+8. **Solver Parameters**: Include any notable solver settings or termination criteria that are relevant to the simulation.
+
+Ensure that all parameters are correctly formatted with `set` statements and that all subsections are properly nested and closed.

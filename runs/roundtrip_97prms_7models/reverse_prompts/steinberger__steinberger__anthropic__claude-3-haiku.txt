@@ -1,0 +1,13 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D convection model in a quarter-spherical shell geometry. The domain has an inner radius of 3481 km and an outer radius of 6371 km, with periodic boundary conditions in the azimuthal direction. 
+
+The temperature is prescribed at the top and bottom boundaries, with a hot basal temperature of 3773 K and a cold surface temperature of 273 K. The initial temperature profile includes an adiabatic gradient, thermal boundary layers, and a small harmonic perturbation to initiate convection.
+
+The material model uses the Steinberger model, which reads in material properties from lookup tables and allows for lateral viscosity variations of up to 3 orders of magnitude. The viscosity is limited between 1e20 and 5e23 Pa-s. Compressibility effects are included using the projected density approximation.
+
+Boundary conditions are free-slip on the top and bottom. The gravity model uses the PREM profile. Adiabatic and shear heating are included in the energy equation.
+
+Mesh refinement is concentrated near the boundaries and in the transition zone where viscosity and density change rapidly. Postprocessing includes visualization, velocity/temperature statistics, and heat flux.
+
+The model uses a nonlinear solver with a relatively large tolerance of 1e-3 to limit runtime. Checkpointing is enabled to allow restarting the simulation.

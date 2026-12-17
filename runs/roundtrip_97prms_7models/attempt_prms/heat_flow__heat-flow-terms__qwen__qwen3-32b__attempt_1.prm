@@ -1,0 +1,59 @@
+set Dimension = 2
+set Output directory = output-heat-flow-terms
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 100000
+    set Y extent = 100000
+  end
+end
+
+subsection Material model
+  set Model name = composition reaction
+  subsection Composition reaction model
+    set Thermal conductivity = 4.7
+    set Thermal expansion coefficient = 1e-4
+    set Viscosity = 3e21
+  end
+end
+
+subsection Heating model
+  set List of model names = function, shear heating
+  subsection Function
+    set Variable names = x,y,t
+    set Function expression = if(y>93000, Hcrust, Hmantle)
+    set Function constants = Hcrust=2e-8, Hmantle=7.38e-12
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Initial temperature model
+  set Model name = box
+  subsection Box
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = left, right, front, back
+  set List of model names = no slip
+end
+
+subsection Postprocess
+  subsection Visualization
+    set List of output variables = material properties, heat flux map, vertical heat flux, heating
+    subsection Material properties
+      set List of material properties = density, viscosity
+    end
+  end
+end

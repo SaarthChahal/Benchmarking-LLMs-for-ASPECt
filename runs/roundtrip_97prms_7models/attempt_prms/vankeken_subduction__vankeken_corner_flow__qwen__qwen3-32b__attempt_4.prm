@@ -1,0 +1,126 @@
+set Dimension = 2
+set Output directory = vankeken-output
+set Use years instead of seconds = true
+set Pressure normalization = no
+set Surface pressure = 0
+set Use conduction timestep = true
+set End time = 3.4e8
+set Resume computation = false
+set Adiabatic surface temperature = 1600
+set Prescribe internal velocities = true
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Stokes solver type = block AMG
+    set Maximum number of expensive Stokes solver steps = 1000
+  end
+end
+
+subsection Discretization
+  set Stokes velocity polynomial degree = 2
+  set Use locally conservative discretization = false
+end
+
+subsection Formulation
+  set Formulation = Boussinesq approximation
+end
+
+subsection Geometry model
+  set Model name = vanKeken box
+end
+
+subsection Checkpointing
+  set Steps between checkpoint = 200
+end
+
+subsection Initial temperature model
+  set Model name = function
+
+  subsection Function
+    set Variable names = x,y,t
+    set Function constants = H=6.0e5, Hl=5.0e4, TS=273.0, T0=1573.0, kappa=0.7272e-6, t50=1.5778463e15
+    set Function expression = if(x<=(H-y),TS+(T0-TS)*(1.0-erfc( (H-y)/(2.0*sqrt(kappa*t50))) ), \
+                              if(x>(H-y) & y>(H-Hl), TS+(T0-TS)*(H-y)/Hl, \
+                                T0 ) )
+  end
+end
+
+subsection Boundary traction model
+  set Prescribed traction boundary indicators = bottom:zero traction
+end
+
+subsection Boundary temperature model
+  set List of model names = initial temperature
+  set Fixed temperature boundary indicators = top, left, right
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = left:function, top:function
+
+  subsection Function
+    set Variable names = x,y,t
+    set Function constants = H=6.01e5, v=0.035355339
+    set Function expression = if( x<=(H-y), v, 0.0) ; \
+                              if( x<=(H-y),-v, 0.0 )
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+
+  subsection Vertical
+    set Magnitude = 0.
+  end
+end
+
+subsection Material model
+  set Model name = simpler
+
+  subsection Simpler model
+    set Reference density = 3300.0
+    set Thermal expansion coefficient = 0.000035
+    set Thermal conductivity = 3.0
+    set Viscosity = 1e20
+    set Reference specific heat = 1250.0
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 5
+  set Initial adaptive refinement = 0
+  set Time steps between mesh refinement = 0
+  set Run postprocessors on initial refinement = true
+  set Refinement fraction = 1.0
+  set Coarsening fraction = 0.0
+end
+
+subsection Prescribed velocities
+  subsection Indicator function
+    set Variable names = x,y,t
+    set Function constants = H=6.0e5, W=6.6e5, de=100
+    set Function expression = if( abs(H-y-x)<=de | (y>=601e3 - x  & y>=550e3), 1, 0); \
+                              if( abs(H-y-x)<=de | (y>=601e3 - x  & y>=550e3), 1, 0)
+  end
+
+  subsection Velocity function
+    set Variable names = x,y,t
+    set Function constants = H=6.0e5, W=6.6e5, de=100, v=0.035355339, s2yr=31557600
+    set Function expression = if(abs(H-y-x)<=de, v/s2yr, 0.0); \
+                              if(abs(H-y-x)<=de, -v/s2yr, 0.0)
+  end
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, temperature statistics, velocity statistics
+
+  subsection Visualization
+    set List of output variables = material properties, strain rate, stress second invariant, heat flux map, depth
+    set Output format = vtu
+    set Interpolate output = true
+    set Time between graphical output = 1e7
+
+    subsection Material properties
+      set List of material properties = density, viscosity
+    end
+  end
+end

@@ -1,0 +1,22 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided source file:
+
+This model simulates continental extension in a 2D box geometry. The domain is 200 km wide and 100 km deep, with a mesh refined to 2.5 km spacing globally and 1.25 km spacing in the region above 50 km depth and between 40-160 km width.
+
+The key physics include:
+- Boussinesq formulation
+- Visco-plastic rheology with dislocation creep and Drucker-Prager plasticity
+- 5 compositional fields tracking upper crust, lower crust, mantle lithosphere, and plastic strain
+- Constant internal heating values for each composition
+- Free surface with normal velocity projection and diffusion
+- Prescribed outward velocity of 0.25 cm/yr on the left and right boundaries, and 0.25 cm/yr upward velocity on the bottom boundary
+
+The initial temperature field follows a continental geotherm, with surface temperature of 273 K, lower crust temperature of 633 K, and mantle temperature of 893 K.
+
+Boundary conditions include:
+- Fixed temperature of 273 K at the top and 1613 K at the bottom
+- Fixed composition on the bottom boundary
+- Free slip on the sides
+
+The model is run for 5 million years using the iterated Advection and Stokes nonlinear solver scheme.
+
+Postprocessing includes visualization of material properties, heat flux, strain rate, and various statistics.

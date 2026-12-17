@@ -1,0 +1,13 @@
+Generate an ASPECT parameter file for a 3D spherical shell convection model with a prescribed initial condition based on a harmonic perturbation. 
+
+1. Set the dimension to 3.
+2. Specify the end time as 0 years and the output directory as "output-shell_3d_postprocess".
+3. Normalize pressure at the surface with a surface pressure of 0.
+4. Define the geometry as a spherical shell with an inner radius of 3481 km and an outer radius of 6371 km.
+5. Set boundary temperature conditions to be constant at the bottom (2000 K) and top (1000 K) using the "spherical constant" model.
+6. Describe the gravity model as "radial constant" with a magnitude of 10 m/s².
+7. Prescribe the initial temperature model as a "harmonic perturbation" with lateral wave numbers of 4 and 2, a magnitude of 500, and a reference temperature of 1600 K.
+8. Use the "simple" material model with a reference density of 3300 kg/m³, viscosity of 1e21 Pa·s, thermal expansion coefficient of 3e-5, reference temperature of 1600 K, thermal conductivity of 4.125 W/(m·K), and reference specific heat of 1250 J/(kg·K).
+9. Apply 2 global refinement steps for mesh refinement.
+10. Assume free slip boundary conditions at the inner and outer boundaries.
+11. For postprocessing, output density, velocity, dynamic topography, and geoid anomalies, with visualization in VTU format including geoid, dynamic topography, material properties, and gravity. Group output files into one.

@@ -1,0 +1,29 @@
+This ASPECT parameter file sets up a 2D Rayleigh-Taylor instability problem with anisotropic viscosity. Here is a concise summary of the key features:
+
+Geometry and Dimension:
+- 2D box geometry with dimensions of 2 x 1.
+
+Material Model:
+- Uses a custom "AV material" model that includes anisotropic viscosity terms.
+- Density is hard-coded, other material properties are set to 1.
+
+Compositional Fields:
+- 3 compositional fields: 'gamma' for the material, 'ni' and 'nj' for the anisotropic viscosity tensor.
+
+Initial Conditions:
+- Temperature is set to 0.
+- Composition field 'gamma' has a smooth interface, 'ni' and 'nj' are set based on the 'gamma' field.
+
+Boundary Conditions:
+- Tangential velocity on left and right boundaries.
+- Zero velocity on bottom and top boundaries.
+
+Mesh Refinement:
+- Initial global refinement of 6, plus 2 levels of adaptive refinement based on composition.
+- Refines and coarsens over time.
+
+Postprocessing:
+- Saves visualization output every 0.5 time units, including compositional vectors, material properties, and stress/strain tensors.
+- Computes velocity and composition statistics.
+
+This setup models a Rayleigh-Taylor instability with anisotropic viscosity effects, following published benchmarks. The key aspects are the custom material model, the compositional fields for the anisotropic tensor, and the mesh refinement strategy.

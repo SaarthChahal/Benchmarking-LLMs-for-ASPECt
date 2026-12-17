@@ -1,0 +1,43 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D spherical shell mantle convection model with the following key characteristics:
+
+Geometry and Timing:
+- 2D spherical shell geometry
+- Inner radius 3,480 km, outer radius 6,370 km
+- Total simulation time of 1 billion years
+- Use years as time unit
+
+Physics and Composition:
+- Two compositional fields: mantle and continent
+- Particle-based compositional tracking
+- Isentropic compression formulation
+- Latent heat and phase transitions in mantle (410 km and 660 km depths)
+- Heating models: latent heat, adiabatic, constant radiogenic, and shear heating
+
+Material Model:
+- Compositing material model with visco-plastic rheology
+- Temperature-dependent viscosity
+- Dislocation and diffusion creep mechanisms
+- Phase transition effects on density and viscosity
+- Density variations between mantle and continental regions
+
+Boundary Conditions:
+- Fixed temperature boundaries (300K outer, 3700K inner)
+- Tangential velocity at inner and outer boundaries
+- Radial gravity with 9.81 m/s²
+
+Numerical Setup:
+- Initial global mesh refinement of 3
+- Adaptive refinement up to 4 levels
+- Refinement strategy based on minimum function, viscosity, and velocity
+- Block GMG Stokes solver
+- Net rotation nullspace removal
+
+Postprocessing:
+- Comprehensive statistics tracking
+- Particle tracking
+- Visualization of material properties, temperature, stress, and velocity
+- Depth averaging and heat flux calculations
+
+Ensure the model captures the complex rheological and thermal evolution of a continental mantle convection system with phase transitions.

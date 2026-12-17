@@ -1,0 +1,66 @@
+set Dimension = 2
+set End time = 3e8
+set Resume computation = true
+set Nonlinear solver tolerance = 1e-4
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1000000
+    set Y extent = 660000
+  end
+end
+
+subsection Material model
+  set Model name = melt boukare
+  subsection Melt boukare
+    set Melting time scale for operator splitting = 1000
+  end
+end
+
+subsection Melt settings
+  set Include melt transport = true
+  set Melt scaling factor threshold = 1e-8
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Initial temperature model
+  set Model name = adiabatic
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, top, bottom
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 4
+  set Initial adaptive refinement = 2
+  set Time steps between mesh refinement = 3
+end
+
+subsection Solver parameters
+  subsection Operator splitting parameters
+    set Reaction solver type = fixed step
+    set Reaction time step = 200
+    set Reaction time steps per advection step = 20
+  end
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, statistics
+end

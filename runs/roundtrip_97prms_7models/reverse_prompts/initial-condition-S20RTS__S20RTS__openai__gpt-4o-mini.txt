@@ -1,0 +1,17 @@
+Generate an ASPECT parameter file for a 3D spherical shell convection model with a prescribed initial condition based on the S20RTS shear wave velocity model. The model should have the following specifications:
+
+1. **Geometry**: Use a spherical shell with an inner radius of 3481 km and an outer radius of 6371 km.
+2. **Dimension**: Set to 3.
+3. **End Time**: Set to 0, and use years instead of seconds for output.
+4. **Pressure Normalization**: Normalize pressure at the surface with a surface pressure of 0 and an adiabatic surface temperature of 1600 K.
+5. **Solver Parameters**: Specify a linear solver tolerance of 1e-4.
+6. **Boundary Temperature Model**: Set fixed temperature boundary indicators to "top" and "bottom" with inner temperature at 2000 K and outer temperature at 1000 K.
+7. **Gravity Model**: Use a radial constant model with a magnitude of 10 m/s².
+8. **Initial Temperature Model**: Use the S40RTS perturbation model with an initial condition file named "S20RTS.sph", no degree 0 removal, a Vs to density scaling of 0.15, a thermal expansion coefficient of 3e-5, and a reference temperature of 1600 K.
+9. **Material Model**: Use a simple material model with a reference density of 3300 kg/m³, viscosity of 1e21 Pa·s, thermal expansion coefficient of 3e-5, reference temperature of 1600 K, thermal conductivity of 4.125 W/(m·K), and reference specific heat of 1250 J/(kg·K).
+10. **Mesh Refinement**: Set initial global refinement to 2 and no adaptive refinement.
+11. **Boundary Velocity Model**: Use free slip at the inner and outer boundaries.
+12. **Postprocessing**: Output geoid, velocity statistics, heat flux map, heat flux statistics, dynamic topography, and basic statistics. Set the output format to VTU, and specify output variables including geoid, dynamic topography, heat flux map, material properties, and gravity. Include a subsection for the heat flux map to output point-wise heat flux.
+13. **Nullspace Removal**: Set to remove nullspace with net rotation.
+
+Ensure that all parameters are correctly nested within their respective subsections and follow ASPECT syntax conventions.

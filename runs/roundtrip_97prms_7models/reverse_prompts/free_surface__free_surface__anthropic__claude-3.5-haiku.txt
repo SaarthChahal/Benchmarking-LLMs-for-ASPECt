@@ -1,0 +1,37 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D free surface model of a rising thermal blob in a box domain, demonstrating surface topography evolution. Use the following key specifications:
+
+Geometry:
+- 2D box
+- 500 km wide, 200 km tall
+- Vertical downward gravity
+- Free surface deformation at top boundary
+
+Physics:
+- Thermal blob initial condition centered at (250 km, 100 km)
+- Initial blob temperature of 200°C
+- Zero boundary temperatures
+- Simple material model with low thermal conductivity
+- Free slip side and bottom boundaries
+- No adaptive mesh refinement
+
+Simulation Controls:
+- Total simulation time: 20 million years
+- Time units in years
+- Initial time step limited to 1000 years
+- Maximum time step increase of 30% per step
+- Pressure normalization disabled
+- Free surface stabilization theta = 0.5
+
+Postprocessing:
+- Visualize model output
+- Track velocity statistics
+- Record topography evolution at each time step
+
+Material Properties:
+- Reference density: 3300 kg/m³
+- Specific heat: 1250 J/kg/K
+- Thermal expansion: 4e-5 1/K
+- Viscosity: 1e20 Pa·s
+- Thermal conductivity: 1.0 W/m/K

@@ -1,0 +1,42 @@
+Here's a concise prompt to regenerate this 3D spherical shell mantle convection model:
+
+Generate an ASPECT .prm file for a 3D spherical shell mantle convection model with the following characteristics:
+
+Geometry:
+- 3D spherical shell domain
+- Inner radius: 3481 km
+- Outer radius: 6371 km
+
+Physics:
+- Thermal convection with harmonic temperature perturbation
+- Degree 4, order 2 initial temperature anomaly
+- 500K magnitude perturbation
+- Reference temperature: 1600K
+- Constant gravity field (10 m/s²)
+
+Boundary Conditions:
+- Bottom temperature: 2000K
+- Top temperature: 1000K
+- Free slip velocity boundaries at top and bottom
+- Zero surface pressure normalization
+
+Material Properties:
+- Simple material model
+- Reference density: 3300 kg/m³
+- Viscosity: 1e21 Pa·s
+- Thermal expansion: 3e-5 1/K
+- Thermal conductivity: 4.125 W/m·K
+- Reference specific heat: 1250 J/kg·K
+
+Numerical Setup:
+- 2 global mesh refinement steps
+- No adaptive refinement
+- Time: Instantaneous solution (0 years)
+
+Postprocessing:
+- Output velocity statistics
+- Dynamic topography
+- Visualization (VTU format)
+- Basic statistics
+- Geoid anomalies
+- Visualize density, viscosity, geoid, dynamic topography

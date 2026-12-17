@@ -1,0 +1,20 @@
+set Dimension = 2
+
+set Output directory = output-rectangle-pure-shear
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1
+    set Y extent = 1
+  end
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = left x: function, right x: function, bottom y: function, top y: function
+  subsection Function
+    set Variable names = x,y
+    set Function constants = v=0.5
+    set Function expression = if (x<0.5,v,-v) ; if (y<0.5,-v,v)
+  end
+end

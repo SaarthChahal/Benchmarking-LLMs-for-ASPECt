@@ -1,0 +1,89 @@
+Here is a complete ASPECT .prm file generated from the provided context:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = spherical shell
+  subsection Spherical shell
+    set Inner radius = 3481000
+    set Outer radius = 6371000
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference viscosity = 1e21
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top
+end
+
+subsection Initial temperature model
+  set List of model names = function
+  subsection Function
+    set Coordinate system = spherical
+    set Variable names = r,phi
+    set Function expression = 1600 - 1327 * (r-3481000)/(6371000-3481000)
+  end
+end
+
+subsection Mesh refinement
+  set Initial adaptive refinement = 4
+  set Initial global refinement = 6
+  set Minimum refinement level = 6
+  set Normalize individual refinement criteria = true
+  set Refinement criteria merge operation = plus
+  set Coarsening fraction = 0.01
+  set Refinement fraction = 0.95
+  set Run postprocessors on initial refinement = false
+  set Skip solvers on initial refinement = true
+  set Skip setup initial conditions on initial refinement = true
+  set Strategy = minimum refinement function, viscosity
+  set Time steps between mesh refinement = 16
+  subsection Minimum refinement function
+    set Coordinate system = depth
+    set Variable names = r,phi,t
+    set Function constants = vel=150e3, L=100e3, crust=10e3
+    set Function expression = if(r<crust,10,if(r<L,9,if(r<vel,8,6)))
+  end
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics, heating statistics, maximum depth of field, composition velocity statistics, viscous dissipation statistics, trench location
+  subsection Visualization
+    set List of output variables = material properties, strain rate, error indicator
+    set Time between graphical output = 5e5
+    subsection Material properties
+      set List of material properties = density, viscosity
+    end
+  end
+  subsection Trench location
+    set Name of trench compositional field = BOC_OP
+  end
+  subsection Composition velocity statistics
+    set Names of selected compositional fields = BOC_SP, SHB_SP, thermal_SP
+  end
+end
+
+subsection Termination criteria
+  set Checkpoint on termination = true
+  set Termination criteria = end time
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance = 1e-6
+  end
+end

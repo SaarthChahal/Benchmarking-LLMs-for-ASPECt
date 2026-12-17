@@ -1,0 +1,15 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D cylindrical annulus model with the following key features:
+
+- Dimension: 2D
+- Geometry: Spherical shell with an outer radius of 6371 km and an inner radius of 3481 km
+- Initial temperature: Function with a radial and azimuthal (phi) dependence, starting at 1600 K with a 10 K sinusoidal variation in phi
+- Boundary temperatures: Constant 2000 K at the inner boundary, 0 K at the outer boundary
+- Boundary velocities: Tangential velocity boundary conditions applied at the top and bottom
+- Gravity: Radial constant with a magnitude of 10 m/s^2
+- Material model: Simple model with reference density 4000 kg/m^3, specific heat 1250 J/kg/K, thermal conductivity 4 W/m/K, thermal expansivity 3e-5 1/K, and viscosity 1e23 Pa-s
+- Mesh: Initial global refinement of 4, no initial adaptive refinement, output every 5 time steps
+- Postprocessing: Velocity statistics and visualization
+
+The model is run for 100 time steps using the Boussinesq approximation and pressure normalization at the surface.

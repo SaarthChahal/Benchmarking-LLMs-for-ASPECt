@@ -1,0 +1,7 @@
+The ASPECT model is a 2D box geometry with dimensions 2x1. The simulation runs from time 0 to 20, using seconds as the time unit. The boundary temperature model fixes temperatures at the top and bottom boundaries, with values of 0 and 1, respectively. The boundary velocity model specifies tangential velocities on the left, right, and bottom boundaries, and a prescribed velocity on the top boundary using a function of x, z, and t. Gravity is modeled as vertical.
+
+The initial temperature is defined by a function of x and z, decreasing linearly with height. The material model is simple, with specified thermal conductivity, thermal expansion coefficient, and viscosity. Mesh refinement is set with an initial global refinement level of 5 and no adaptive refinement.
+
+Postprocessing includes visualization and particle tracking, with outputs every 0.1 time units. Two compositional fields are advected, with initial conditions defined by a function: one field is 1 in the lower 0.2 height units, and the other is 1 in the upper 0.2 height units.
+
+Particles are used to track properties such as function, initial composition, initial position, and pT path. A random uniform generator initializes 50,000 particles. The output directory is specified as "output-composition-passive-particles-properties".

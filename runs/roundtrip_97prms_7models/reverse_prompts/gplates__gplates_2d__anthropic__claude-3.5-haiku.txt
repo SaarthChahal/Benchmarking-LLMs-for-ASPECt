@@ -1,0 +1,46 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D spherical shell geodynamics model with the following characteristics:
+
+Geometry:
+- 2D spherical shell geometry
+- Inner radius: 3481 km
+- Outer radius: 6336 km
+
+Time and Scaling:
+- Use years instead of seconds
+- Total simulation time: 300 million years
+- Adiabatic surface temperature: 1600 K
+
+Physics:
+- Simple material model with temperature-dependent viscosity
+- Reference viscosity: 1e22 Pa·s
+- Thermal viscosity exponent: 5.0
+- Reference temperature: 1600 K
+
+Boundary Conditions:
+- Temperature boundaries:
+  * Inner boundary: 2600 K
+  * Outer boundary: 273 K
+- Velocity boundaries:
+  * Top boundary: prescribed using GPlates model
+  * Bottom boundary: tangential flow
+- GPlates velocity model with current day plate configuration
+
+Initial Conditions:
+- Adiabatic temperature profile
+- Top boundary layer age: 50 million years
+
+Numerical Setup:
+- Gravity: radial constant (magnitude 10 m/s²)
+- Mesh refinement:
+  * Initial global refinement: 5
+  * Initial adaptive refinement: 1
+  * Refinement strategy: temperature-based
+  * Refinement interval: every 2 time steps
+
+Postprocessing:
+- Output visualization in VTU format
+- Graphical output every 1 million years
+- Depth averaging
+- Velocity, temperature, and heat flux statistics tracking

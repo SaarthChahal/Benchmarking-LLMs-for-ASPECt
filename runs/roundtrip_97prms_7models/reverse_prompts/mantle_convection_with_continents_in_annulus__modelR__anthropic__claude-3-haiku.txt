@@ -1,0 +1,9 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D spherical shell model of mantle convection with continental material. The geometry has an inner radius of 3480 km and an outer radius of 6370 km. The model uses a composite material model with two compositional fields: 1_mantle and 3_continent. 
+
+The material model has a visco-plastic rheology with dislocation and diffusion creep, phase transitions at 410 and 660 km depth, and density and thermal properties that vary by composition. The boundary conditions are fixed temperature at the inner and outer boundaries, with 3700 K at the inner core and 300 K at the outer surface. Tangential velocity boundary conditions are applied at the inner and outer shells.
+
+The model includes adiabatic heating, constant radiogenic heating, and shear heating. Mesh refinement is based on a minimum refinement function that increases resolution at depth. The postprocessing includes velocity and temperature statistics, visualization of material properties and derived fields, particle tracking, and depth averaging.
+
+This is a complex mantle convection model with continental material, phase transitions, and detailed material properties. It requires careful configuration of the composite material model, boundary conditions, heating sources, and mesh refinement to capture the key physics.

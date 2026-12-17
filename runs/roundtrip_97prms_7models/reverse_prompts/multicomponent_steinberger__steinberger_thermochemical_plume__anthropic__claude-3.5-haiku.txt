@@ -1,0 +1,39 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D spherical shell geodynamics model of a thermochemical plume using the Steinberger material model, with the following key characteristics:
+
+Geometry:
+- Spherical shell domain
+- Inner radius 3481 km
+- Outer radius 6371 km
+- 90-degree opening angle
+
+Physics:
+- Multicomponent model with one compositional field (basalt fraction)
+- Steinberger material model with multiple material files
+- Adiabatic heating
+- Lateral viscosity variations
+- Half-space cooling initial temperature setup
+
+Boundary Conditions:
+- Inner boundary temperature: 3550 K
+- Outer boundary temperature: 288 K
+- Free slip velocity boundaries
+- Radial constant gravity (9.81 m/s²)
+
+Initial Conditions:
+- Compositional anomaly centered at (2744.3 km, 2744.3 km)
+- Temperature anomaly with 450 K excess temperature
+- Depth-dependent composition and temperature variations
+
+Numerical Setup:
+- Time integration to 300 million years
+- CFL number 1.0
+- Initial global mesh refinement of 7
+- Adaptive refinement based on temperature
+- Output visualization and statistics every 5 million years
+
+Simulation Parameters:
+- Use years instead of seconds
+- Maximum initial time step of 10,000 years
+- Adiabatic surface temperature of 1600 K

@@ -1,0 +1,21 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 3D box with dimensions set as follows: X extent = 128,000 m, Y extent = 96,000 m, Z extent = 16,000 m, with X repetitions = 8 and Y repetitions = 3.
+
+2. **Mesh Deformation**: The top boundary has a free surface with vertical surface velocity projection.
+
+3. **Material Model**: Use the "drucker prager" model with harmonic average only viscosity. Set the reference density to 2800 kg/m³. The viscosity parameters are: Minimum viscosity = 1e19 Pa·s, Maximum viscosity = 1e25 Pa·s, Reference strain rate = 1e-20 s⁻¹, Angle of internal friction = 30 degrees, and Cohesion = 20e6 Pa.
+
+4. **Gravity Model**: Use a vertical gravity model with a magnitude of 9.81 m/s².
+
+5. **Boundary Conditions**: For the boundary velocity model, set tangential velocity boundary indicators to "front" and "back", and prescribed velocity boundary indicators to "left", "right", and "bottom" with a specified function for each. The function expression is defined as: if (x<56e3 && y<=48e3 | x<72e3 && y>48e3, -1*cm/year, 1*cm/year) ; 0 ; 0.
+
+6. **Initial Temperature Model**: Use a function model where the function expression is set to 0.
+
+7. **Mesh Refinement**: Set initial adaptive refinement and initial global refinement to 2, with a refinement fraction of 0.9, strategy as "strain rate", coarsening fraction of 0.05, minimum refinement level of 2, and time steps between mesh refinement set to 1. Enable postprocessing on initial refinement.
+
+8. **Postprocessing**: Include postprocessors for visualization, velocity statistics, topography, and pressure statistics. For visualization, output variables include material properties, strain rate, error indicator, and partition, with time between graphical output set to 0.
+
+9. **Solver Parameters**: Set linear solver tolerance to 1e-9 and maximum number of expensive Stokes solver steps to 0.
+
+10. **Global Parameters**: Set the start time to 0, end time to 1e6, use years instead of seconds, CFL number to 0.5, output directory to "output-crustal_model_3D", nonlinear solver scheme to "single Advection, iterated Stokes", nonlinear solver tolerance to 1e-8, max nonlinear iterations to 100, pressure normalization to "no", and timing output frequency to 1.

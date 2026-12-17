@@ -1,0 +1,81 @@
+set Dimension = 2
+set Use years in output instead of seconds = true
+set Pressure normalization = surface
+
+subsection Geometry model
+  set Model name = spherical shell
+  subsection Spherical shell
+    set Inner radius = 3481000
+    set Outer radius = 6371000
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference density = 4000
+    set Reference specific heat = 1250
+    set Thermal conductivity = 4
+    set Thermal expansion coefficient = 3e-5
+    set Viscosity = 1e23
+  end
+end
+
+subsection Gravity model
+  set Model name = radial constant
+  subsection Radial constant
+    set Magnitude = 10
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = inner, outer
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Inner temperature = 2000
+    set Outer temperature = 0
+  end
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = inner, outer
+  set Tangential velocity boundary indicators = inner, outer
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function expression = 1600 + 10*sin(10*phi)
+  end
+end
+
+subsection Heating model
+  set List of model names = adiabatic heating
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 4
+  set Strategy = fixed fraction
+  set Refinement fraction = 0.3
+  set Coarsening fraction = 0.03
+  set Time steps between mesh refinement = 1e9
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics
+  subsection Visualization
+    set Time between graphical output = 5
+  end
+end
+
+subsection Solver parameters
+  set Temperature solver tolerance = 1e-12
+  set Composition solver tolerance = 1e-12
+  set Stokes solver tolerance = 1e-12
+  set Use conjugate Gradients for Stokes = true
+end
+
+subsection Termination criteria
+  set Termination criteria = end step
+  set End step = 100
+end

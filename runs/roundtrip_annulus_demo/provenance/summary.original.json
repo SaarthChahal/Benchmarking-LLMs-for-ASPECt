@@ -1,0 +1,22 @@
+[
+  {
+    "source_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\source_prm_dataset\\files\\2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "deepseek/deepseek-v3.2",
+    "reverse_prompt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_annulus_demo\\reverse_prompts\\2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.txt",
+    "regenerated_prm_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_annulus_demo\\regenerated_prms\\2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.prm",
+    "validation_log_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_annulus_demo\\validation_logs\\2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": null
+  },
+  {
+    "source_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\source_prm_dataset\\files\\2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "qwen/qwen3-32b",
+    "reverse_prompt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_annulus_demo\\reverse_prompts\\2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.txt",
+    "regenerated_prm_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_annulus_demo\\regenerated_prms\\2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.prm",
+    "validation_log_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_annulus_demo\\validation_logs\\2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": null
+  }
+]

@@ -1,0 +1,17 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D spherical shell convection model with the following key features:
+
+- Dimension: 2D
+- Geometry: Spherical shell with inner radius of 3480 km and outer radius of 6370 km
+- Material Model: Depth-dependent model with a simple base model, using a viscosity depth file
+- Boundary Conditions:
+  - Velocity: Zero velocity at inner boundary, tangential velocity at outer boundary
+  - Temperature: Fixed temperatures of 3450 K at inner boundary and 1060 K at outer boundary
+- Initial Temperature: Function with radial dependence plus spherical harmonic perturbations
+- Gravity: Radial constant with magnitude of 10 m/s^2
+- Heating: Constant radiogenic heating rate of 1e-12 W/kg
+- Mesh Refinement: Initial global refinement of 5, using a temperature-based strategy
+- Postprocessing: Visualization, velocity/temperature/heat flux statistics, depth averaging
+
+The model is run for 5 billion years using a CFL number of 1. Output is written to the "output_bunge_et_al" directory.

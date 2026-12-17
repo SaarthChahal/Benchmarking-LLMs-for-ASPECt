@@ -1,0 +1,13 @@
+Generate a 3D spherical shell convection model with a prescribed harmonic perturbation initial condition. Use a spherical shell geometry with inner radius 3481 km and outer radius 6371 km. Set the dimension to 3 and the end time to 0 seconds (instantaneous solution). Use years for time units and set the output directory to 'output-shell_3d_postprocess'. Normalize pressure to zero average at the surface.
+
+For the material model, use the 'simple' model with constant density 3300 kg/m³, viscosity 1e21 Pa·s, thermal expansion coefficient 3e-5 K⁻¹, reference temperature 1600 K, thermal conductivity 4.125 W/(m·K), and specific heat 1250 J/(kg·K).
+
+Apply fixed temperature boundary conditions at both the inner ('bottom') and outer ('top') boundaries using the 'spherical constant' model, with inner temperature 2000 K and outer temperature 1000 K. Use a radial constant gravity model with magnitude 10 m/s².
+
+For the initial temperature, use a 'harmonic perturbation' model with lateral wave numbers 4 and 2, magnitude 500 K, and reference temperature 1600 K.
+
+Set tangential velocity (free-slip) boundary conditions on both the inner and outer boundaries.
+
+Use an initial global mesh refinement of 2 levels with no adaptive refinement.
+
+Configure postprocessing to include velocity statistics, dynamic topography, visualization, basic statistics, and geoid. In the visualization subsection, output in VTU format with variables: geoid, dynamic topography, material properties (density and viscosity), and gravity. Set the number of grouped files to 1.

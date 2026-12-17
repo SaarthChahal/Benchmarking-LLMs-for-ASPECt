@@ -1,0 +1,26 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the given ASPECT model:
+
+This is a 2D box convection model with the following key features:
+
+- Dimension: 2D
+- Geometry: Box with unit extents in X and Y
+- Initial temperature: Linear profile from 1 at bottom to 0 at top, plus a small cosine perturbation
+- Boundary conditions: 
+  - Temperature: Heated from bottom (1) and cooled from top (0), insulated on left and right
+  - Velocity: Tangential flow allowed on all boundaries
+- Material model: Simple, with constant reference properties
+- Gravity: Vertical with magnitude 1e4 (Rayleigh number)
+- Mesh: Globally refined 4 times, no adaptivity
+- Postprocessing: Velocity/temperature statistics, heat flux, and visualization output every 0.01 time units
+
+The model uses the Boussinesq approximation and runs for a total time of 0.5.
+
+The key ASPECT configuration blocks are:
+- Geometry model: Box
+- Initial temperature model: Function
+- Boundary temperature model: Box 
+- Boundary velocity model: Tangential indicators
+- Gravity model: Vertical
+- Material model: Simple
+- Mesh refinement
+- Postprocess

@@ -1,0 +1,23 @@
+Generate a 3D ASPECT model of a mid-ocean ridge with a transform fault, replicating Behn et al. (2007) Case 1 with constant viscosity. Use a 3D Cartesian box geometry (250×100×100 km) with 5×2×2 initial mesh repetitions. Configure the Geodynamic World Builder for initial temperature via file `$ASPECT_SOURCE_DIR/contrib/world_builder/cookbooks/3d_cartesian_transform_fault/3d_cartesian_transform_fault.wb`.  
+
+Set end time to 10 million years with output directory `transform-fault-behn-2007`. Apply surface pressure normalization (0 Pa) and adiabatic surface temperature 1573.15 K. Use nonlinear solver with iterated Advection and Stokes scheme (tolerance 1e-5, max 50 iterations).  
+
+For boundary velocity:  
+- Tangential indicators on `front` and `back`  
+- Prescribed function on `top` with spreading rate 0.03 m/yr using conditional expression:  
+  `if(x<50000 || (x<200000 && y<50000), -spreading_rate, spreading_rate); 0; 0`  
+- Lithostatic pressure traction on `right`, `left`, and `bottom` boundaries  
+
+Boundary temperatures:  
+- Fixed 273.15 K on `top`  
+- Fixed 1573.15 K on `bottom`  
+
+Material model:  
+- `visco plastic` with reference temperature 1573.15 K, viscosity 1e19 Pa s (range 1e18–1e23 Pa s)  
+- Diffusion creep with prefactor 5e-20, zero activation energy/volume  
+- Plasticity parameters set to 1e15 Pa (inactive)  
+- Thermal conductivity 3.5 W/m/K, zero thermal expansivity  
+
+Gravity: vertical 10.0 m/s². Mesh refinement: 4 global refinements, minimum refinement level 4, with adaptive refinement function increasing resolution near transform fault (expression: `if((x<60000 && x>40000 && y>45000 && z>70000) || (x<210000 && x>190000 && y<=55000 && z>70000) || ((x>40000 && x<210000 && y>40000 && y<60000 && z>70000)), 6, 4)`).  
+
+Postprocess visualization (VTU format, 1e5 year interval) with material properties (density, viscosity, thermal conductivity), nonadiabatic temperature, strain rate, and melt fraction. Include velocity and mass flux statistics. Use GMRES Stokes solver with block GMG (restart 200, 5000 cheap steps).

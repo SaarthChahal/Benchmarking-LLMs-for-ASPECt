@@ -1,0 +1,43 @@
+Here's a concise prompt to regenerate this continental extension model:
+
+Create a 2D continental extension model with the following key characteristics:
+
+Geometry and Dimensions:
+- 2D box geometry
+- 200 km wide, 100 km tall
+- Mesh initially globally refined to 3 levels, with adaptive refinement to 4 levels in central region
+
+Tectonic Extension:
+- Horizontal extension rates of 0.25 cm/year on left and right boundaries
+- Vertical velocity of 0.25 cm/year at bottom boundary
+- Free surface with normal projection and slight diffusion
+
+Compositional Fields:
+- 5 fields: non-initial plastic strain, plastic strain, upper crust, lower crust, mantle lithosphere
+- Tracked using particles
+- Initial composition with horizontal layering
+- Random initial plastic strain in central region
+
+Thermal and Rheological Setup:
+- Temperature range from 273K (surface) to 1613K (bottom)
+- Continental geotherm with heat production in crust layers
+- Visco-plastic material model with:
+  - Dislocation creep rheology
+  - Drucker-Prager plasticity
+  - Strain weakening mechanism
+  - Viscosity limits between 1e18-1e26 Pa·s
+
+Boundary Conditions:
+- Fixed temperatures at top and bottom
+- Insulating side boundaries
+- Prescribed horizontal and vertical velocities
+- Compositional inflow at bottom boundary
+
+Simulation Parameters:
+- Total simulation time: 5 million years
+- Nonlinear solver tolerance: 1e-5
+- Maximum time step: 10,000 years
+
+Postprocessing:
+- Track particles, composition, temperature, topography, and material statistics
+- Visualize material properties, heat flux, and strain rate

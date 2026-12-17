@@ -1,0 +1,38 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Generate a 2D van Keken et al. thermochemical composition benchmark model with the following characteristics:
+
+Geometry:
+- Box geometry
+- X extent of 0.9142
+- Y extent of 1.0000
+
+Physics:
+- Volume of fluid (VOF) compositional field
+- Single compositional field driven by a level set initial condition
+- Vertical gravity model with magnitude 10
+- Simple material model with density differential for composition
+- No thermal effects (temperature set to 0)
+
+Boundary Conditions:
+- Tangential velocity on left and right boundaries
+- Zero velocity on top and bottom boundaries
+
+Numerical Setup:
+- 2D model
+- Initial global mesh refinement of 6
+- Discontinuous composition discretization
+- Volume of fluid interface refinement strategy
+- CFL number of 0.5
+- End time of 2000 seconds
+
+Postprocessing:
+- Visualization output
+- Velocity and composition statistics
+- VOF values and interface reconstruction output
+
+Key Parameters:
+- Reference density: 1010
+- Viscosity: 100
+- Thermal expansion coefficient: 0
+- Density differential for composition: -10

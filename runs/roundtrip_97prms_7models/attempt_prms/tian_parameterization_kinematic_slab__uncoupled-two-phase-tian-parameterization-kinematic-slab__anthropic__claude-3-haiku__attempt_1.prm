@@ -1,0 +1,99 @@
+Here is a complete ASPECT .prm file that matches the reverse-engineered description:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1
+    set Y extent = 1
+  end
+end
+
+subsection Material model
+  set Model name = tian
+  subsection Tian model
+    set Reference solid density = 3300
+    set Reference fluid density = 3000
+    set Reference solid viscosity = 1e21
+    set Reference fluid viscosity = 1
+    set Solid compressibility = 0
+    set Fluid compressibility = 0
+    set Solid thermal expansivity = 3e-5
+    set Fluid thermal expansivity = 3e-5
+    set Permeability coefficient = 1e-8
+    set Melt fraction coefficient = 1e-2
+    set Depletion buoyancy number = 0
+    set Reaction buoyancy number = 0
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = left, right, bottom, top
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1600
+    set Top temperature = 273
+    set Left temperature = 1600
+    set Right temperature = 1600
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left
+  set Prescribed velocity boundary indicators = left
+  subsection Prescribed Velocity
+    set Velocity function = function
+    subsection Function
+      set Variable names = x,y
+      set Function expression = 0; -0.01
+    end
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Variable names = x,y
+    set Function expression = 1600 - 1327*y/660000
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 6
+  set Names of fields = solid, fluid, reaction_progress, depletion, porosity, melt_fraction
+  set Compositional field methods = field, field, field, field, field, field
+end
+
+subsection Melt settings
+  set Include melt transport = true
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 3
+  set Initial adaptive refinement = 2
+  set Strategy = composition
+  set Refinement fraction = 0.3
+  set Coarsening fraction = 0.05
+end
+
+subsection Heating model
+  set List of model names = shear heating, adiabatic heating
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance = 1e-8
+    set Number of cheap Stokes solver steps = 1000
+  end
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, composition statistics, velocity statistics
+  subsection Visualization
+    set List of output variables = material properties, melt fraction
+    subsection Material properties
+      set List of material properties = density, viscosity, thermal expansivity
+    end
+  end
+end

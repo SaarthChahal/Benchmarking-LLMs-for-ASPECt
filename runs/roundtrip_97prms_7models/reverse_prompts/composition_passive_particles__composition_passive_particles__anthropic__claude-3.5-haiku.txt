@@ -1,0 +1,36 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Generate a 2D passive compositional advection model with particles in a box domain, featuring:
+
+Geometry:
+- 2D box geometry
+- 2x1 domain extent
+- Cartesian coordinates
+
+Physics:
+- Passive compositional advection with two compositional fields
+- Initial composition defined by vertical zones (bottom 0.2 and top 0.2 height)
+- Vertical gravity
+- Simple material model with thermal expansion
+- Temperature gradient from bottom (1) to top (0)
+
+Boundary Conditions:
+- Fixed temperature at top and bottom boundaries
+- Tangential velocity on left, right, bottom
+- Prescribed top boundary velocity with time-dependent sinusoidal function
+- Velocity ranges from -1 to 1 based on x-position and time
+
+Numerical Setup:
+- Initial global mesh refinement of 5
+- No adaptive refinement
+- Simulation time: 0 to 7.2 seconds
+- Particle tracking enabled (1000 random uniform particles)
+
+Postprocessing:
+- Visualization output every 0.1 time units
+- Particle output every 0.1 time units in VTU format
+
+Material Properties:
+- Thermal conductivity: 1e-6
+- Thermal expansion coefficient: 1e-4
+- Constant viscosity: 1

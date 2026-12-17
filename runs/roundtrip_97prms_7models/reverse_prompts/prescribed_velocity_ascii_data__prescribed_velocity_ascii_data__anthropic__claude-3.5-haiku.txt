@@ -1,0 +1,21 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D prescribed velocity model using an ASCII data plugin for initial composition and temperature. The model represents a box geometry with dimensions 799 km x 499 km, using a vertical gravity model and multicomponent material properties. Key features include:
+
+- 2D box geometry with 799 km x 499 km extent
+- Vertical gravity model with magnitude 10
+- Multicomponent material model with:
+  * Density: 3300 kg/m³
+  * Specific heat: 2500 J/kg/K
+  * Thermal conductivity: 4.7 W/m/K
+  * Thermal expansivity: 6e-5 1/K
+  * Viscosity: 1e19 Pa·s
+- Initial composition and temperature from ASCII data files
+- Prescribed velocities using ASCII data plugin
+- Zero velocity boundary conditions
+- Visualization postprocessor with material properties and strain rate outputs
+- Simulation runs for 10 million years with CFL number 1.0
+- Uses years as time unit
+- No mesh refinement
+
+The model requires a custom shared library for prescribed velocity ASCII data handling.

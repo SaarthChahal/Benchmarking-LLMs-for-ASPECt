@@ -1,0 +1,114 @@
+set Dimension = 3
+set End time = 5e6
+set CFL number = 0.5
+set Pressure normalization = false
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 210000
+    set Y extent = 210000
+    set Z extent = 30000
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Material model
+  set Model name = visco plastic
+  subsection Visco Plastic
+    set Reference viscosity = 1e21
+    set Reference strain rate = 1e-15
+    set Minimum strain rate = 1e-20
+    set Minimum viscosity = 1e18
+    set Maximum viscosity = 1e24
+    set Thermal viscosity exponent = 0.0
+    set Thermal bulk viscosity exponent = 0.0
+    set Strain rate weakening factors = 1.0, 1.0
+    set Strain weakening mechanism = plastic strain only
+    set Cohesion weakening factors = 1.0, 0.25
+    set Friction weakening factors = 1.0, 0.25
+    set Start plastic strain weakening intervals = 0.25
+    set End plastic strain weakening intervals = 1.25
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function constants = 
+    set Variable names = x,y,z
+    set Function expression = 293
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = left, right, front, back, bottom, top
+  set List of model names = box
+  subsection Box
+    set Left temperature = 293
+    set Right temperature = 293
+    set Front temperature = 293
+    set Back temperature = 293
+    set Bottom temperature = 293
+    set Top temperature = 293
+  end
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = left, right
+  set Tangential velocity boundary indicators = front, back, bottom
+  set List of model names = function
+  subsection Function
+    set Variable names = x,y,z,t
+    set Function constants = L=210000, rate=1.51e-15
+    set Function expression = if(x<1e-10, rate*L, if(x>L-1e-10, -rate*L, 0)); 0; 0
+  end
+end
+
+subsection Initial composition model
+  set List of model names = function
+  subsection Function
+    set Function constants = 
+    set Variable names = x,y,z
+    set Function expression = 0; 0; if(z<15000, 1, 0)
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 3
+  set Names of fields = noninitial_plastic_strain, plastic_strain, lower_crust
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 2
+  set Initial adaptive refinement = 2
+  set Strategy = strain rate
+  set Refinement fraction = 0.3
+  set Coarsening fraction = 0.03
+  set Maximum refinement level = 6
+  set Minimum refinement level = 2
+end
+
+subsection Postprocess
+  set List of postprocessors = basic statistics, composition statistics, velocity statistics, visualization, topography
+  subsection Visualization
+    set List of output variables = density, viscosity, strain rate
+  end
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance = 1e-7
+    set Use block AMG = true
+  end
+end
+
+subsection Termination criteria
+  set Termination criteria = end time
+end

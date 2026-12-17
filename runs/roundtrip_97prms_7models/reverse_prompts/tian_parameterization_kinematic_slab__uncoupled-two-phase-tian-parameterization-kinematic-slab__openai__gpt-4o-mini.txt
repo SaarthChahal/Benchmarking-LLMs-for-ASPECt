@@ -1,0 +1,22 @@
+Generate an ASPECT model with the following specifications:
+
+1. **Geometry and Dimension**: The model is based on a pre-existing setup from the file `coupled-two-phase-tian-parameterization-kinematic-slab.prm`, which is included in the configuration.
+
+2. **Output Settings**: Set the output directory to `output_uncoupled_two_phase_tian_parameterization_kinematic_slab`.
+
+3. **Solver Parameters**: 
+   - Under the `Solver parameters` subsection, include a nested `Stokes solver parameters` subsection.
+   - Set the `Linear solver tolerance` to `1e-8` and the `Number of cheap Stokes solver steps` to `1000`.
+
+4. **Compositional Fields**: 
+   - In the `Compositional fields` subsection, set the `Compositional field methods` to `darcy field, field, field, field, field, field`.
+
+5. **Melt Settings**: 
+   - In the `Melt settings` subsection, set `Include melt transport` to `false`.
+
+6. **Postprocessing**: 
+   - In the `Postprocess` subsection, set the `List of postprocessors` to `visualization, composition statistics, velocity statistics`.
+   - Under the nested `Visualization` subsection, set the `List of output variables` to `material properties, melt fraction`.
+   - Further, include a nested `Material properties` subsection where the `List of material properties` is set to `density, viscosity, thermal expansivity`.
+
+Ensure that the model captures the essence of the original setup while noting that the solid-fluid reactions are not fully coupled, with the fluid being advected only by the Darcy velocity.

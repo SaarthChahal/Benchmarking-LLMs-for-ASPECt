@@ -1,0 +1,38 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Create a 2D periodic thermal convection model with the following key characteristics:
+
+Geometry:
+- 2D box domain
+- X direction periodic
+- X extent: 1 million meters
+- Y extent: 500,000 meters
+
+Physics:
+- Thermal convection with initial temperature heterogeneity
+- Two initial hot regions defined by circular regions
+- Vertical gravity model
+- Simple material model with temperature-dependent properties
+
+Boundary Conditions:
+- Bottom boundary temperature: 1000°C
+- Top boundary temperature: 0°C
+- Tangential velocity boundaries at bottom and top
+- Net x-translation nullspace removal
+
+Numerical Setup:
+- Initial global mesh refinement: 6 levels
+- Adaptive refinement based on thermal energy density
+- CFL number: 1.0
+- Time integration to 1 billion years
+- Stokes and temperature polynomial degree: 2
+
+Material Properties:
+- Reference density: 3300 kg/m³
+- Thermal conductivity: 4.7 W/m/K
+- Thermal expansion: 4e-5 1/K
+- Reference viscosity: 1e20 Pa·s
+
+Postprocessing:
+- Visualization output every 1000 years
+- VTU file format

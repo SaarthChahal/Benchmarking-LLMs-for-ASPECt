@@ -1,0 +1,23 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 2D box with dimensions 5000 km wide and 1000 km deep, divided into 5 boxes (1000 x 1000 km). Use the `box` geometry model with `X extent = 5e6`, `Y extent = 1e6`, `X repetitions = 5`, and `Y repetitions = 1`.
+
+2. **Formulation**: Use a custom formulation with incompressible mass conservation and a temperature equation based on a reference density profile.
+
+3. **Material Model**: Implement a simple material model with a reference density of 3300 kg/m³, reference specific heat of 1250 J/kg/K, reference temperature of 273 K, thermal conductivity of 4.125 W/m/K, thermal expansion coefficient of 2e-5 1/K, and viscosity of 1e21 Pa s.
+
+4. **Boundary Conditions**: Set fixed temperature boundary indicators at the bottom and top with a bottom temperature of 1673 K and a top temperature of 273 K. Use a free-slip boundary velocity model with tangential velocity boundary indicators on all sides (left, right, bottom, top).
+
+5. **Initial Conditions**: Define the initial temperature using a function expression that varies with depth and position, with constants for surface and mantle temperatures, thermal diffusivity, and subduction parameters.
+
+6. **Mesh Refinement**: Implement an initial global refinement of 3, with a minimum refinement level of 3 and an adaptive refinement strategy based on a function that refines the upper 150 km of the mesh.
+
+7. **Gravity Model**: Use a vertical gravity model with a magnitude of 9.81 m/s².
+
+8. **Postprocessing**: Include visualization, velocity statistics, and temperature statistics as postprocessors, with output format set to gnuplot and time between graphical outputs set to 1e6.
+
+9. **Solver Parameters**: Set the pressure normalization to surface, with a surface pressure of 0, and an adiabatic surface temperature of 273 K. Use a linear solver tolerance of 1e-6.
+
+10. **Output Settings**: Specify the output directory as `output-muparser_temperature_example`, with the simulation running from start time 0 to end time 0, using years instead of seconds.
+
+Ensure all sections are properly nested with `subsection` and `end` syntax, and every parameter line begins with `set `.

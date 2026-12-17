@@ -1,0 +1,7 @@
+Create a 2D ASPECT model with a periodic box geometry. The domain has dimensions of 1,000,000 units in the x-direction and 500,000 units in the y-direction, with periodic boundary conditions in the x-direction. The model uses a simple material model with a reference density of 3300 kg/m³, specific heat of 1250 J/kg/K, thermal conductivity of 4.7 W/m/K, thermal expansion coefficient of 4e-5 1/K, and viscosity of 1e20 Pa·s. The gravity model is vertical with a magnitude of 10 m/s².
+
+Set the boundary temperature model with fixed temperatures at the top (0°C) and bottom (1000°C) boundaries. The initial temperature model is defined using a function that assigns a temperature of 800°C within certain circular regions and 0°C elsewhere. The boundary velocity model specifies tangential velocity conditions at the top and bottom boundaries.
+
+Mesh refinement is controlled by thermal energy density, with initial adaptive refinement set to 2 and global refinement to 6. The refinement fraction is 0.3, and coarsening fraction is 0.03, with mesh refinement occurring every 10 time steps.
+
+The model uses a single advection and single Stokes nonlinear solver scheme, with a CFL number of 1.0. The simulation runs for 1 billion years, with output written to the directory "output-periodic_box". The postprocessing includes visualization output in VTU format every 1000 years. Nullspace removal is applied to eliminate net x translation.

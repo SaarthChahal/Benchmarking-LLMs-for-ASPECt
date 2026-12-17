@@ -1,0 +1,19 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: Set the dimension to 2. Use a geometry model named "chunk" with a subsection defining the chunk's minimum longitude as 45 and maximum longitude as 90.
+
+2. **Material Model**: Include a material model appropriate for the setup, ensuring to specify the model name and any required parameters.
+
+3. **Boundary Conditions**: Define boundary conditions relevant to the model, including temperature and velocity boundaries, with specific indicators as needed.
+
+4. **Initial Conditions**: Set initial conditions for temperature and any other relevant fields, using the appropriate models and parameters.
+
+5. **Mesh Refinement**: Specify mesh refinement settings to ensure adequate resolution in the model.
+
+6. **Postprocessing**: Include any necessary postprocessing steps to visualize or analyze the results.
+
+7. **Output Settings**: Configure output settings to define what data should be recorded and how it should be formatted.
+
+8. **Physics**: Ensure that the model captures the relevant physics for the problem being solved, including any specific features like free surface, melt transport, or compositional fields.
+
+Make sure to use valid ASPECT syntax, including `set` for parameter assignments and `subsection` for nested configurations.

@@ -1,0 +1,133 @@
+Here's the repaired ASPECT parameter file:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = spherical shell
+  
+  subsection Spherical shell
+    set Inner radius = 3481000
+    set Outer radius = 6371000
+  end
+
+  subsection Initial topography model
+    set Model name = ascii data
+    
+    subsection Ascii data model
+      set Data directory = $ASPECT_SOURCE_DIR/cookbooks/tomography_based_plate_motions/input_data/
+      set Data file name = input_topography_smooth_gauss.txt
+    end
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top
+end
+
+set Use years instead of seconds = true
+set Adiabatic surface temperature = 1573.0
+set Nonlinear solver scheme = iterated Advection and Stokes
+set Max nonlinear iterations = 20
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance = 1e-4
+    set Stokes solver type = block GMG
+    set Number of cheap Stokes solver steps = 5000
+    set GMRES solver restart length = 500
+    set Maximum number of expensive Stokes solver steps = 0
+    set Use full A block as preconditioner = true
+    set Linear solver A block tolerance = 1e-2
+  end
+
+  subsection Diffusion solver parameters
+    set Diffusion length scale = 30000
+  end
+end
+
+subsection Adiabatic conditions model
+  set Model name = compute profile
+
+  subsection Compute profile
+    subsection Ascii data model
+      set Data directory = $ASPECT_SOURCE_DIR/data/1D_reference_profiles/
+      set Data file name = prem.txt
+    end
+  end
+end
+
+subsection Mesh refinement
+  set Initial adaptive refinement = 1
+  set Initial global refinement = 4
+  set Strategy = minimum refinement function, composition threshold
+
+  subsection Minimum refinement function
+    set Variable names = depth, y
+    set Function expression = if (depth > 350000, 5, 7)
+  end
+
+  subsection Composition threshold
+    set Compositional field thresholds = 1e6, 1e6, 1e6, 1e6, 1e6, 0.2
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 6
+  set Names of fields = grain_size, Vp, Vs, vs_anomaly, faults, slabs
+  set Compositional field methods = prescribed field, static, static, static, static, prescribed field with diffusion
+end
+
+subsection Initial composition model
+  set List of model names = ascii data, world builder, slab model
+
+  subsection Ascii data model
+    set Data directory = $ASPECT_SOURCE_DIR/cookbooks/tomography_based_plate_motions/input_data/
+    set Data file name = LLNL_model_cropped_cratons_faults.txt.gz
+    set Slice dataset in 2D plane = true
+  end
+
+  subsection World builder
+    set List of relevant compositions = faults
+  end
+
+  subsection Slab model
+    set Data directory = $ASPECT_SOURCE_DIR/cookbooks/tomography_based_plate_motions/input_data/
+    set Data file name = slab2_depth_thickness_2D.txt.gz
+  end
+end
+
+subsection Material model
+  set Model name = tomography based plate motions
+  set Material averaging = harmonic average only viscosity
+
+  subsection Tomography based plate motions model
+    set Use cratons = false
+    set Use slab2 database = true
+    set Slab viscosity = 1e26
+    set Depth to the top of the mid-mantle viscosity layer = 660e3
+    set Depth to the base of the mid-mantle viscosity layer = 800e3
+    set Mid-mantle layer viscosity = 1e20
+    set Use asthenosphere viscosity scaling in cold regions = false
+    set Uppermost mantle thickness = 200e3
+    set Trench weak zone thickness = 50e3
+  end
+end
+
+subsection Formulation
+  set Mass conservation = reference density profile
+end
+
+subsection Postprocess
+  set List of postprocessors = boundary velocity residual statistics, velocity boundary statistics, visualization, heat flux statistics, depth average
+
+  subsection Visualization
+    set List of output variables = adiabat, material properties, gravity, nonadiabatic temperature, heat flux map, strain rate, boundary velocity residual, named additional outputs, surface elevation
+    set Output format = vtu
+    set Interpolate output = false
+  end
+end
+
+Key repairs:
+1. Changed `Adiabatic conditions model` from `reference profile` to `compute profile` to match valid ASPECT options
+2. Adjusted the corresponding subsection to match the new model name
+3. Preserved all other parameters and structure from the original file

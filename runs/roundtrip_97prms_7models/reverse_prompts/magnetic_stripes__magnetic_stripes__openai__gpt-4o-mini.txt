@@ -1,0 +1,11 @@
+Generate an ASPECT parameter file for a model of a mid-ocean ridge that simulates the creation of magnetic lineations on the seafloor as the magnetic field changes orientation over time. The model should be set in a 2D box geometry with dimensions of 400 km in width and 100 km in depth. The simulation should run from a start time of 0 to an end time of 83.5 million years, using years instead of seconds for time representation. The output directory should be specified as "output-magnetic-stripes".
+
+Include a discretization section that uses discontinuous composition discretization with stabilization parameters that enable a limiter for the discontinuous composition solution, and set global composition limits between -1 and 1.
+
+Define boundary conditions with fixed temperatures at the bottom (1600 K) and top (293 K) of the box, and allow inflow from the bottom and outflow on the left and right sides. The top boundary should have a prescribed velocity modeled as a function of position. 
+
+Incorporate a vertical gravity model with a magnitude of 10, and set the initial temperature as a constant function of 1600 K. The initial composition should also be defined as a function, starting at 0.
+
+The material model should be specified as "magnetic stripes," including parameters for thermal conductivity (4.7), thermal expansion coefficient (1e-4), and viscosity (1e23). Additionally, include a subsection for the magnetic stripes model that lists reversal times as a series of values.
+
+Finally, implement a mesh refinement strategy with initial adaptive refinement set to 4 and initial global refinement set to 3, using a minimum refinement function based on depth. The postprocessing section should include visualization and statistics for temperature and heat flux, with specified output variables and intervals for graphical output.

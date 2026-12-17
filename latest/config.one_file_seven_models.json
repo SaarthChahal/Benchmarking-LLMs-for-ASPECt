@@ -1,5 +1,5 @@
 {
-  "run_name": "roundtrip_annulus_7models",
+  "run_name": "roundtrip_annulus_7models_new",
   "key_file": "key.txt",
   "models": [
     "anthropic/claude-3-haiku",

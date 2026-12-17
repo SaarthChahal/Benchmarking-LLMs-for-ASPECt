@@ -1,0 +1,17 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 3D box with dimensions of 1 unit in the X, Y, and Z directions.
+2. **Material Model**: Use the "CPO-induced anisotropic viscosity" model with a reference viscosity of 1e9.
+3. **Initial Temperature Model**: Implement a constant temperature function set to 1600.
+4. **Boundary Conditions**:
+   - **Temperature**: Fixed temperature boundaries at 1600 for all sides (bottom, top, front, back, left, right).
+   - **Velocity**: Prescribed velocity boundary conditions defined by a function that varies with the z-coordinate.
+5. **Initial Composition Model**: Use a function with a constant value of zero for all components.
+6. **Compositional Fields**: Define 14 fields including scalar viscosity and various eigenvalues, with methods for prescribed fields and particles.
+7. **Gravity Model**: A vertical gravity model with a magnitude of 0.
+8. **Mesh Refinement**: Set initial global and adaptive refinement to 0, with no mesh refinement during the simulation.
+9. **Postprocessing**: Include multiple postprocessors such as velocity statistics and visualization, with specific output settings for each.
+10. **Solver Parameters**: Use a block AMG solver for the Stokes equations.
+11. **Simulation Control**: Set the CFL number to 0.1, end time to 0.1, and output directory to "output_Shearbox_CPO_AV". 
+
+Ensure that all parameters are correctly nested under their respective subsections, and use the exact naming conventions as specified in the source file.

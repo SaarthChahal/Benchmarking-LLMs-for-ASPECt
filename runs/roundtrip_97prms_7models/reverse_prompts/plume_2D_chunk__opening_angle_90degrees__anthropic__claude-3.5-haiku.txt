@@ -1,0 +1,15 @@
+Here's a concise reverse-engineering prompt for this ASPECT model:
+
+Generate a 2D geodynamic model of a mantle chunk representing a partial spherical domain, focusing on a longitudinal slice from 0 to 90 degrees. Use a chunk geometry model with a 2D spherical coordinate system. The model appears to be a partial domain representation, likely for studying regional mantle dynamics such as a plume or localized convection phenomenon. The configuration suggests a regional geodynamic simulation with specific longitudinal boundaries. Ensure the regenerated model preserves the chunk geometry, longitude extents, and uses appropriate boundary conditions for a regional mantle simulation.
+
+Key specifications to preserve:
+- Dimension: 2D
+- Geometry: Chunk model
+- Longitude range: 0 to 90 degrees
+- Source file references an additional configuration in "plume2D.prm"
+
+Recommended approach:
+- Set up 2D spherical chunk geometry
+- Configure longitude boundaries exactly as specified
+- Include reference to "plume2D.prm" for complete physics setup
+- Use appropriate boundary conditions for a regional mantle domain

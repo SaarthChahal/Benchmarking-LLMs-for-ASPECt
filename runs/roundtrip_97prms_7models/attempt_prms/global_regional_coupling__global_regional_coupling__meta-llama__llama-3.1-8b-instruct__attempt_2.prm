@@ -1,0 +1,69 @@
+set Dimension = 3
+
+subsection Geometry model
+  set Model name = spherical shell
+  subsection Spherical shell
+    set Radius = 6371
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference viscosity = 1e21
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = outer
+  set Prescribed velocity boundary indicators = south:ascii data, west:ascii data, east:ascii data, north:ascii data
+  subsection Ascii data model
+    set Data directory = $ASPECT_SOURCE_DIR/contrib/python/scripts/regional_velocity_files/
+    set Data file name = chunk_3d_%s.%d.txt
+  end
+end
+
+subsection Boundary traction model
+  set Prescribed traction boundary indicators = inner: initial lithostatic pressure
+  subsection Initial lithostatic pressure
+    set Representative point = 6370e3, 210, -20
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Coordinate system = spherical
+    set Variable names = r,phi
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Mesh refinement
+  set Mesh refinement type = adaptive
+  set Refinement criterion = temperature
+  set Refinement threshold = 1e-3
+end
+
+subsection Solver parameters
+  set Solver type = newton
+  set Tolerance = 1e-6
+end
+
+subsection Termination criteria
+  set Termination criterion = time
+  set End time = 1e6
+end
+
+subsection Postprocess
+  set Postprocess type = visualization
+  set Visualization type = vtk
+end

@@ -1,0 +1,108 @@
+set Dimension = 3
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 210000
+    set Y extent = 210000
+    set Z extent = 30000
+    set Free surface = true
+  end
+end
+
+subsection Mesh refinement
+  set Repetitions in x direction = 7
+  set Repetitions in y direction = 7
+  set Repetitions in z direction = 1
+  set Initial global refinement = 2
+  set Initial adaptive refinement = 2
+  set Mesh refinement criteria = strain rate
+  subsection Strain rate
+    set Refinement fraction = 0.5
+  end
+end
+
+subsection Boundary velocity model
+  set Model name = prescribed velocity
+  subsection Prescribed velocity
+    set Boundary indicators = top, bottom
+    set Velocity components = x
+    set Velocity values = 3.171e-10
+  end
+end
+
+subsection Material model
+  set Model name = visco plastic
+  subsection Visco plastic
+    set Reference viscosity = 1e21
+    set Viscosity models = diffusion creep, strain weakening
+    subsection Diffusion creep
+      set Temperature exponent = 0
+      set Composition exponent = 0
+    end
+    subsection Strain weakening
+      set Factors = 0.25
+      set Strain thresholds = 0.25, 1.25
+    end
+    set Plasticity model = plastic damper
+    subsection Plastic damper
+      set Damping viscosity = 5e19
+    end
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  set Gravity acceleration = 9.81
+end
+
+subsection Boundary temperature model
+  set Model name = fixed temperature
+  set Fixed temperature boundary indicators = top, bottom
+  set Fixed temperature values = 293
+end
+
+subsection Initial temperature model
+  set Model name = box
+  subsection Box
+    set Top temperature = 293
+    set Bottom temperature = 293
+  end
+end
+
+subsection Compositional fields
+  set Number of compositional fields = 3
+end
+
+subsection Initial composition model
+  set Model name = layers
+  subsection Layers
+    set Number of layers = 3
+    set Layer 1 composition = 0
+    set Layer 2 composition = 1
+    set Layer 3 composition = 2
+  end
+end
+
+subsection Postprocess
+  set List of plugins = strain rate, material model outputs, free surface
+  subsection Strain rate
+    set Output interval = 3.15576e11
+  end
+  subsection Material model outputs
+    set Output interval = 3.15576e11
+  end
+  subsection Free surface
+    set Output interval = 3.15576e11
+  end
+end
+
+subsection Solver parameters
+  set Nonlinear solver tolerance = 1e-4
+end
+
+subsection Termination criteria
+  set End time = 1.57788e14
+end
+
+set Output directory = output-allken_etal_2012

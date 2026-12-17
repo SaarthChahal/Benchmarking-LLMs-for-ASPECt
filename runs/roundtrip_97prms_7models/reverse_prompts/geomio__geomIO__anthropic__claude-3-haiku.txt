@@ -1,0 +1,17 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided `.prm` file:
+
+The model is a 2D box geometry with the following key features:
+
+- Dimension: 2D
+- Geometry: Box with extents of 7350 m x 10500 m
+- Initial temperature: Adiabatic with an amplitude of 300 K and a radius of 250,000 m
+- Compositional fields: 1 field read in from an ASCII data file
+- Boundary conditions:
+  - Temperature: Fixed at top and bottom
+  - Velocity: Prescribed function on all boundaries
+- Gravity: Vertical with a magnitude of 10 m/s^2
+- Material model: Simple with a viscosity of 1e21 Pa·s
+- Mesh refinement: Adaptive based on compositional gradients, with an initial global refinement of 5 and initial adaptive refinement of 4
+- Postprocessing: Velocity, temperature, and heat flux statistics, plus visualization output every 0.01 time units
+
+The key aspects of this model are the 2D box geometry, the adiabatic initial temperature, the single compositional field read from a data file, the prescribed velocity boundary conditions, and the adaptive mesh refinement strategy based on compositional gradients.

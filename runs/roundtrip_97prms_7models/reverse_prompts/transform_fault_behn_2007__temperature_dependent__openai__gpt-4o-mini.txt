@@ -1,0 +1,11 @@
+Generate an ASPECT parameter file for a 3D model of a mid-ocean ridge with a transform fault, specifically reproducing the setup of Behn et al., 2007, case 2, which includes temperature-dependent viscosity. The model should include the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 3 and include a world builder file located at `$ASPECT_SOURCE_DIR/contrib/world_builder/cookbooks/3d_cartesian_transform_fault/3d_cartesian_transform_fault.wb`.
+
+2. **Material Model**: Use a visco plastic material model. In the child subsection, specify the following parameters:
+   - Set the prefactor for diffusion creep to `9.99479239e-12`.
+   - Set the activation energy for diffusion creep to `250e3` (250 kJ/mol).
+
+3. **Output Settings**: Set the output directory to `transform-fault-behn-2007-temperature-dependent`.
+
+Ensure that the file structure adheres to ASPECT syntax, with all parameters prefixed by `set ` and nested subsections properly enclosed with `subsection <name>` and `end`.

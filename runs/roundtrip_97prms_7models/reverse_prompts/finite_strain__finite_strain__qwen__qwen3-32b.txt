@@ -1,0 +1,7 @@
+Generate a 2D ASPECT model for global mantle convection with finite strain tracking using a box geometry (X: 8,700 km, Y: 2,900 km, 3 X-periodic repetitions). Use the "finite strain" material model with a "Simple model" subsection (thermal conductivity 4.7 W/m/K, reference density 3400 kg/m³, thermal expansion 2e-5 1/K, viscosity 5e21 Pa·s, thermal viscosity exponent 7, reference temperature 1600 K).  
+
+Set fixed temperature boundary conditions on top/bottom with an adiabatic initial temperature model (bottom boundary layer age 500 Myr, top 300 Myr, amplitude 0, position center, radius 350 km). Use tangential velocity boundary conditions on top/bottom and remove the net x translation nullspace.  
+
+Initialize four compositional fields (strain_xx, strain_xy, strain_yx, strain_yy) with a function-based initial composition (expression: 1.0;0.0;0.0;1.0). Enable vertical gravity (9.81 m/s²) and set adiabatic surface temperature to 1600 K.  
+
+Refine the mesh globally 6 times initially. Output nonadiabatic temperature and strain rate in VTU format with interpolation, and include composition/velocity/temperature statistics postprocessors. Set end time to 600 Myr, maximum time step 1 Myr, pressure normalization to surface, and checkpoint every 1800 seconds. Use years for time units and output to "output-finite_strain".

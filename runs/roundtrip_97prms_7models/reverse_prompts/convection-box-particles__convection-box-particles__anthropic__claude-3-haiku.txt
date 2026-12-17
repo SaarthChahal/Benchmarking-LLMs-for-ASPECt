@@ -1,0 +1,7 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D convection box model with physical units. The domain is a rectangular box with dimensions of 4.2 million meters by 3 million meters. The initial temperature profile is a linear gradient from 3300 K at the bottom to 300 K at the top, with a small perturbation. The boundary conditions are fixed temperatures of 3300 K at the bottom and 300 K at the top, with insulated (zero heat flux) conditions on the left and right sides. 
+
+The velocity boundary conditions allow tangential flow on all four sides. Gravity acts in the vertical direction with a magnitude of 10 m/s^2. The material model is a simple model with a reference density of 3000 kg/m^3, viscosity of 3e24 Pa-s, thermal conductivity of 4.86 W/(m-K), thermal expansion coefficient of 2e-5 1/K, and reference specific heat of 1000 J/(kg-K).
+
+The model uses the Boussinesq approximation. The mesh is globally refined 3 times initially, with no adaptive refinement. The postprocessing includes velocity and temperature statistics, heat flux statistics, visualization output every 10 million years, and particle tracking output every 10 million years. The temperature solver tolerance is set to 1e-10.

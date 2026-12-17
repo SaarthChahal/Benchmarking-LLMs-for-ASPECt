@@ -1,0 +1,11 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 2D ellipse.
+2. **Material Model**: Use a simple material model with a reference viscosity of 1e21.
+3. **Boundary Conditions**: Implement a boundary velocity model with prescribed velocity boundary indicators on all sides (left, right, bottom, top). The velocity is defined by a function of coordinates.
+4. **Function Specification**: The function for the boundary velocity should have variable names `x` and `y`, with constants defined as `v=0.5` and an expression that evaluates to `if (y<0.5,-v,+v) ; 0`.
+5. **Mesh Refinement**: Include appropriate mesh refinement settings to ensure accuracy in the simulation.
+6. **Postprocessing**: Set up output settings to direct results to a specified output directory named `output-ellipse-simple-shear`.
+7. **Output Behavior**: Ensure that the output captures the necessary simulation results for analysis.
+
+Make sure to use the correct ASPECT syntax, including `set` for parameter assignments and `subsection` for nested configurations.

@@ -1,0 +1,19 @@
+Create a 2D spherical shell mantle flow model for instantaneous flow driven by internal buoyancy from observed mantle heterogeneity, with imposed plate boundary weaknesses and cratons using the Geodynamic World Builder. The model includes detailed slab structures and initial topography.
+
+**Geometry:** 2D spherical shell with inner radius 3481000 m and outer radius 6371000 m. Use an initial topography model from ASCII data.
+
+**Formulation:** Use reference density profile for mass conservation. Enable adiabatic conditions with a reference profile using PREM data.
+
+**Material Model:** Use the "tomography based plate motions" model with harmonic averaging only for viscosity. Key parameters: do not use cratons; use the Slab2 database; set slab viscosity to 1e26 Pa·s; define a mid-mantle viscosity layer from 660 km to 800 km depth with viscosity 1e20 Pa·s; do not apply asthenosphere viscosity scaling in cold regions; set uppermost mantle thickness to 200 km and trench weak zone thickness to 50 km.
+
+**Boundary Conditions:** Apply tangential velocity boundary conditions on both the inner (bottom) and outer (top) boundaries. Use fixed temperature boundary indicators (bottom, top) with a spherical constant model.
+
+**Initial Conditions:** Set initial temperature from a function in spherical coordinates. Define six compositional fields: grain_size (prescribed field), Vp (static), Vs (static), vs_anomaly (static), faults (static), slabs (prescribed field with diffusion). Initialize composition using ASCII data for tomography, World Builder for faults, and a slab model for slab structures.
+
+**Mesh Refinement:** Use adaptive refinement with an initial global refinement of 4 and initial adaptive refinement of 1. Strategy combines a minimum refinement function (refinement level 5 below 350 km depth, else 7) and composition thresholds.
+
+**Solver Settings:** Use iterated Advection and Stokes nonlinear solver scheme with a maximum of 20 nonlinear iterations. Set linear solver tolerance to 1e-4 for Stokes, use block GMG solver type, and enable full A block preconditioner. Set diffusion length scale to 30000 m.
+
+**Postprocessing and Output:** Include postprocessors for boundary velocity residual statistics, velocity boundary statistics, visualization, heat flux statistics, and depth average. Output variables: adiabat, material properties, gravity, nonadiabatic temperature, heat flux map, strain rate, boundary velocity residual, named additional outputs, surface elevation. Use VTU format without interpolation.
+
+**Additional Settings:** Use years instead of seconds for time units. Set adiabatic surface temperature to 1573.0 K. Start and end times are zero for instantaneous flow. Load the additional plugin library `libtomography_based_plate_motions.so`. Specify the World Builder file for plate boundaries and cratons.

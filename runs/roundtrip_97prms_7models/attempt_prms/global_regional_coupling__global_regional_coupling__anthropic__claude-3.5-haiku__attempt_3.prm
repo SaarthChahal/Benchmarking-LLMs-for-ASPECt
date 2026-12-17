@@ -1,0 +1,34 @@
+Here's the repaired ASPECT parameter file:
+
+set Dimension = 3
+
+subsection Geometry model
+  set Model name = chunk
+  subsection Chunk
+    set Chunk inner radius = 3480000
+    set Chunk outer radius = 6371000
+    set Chunk minimum longitude = 0
+    set Chunk maximum longitude = 90
+    set Chunk minimum latitude = -30
+    set Chunk maximum latitude = 30
+  end
+end
+
+include $ASPECT_SOURCE_DIR/cookbooks/global_regional_coupling/free_slip_boundaries.prm
+set Output directory = output-chunk-global-S20RTS
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = outer
+  set Prescribed velocity boundary indicators = south:ascii data, west:ascii data, east:ascii data, north:ascii data
+  subsection Ascii data model
+    set Data directory = $ASPECT_SOURCE_DIR/contrib/python/scripts/regional_velocity_files/
+    set Data file name = chunk_3d_%s.%d.txt
+  end
+end
+
+subsection Boundary traction model
+  set Prescribed traction boundary indicators = inner: initial lithostatic pressure
+  subsection Initial lithostatic pressure
+    set Representative point = 6370e3, 210, -20
+  end
+end

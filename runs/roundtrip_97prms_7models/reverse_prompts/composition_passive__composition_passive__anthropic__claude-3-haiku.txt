@@ -1,0 +1,7 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D box geometry model with a fixed temperature boundary condition on the bottom and top, and a prescribed velocity boundary condition on the top. The initial temperature is a linear function decreasing from 1 at the bottom to 0 at the top. The material model is a simple constant viscosity model. 
+
+There are two compositional fields, with the first field having a value of 1 in the bottom 0.2 height units and 0 elsewhere, and the second field having a value of 1 in the top 0.2 height units and 0 elsewhere. 
+
+The mesh is initially globally refined 5 times. Postprocessing includes visualization, temperature statistics, and composition statistics.

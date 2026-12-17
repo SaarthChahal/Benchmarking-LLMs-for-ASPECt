@@ -1,0 +1,11 @@
+Generate a 2D mantle plume simulation in a spherical chunk geometry based on Kellogg & King (1997). The domain spans from inner radius 3480 km to outer radius 6371 km, with longitude bounds 67.5° to 90°. Use years as the time unit with an end time of 200 billion years and a maximum time step of 50 million years. Employ an iterated Advection and Stokes nonlinear solver scheme.
+
+The material model is visco plastic with a reference temperature of 273 K. Set minimum viscosity to 1.25e23 Pa·s and maximum viscosity to 1.25e26 Pa·s. Use thermal diffusivity 5.5e-7 m²/s, heat capacity 1250 J/(kg·K), density 3250 kg/m³, thermal expansivity 3e-5 K⁻¹, and viscous flow law diffusion. Configure diffusion creep with prefactor 4e-24 and zero activation energy, making it effectively isoviscous. Set activation volume and grain size to zero and one respectively. Plasticity parameters are irrelevant; set cohesion to an extremely high value (1e15) to disable plasticity.
+
+Apply tangential velocity boundary conditions on all boundaries (indicators 0,1,2,3). Fix temperature boundary conditions on top and bottom using a function model in spherical coordinates (variables r, phi). The function sets temperature to 273 K for r > 4e6 m; for r ≤ 4e6 m, temperature is 3273 K if phi > 7π/16, else 2773 K.
+
+Initial temperature is uniformly 1023 K. Use a radial constant gravity model with magnitude 9.81 m/s² under a Vertical subsection.
+
+Mesh refinement uses initial global refinement level 5, no adaptive refinement, and zero time steps between refinements.
+
+Postprocessors include visualization, velocity statistics, and temperature statistics. Visualization outputs material properties (density, viscosity) and vertical heat flux in VTU format every 100 million years with no file grouping.

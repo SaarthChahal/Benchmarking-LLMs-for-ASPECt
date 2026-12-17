@@ -1,0 +1,9 @@
+This ASPECT model is a 2D spherical shell simulation designed to study instantaneous mantle flow using geophysical constraints. The geometry is defined as a spherical shell with an inner radius of 3481 km and an outer radius of 6371 km. The model incorporates zones of weakness at plate boundaries and internal buoyancy forces from mantle heterogeneity. The initial topography is specified using ASCII data.
+
+The material model is based on tomography-driven plate motions, using diffusion and dislocation creep mechanisms with specific viscosity parameters for different mantle phases. A mid-mantle viscosity layer is included to facilitate slab subduction. The model does not use cratons but includes slab structures and trench zone weaknesses.
+
+Boundary conditions include tangential velocity indicators at the top and bottom. The initial composition is defined using ASCII data, world builder, and slab model inputs, with six compositional fields: grain size, Vp, Vs, vs_anomaly, faults, and slabs. The mesh refinement strategy uses adaptive refinement with a focus on the upper mantle and slab structures.
+
+Solver parameters are optimized for memory efficiency using a matrix-free solver and geometric multigrid preconditioner, with a linear solver tolerance set to 1e-4. The nonlinear solver scheme is iterated Advection and Stokes, with a maximum of 20 nonlinear iterations.
+
+Postprocessing includes boundary velocity residual statistics, visualization, heat flux statistics, and depth averaging. Visualization outputs are in VTU format, capturing variables such as adiabat, material properties, and surface elevation. The model uses a reference density profile for mass conservation and outputs results to a specified directory.

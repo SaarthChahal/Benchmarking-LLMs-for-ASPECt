@@ -1,0 +1,9 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D box convection model with a heated bottom boundary and cooled top boundary. The initial temperature has a linear profile with a small sinusoidal perturbation. Gravity acts in the vertical direction with a magnitude of 10,000 (Rayleigh number). The material model is a simple constant-property model with reference density of 1, specific heat of 1, thermal conductivity of 1, thermal expansion of 1, and viscosity of 1. 
+
+The boundary conditions specify fixed temperatures of 1 at the bottom and 0 at the top, with insulated left and right boundaries. All boundaries allow tangential flow with zero normal velocity.
+
+The mesh uses 4 levels of global refinement with no adaptive refinement. Postprocessing includes velocity statistics, temperature statistics, heat flux statistics, and visualization output every 0.01 time units.
+
+The solver targets a temperature tolerance of 1e-10.

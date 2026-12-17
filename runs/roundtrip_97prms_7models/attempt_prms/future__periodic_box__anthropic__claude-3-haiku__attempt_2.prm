@@ -1,0 +1,75 @@
+Here is the repaired ASPECT parameter file:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1000000
+    set Y extent = 500000 
+    set Z extent = 500000
+    set X periodic = true
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Variable names = x,y
+    set Function expression = if((sqrt((x-100000)^2+(y-400000)^2)<50000) | (sqrt((x-300000)^2+(y-200000)^2)<100000), 800.0, 0)
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = box
+  subsection Box
+    set Top temperature = 0
+    set Bottom temperature = 1000
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference density = 3300
+    set Reference specific heat = 1250
+    set Thermal conductivity = 4.7
+    set Thermal expansion coefficient = 4e-5
+    set Viscosity = 1e20
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 10
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 6
+  set Initial adaptive refinement = 2
+  set Refinement fraction = 0.3
+  set Coarsening fraction = 0.03
+  set Strategy = thermal energy density
+  set Time steps between mesh refinement = 10
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top
+end
+
+subsection Nullspace removal
+  set Remove nullspace = net x translation
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization
+  subsection Visualization
+    set List of output variables =
+    set Number of grouped files = 1
+    set Output format = vtu
+    set Time between graphical output = 1000
+  end
+end

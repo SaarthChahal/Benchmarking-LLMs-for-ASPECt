@@ -1,0 +1,32 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Generate a 2D geodynamic model with a box geometry (2x1 domain) featuring passive compositional fields and a prescribed top boundary velocity. The model uses a simple material model with thermal diffusion and includes:
+
+- Dimension: 2D
+- Geometry: Box (2 wide, 1 tall)
+- Temperature:
+  - Bottom boundary: 1
+  - Top boundary: 0
+  - Initial temperature: Linear gradient from 1 at bottom to 0 at top
+
+- Boundary Velocity:
+  - Tangential no-slip on left, right, bottom
+  - Top boundary: Prescribed velocity function with time-dependent horizontal motion
+
+- Material Model:
+  - Simple model
+  - Thermal conductivity: 1e-6
+  - Thermal expansion: 1e-4
+  - Constant viscosity: 1
+
+- Compositional Fields:
+  - 2 passive fields
+  - First field: Active in bottom 20% of domain
+  - Second field: Active in top 20% of domain
+
+- Mesh and Simulation:
+  - Global refinement level: 5
+  - Simulation duration: 20 time units
+  - Visualization output every 0.1 time units
+
+- Postprocessors: Visualization, temperature statistics, composition statistics

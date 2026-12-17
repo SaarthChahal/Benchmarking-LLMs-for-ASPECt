@@ -1,0 +1,13 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D box with dimensions of 1 unit in both the X and Y directions.
+2. **Material Model**: Use a simple material model with harmonic averaging. Set the reference density to 1, viscosity to 1, density differential for compositional field 1 to 1, and composition viscosity prefactor to 0.001.
+3. **Gravity Model**: Implement a vertical gravity model with a magnitude of 0.
+4. **Initial Temperature Model**: Use a function model where the function expression is set to 0.
+5. **Compositional Fields**: Include 1 compositional field with an initial composition model defined as a function. The variable names are x, y, z, with constants a=0.2, b=0.1, phi=0.52359877559, and the function expression defined by a conditional statement based on the coordinates.
+6. **Mesh Refinement**: Set initial adaptive refinement to 3, initial global refinement to 7, refinement fraction to 0.75, and strategy to velocity and composition.
+7. **Postprocessing**: Include visualization and velocity statistics as postprocessors. For visualization, output variables should include material properties and strain rate, with material properties further detailing density and viscosity.
+8. **Solver Parameters**: Configure the Stokes solver with 0 cheap solver steps.
+9. **Discretization**: Use locally conservative discretization.
+
+Ensure that all parameters follow the correct ASPECT syntax, using `set` for assignments and appropriate subsections for organization.

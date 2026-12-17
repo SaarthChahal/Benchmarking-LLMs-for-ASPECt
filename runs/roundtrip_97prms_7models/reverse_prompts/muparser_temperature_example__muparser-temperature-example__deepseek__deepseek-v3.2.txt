@@ -1,0 +1,45 @@
+Generate a 2D Boussinesq convection model in a box geometry with a custom initial temperature structure defined by a half-space cooling profile, using the simple material model.
+
+**Geometry and Dimension:**  
+- 2D box domain: width 5e6 m, depth 1e6 m.  
+- Box repetitions: 5 in x-direction, 1 in y-direction to maintain square elements.
+
+**Formulation:**  
+- Custom formulation: incompressible mass conservation with temperature equation using a reference density profile (Boussinesq approximation).  
+- Pressure normalization at surface with zero surface pressure.  
+- Adiabatic surface temperature set to 273 K.
+
+**Material Model:**  
+- Model name: `simple`.  
+- Reference density = 3300 kg/m³, reference specific heat = 1250 J/kg/K, reference temperature = 273 K.  
+- Thermal conductivity = 4.125 W/m/K, thermal expansion coefficient = 2e-5 1/K, viscosity = 1e21 Pa·s.
+
+**Boundary Conditions:**  
+- Temperature: fixed temperatures on `bottom` (1673 K) and `top` (273 K) boundaries using the `box` model; sidewalls default to zero flux.  
+- Velocity: tangential (free-slip) on all boundaries (`left`, `right`, `bottom`, `top`).
+
+**Initial Conditions:**  
+- Initial temperature model: `function` with coordinate system `cartesian`.  
+- Function uses MuParser syntax with if-else conditions to define a half-space cooling profile:  
+  - For 0 < x ≤ 2.2e6 m: temperature based on subducting plate age (velocity vsub = 7.927e-10 m/s).  
+  - For x > 2.2e6 m: temperature based on fixed overriding plate age (ageop = 9.46e14 s).  
+  - Elsewhere: mantle temperature Tm = 1673 K.  
+  - Surface temperature Ts = 273 K, thermal diffusivity kappa = 1e-6 m²/s.
+
+**Mesh Refinement:**  
+- Initial global refinement = 3, minimum refinement level = 3, initial adaptive refinement = 4.  
+- Strategy: `minimum refinement function` with cartesian coordinates.  
+- Function refines the upper 150 km (lithosphere) to level 7, elsewhere to level 0.
+
+**Gravity Model:**  
+- Model name: `vertical` with magnitude 9.81 m/s².
+
+**Solver and Termination:**  
+- Stokes linear solver tolerance = 1e-6.  
+- Start time = 0, end time = 0 (only zeroth timestep to visualize initial condition).  
+- Use years instead of seconds.
+
+**Postprocessing and Output:**  
+- Postprocessors: `visualization`, `velocity statistics`, `temperature statistics`.  
+- Visualization output format: `gnuplot`, time between graphical output = 1e6 years, number of grouped files = 0.  
+- Output directory: `output-muparser_temperature_example`.

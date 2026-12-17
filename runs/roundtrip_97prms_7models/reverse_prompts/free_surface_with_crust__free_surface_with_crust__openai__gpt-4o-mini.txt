@@ -1,0 +1,21 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: Use a 2D box model with dimensions of 500 km in the X direction and 200 km in the Y direction, with 5 repetitions in the X direction and 2 in the Y direction.
+
+2. **Formulation**: Implement a vertical gravity model with a magnitude of 10.0.
+
+3. **Material Model**: Utilize an external shared library for the material model named "simpler with crust," which includes parameters for reference density (3300), reference specific heat (1250), reference temperature (0.0), thermal conductivity (1.0), thermal expansion coefficient (4e-5), lower viscosity (1e20), upper viscosity (1e23), and jump height (170 km).
+
+4. **Boundary Conditions**:
+   - **Velocity**: Set tangential velocity boundary indicators at the left, right, and bottom boundaries.
+   - **Temperature**: Use fixed temperature boundary indicators at all boundaries (left, right, bottom, top) with a constant temperature of 0 at all boundaries.
+
+5. **Initial Conditions**: Define the initial temperature model using a function that creates a hot rock blob in the center of the domain, with a temperature of 200.0 within a radius of 25 km from the center.
+
+6. **Mesh Refinement**: Disable adaptive mesh refinement, set initial global refinement to 5, and define refinement and coarsening fractions (0.3 and 0.05, respectively).
+
+7. **Postprocessing**: Include visualization, velocity statistics, and topography as postprocessors, with graphical output for material properties (density and viscosity) every 1 million seconds.
+
+8. **Simulation Control**: Set the end time to 20 million years, use years instead of seconds, and specify the output directory as "output-free_surface_with_crust." Configure the maximum first time step to 1000 and the maximum relative increase in time step to 30. Set the CFL number to 1.0 and disable pressure normalization.
+
+Ensure that the parameter file adheres to ASPECT's strict syntax rules, using `set` for parameter assignments and `subsection` for nested configurations.

@@ -1,0 +1,17 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D spherical shell with an inner radius of 3481000 meters and an outer radius of 6336000 meters.
+2. **Formulation**: Use the anelastic liquid approximation.
+3. **Material Model**: Implement an ASCII reference profile with harmonic averaging. The thermal viscosity exponent is set to 10.0, and the viscosity prefactors are 1.0, 0.1, 1.0, and 10.0. The data directory for the ASCII data model is `$ASPECT_SOURCE_DIR/data/adiabatic-conditions/ascii-data/`, and the data file name is `example_isentrope.txt`.
+4. **Adiabatic Conditions**: Use an ASCII data model with the same data directory and file name as the material model.
+5. **Gravity Model**: Also use an ASCII data model with the same data directory and file name as the adiabatic conditions model.
+6. **Boundary Conditions**: 
+   - **Velocity**: Prescribed velocity boundary indicators are set to `top:gplates`, and tangential velocity boundary indicators are set to `bottom`. The GPlates model uses the data directory `$ASPECT_SOURCE_DIR/data/boundary-velocity/gplates/`, with the velocity file name `current_day.gpml` and a data file time step of 1e6.
+   - **Temperature**: Fixed temperature boundary indicators are `top` and `bottom`, with a spherical constant model where the inner temperature is 3500 K and the outer temperature is 273 K.
+7. **Initial Conditions**: The initial temperature model is adiabatic, with a top boundary layer age of 5e7 years.
+8. **Mesh Refinement**: Set the refinement fraction to 0.4, coarsening fraction to 0.05, initial adaptive refinement to 1, initial global refinement to 5, and strategy to temperature, with time steps between mesh refinements set to 5.
+9. **Heating Model**: Include adiabatic heating with simplified adiabatic heating enabled.
+10. **Postprocessing**: Specify postprocessors for visualization, velocity statistics, temperature statistics, heat flux statistics, and depth average. The visualization output format is set to VTU, with no time between graphical outputs and no grouped files. The output variables include material properties, gravity, adiabat, nonadiabatic temperature, and nonadiabatic pressure. The depth average has a time between graphical outputs set to 1e6.
+11. **Checkpointing**: Set the time between checkpoints to 1800 seconds.
+12. **Solver Parameters**: Use Stokes solver parameters with a linear solver tolerance of 1e-6.
+13. **Run Control**: Set the dimension to 2, use years instead of seconds, and set the end time to 2.63e8 years. The output directory is specified as `output-burnman`.

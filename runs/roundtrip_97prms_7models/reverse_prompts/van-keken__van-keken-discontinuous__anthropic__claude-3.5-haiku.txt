@@ -1,0 +1,37 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D geodynamic benchmark model representing the van Keken et al. subduction zone setup, with the following key characteristics:
+
+Geometry:
+- 2D Cartesian box domain
+- X extent of 0.9142
+- Y extent of 1.0000
+- Vertical orientation
+
+Physics:
+- Compositional field-driven flow
+- Single compositional field with a wavy initial interface at z=0.2
+- No temperature dependence
+- Vertical gravity of 10 m/s²
+- Simple material model with density contrast
+
+Boundary Conditions:
+- Tangential velocity on left and right boundaries
+- Zero velocity on top and bottom boundaries
+- Initial composition defined by a cosine-modulated interface function
+
+Numerical Setup:
+- Total simulation time of 2000 (non-dimensional)
+- Initial global mesh refinement of 7
+- Composition-based mesh refinement strategy
+- Output visualization and statistics every 100 time steps
+
+Material Properties:
+- Reference density of 1010
+- Constant viscosity of 100
+- Zero thermal expansion
+- Density differential for compositional field of -10
+
+Postprocessing:
+- Visualization output in VTU format
+- Velocity and composition statistics tracking

@@ -1,0 +1,28 @@
+Generate an ASPECT model simulating the sinking of an anhydrite block in a salt diapir (Burchardt et al. 2012) using a 2D box geometry with the following configuration:
+
+1. **Material Model**:
+   - Use `multicomponent` model with harmonic averaging.
+   - Define 4 material phases with densities [0, 2200, 2200, 2900] kg/m³ and viscosities [1e30, 1e16, 1e17, 1e20] Pa·s.
+   - Set thermal expansivity to 0 for all phases.
+
+2. **Compositional Fields**:
+   - 3 fields: `salt_left`, `salt_right`, `anhydrite_block`.
+   - All fields use `particles` method with mapped properties tracking initial compositions.
+
+3. **Initial Composition**:
+   - Use `function` model with piecewise expressions to define:
+     - Left salt diapir (x ≤ 1250)
+     - Right salt diapir (x > 1250)
+     - Central anhydrite block (rectangular region centered at x=1250, y=5000-h)
+
+4. **Postprocessing**:
+   - Include `visualization` with material properties (density, viscosity) and strain rate.
+   - Add `velocity statistics`, `composition statistics`, `material statistics`, and `global statistics`.
+   - Output particles data in VTU format.
+
+5. **Particles**:
+   - 2 million particles generated via `random uniform` distribution.
+   - Track `initial composition` and `velocity` properties.
+   - Use `cell average` interpolation scheme.
+
+Preserve boundary indicator conventions from the base file and ensure all subsection names match ASPECT's exact syntax (e.g., `Multicomponent`, `Function`, `Material properties`).

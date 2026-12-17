@@ -1,0 +1,9 @@
+The ASPECT model is a 2D box geometry with dimensions of 1x1 units. The simulation starts and ends at time 0, using seconds as the time unit, and employs volume pressure normalization. The Stokes solver is configured with no cheap solver steps, and the discretization uses a locally conservative approach.
+
+The material model is a simple model with harmonic averaging. It has a reference density of 1, a viscosity of 1, a density differential of 1 for the compositional field, and a composition viscosity prefactor of 0.001. The gravity model is vertical with a magnitude of 0.
+
+The initial temperature is set using a function model with an expression of 0. There is one compositional field, initialized with a function model. The function defines an elliptical region with constants a=0.2, b=0.1, and phi=0.52359877559, centered at (0.5, 0.5).
+
+Mesh refinement is set with an initial adaptive refinement of 3, an initial global refinement of 7, a refinement fraction of 0.75, and a strategy based on velocity and composition.
+
+Postprocessing includes visualization and velocity statistics. Visualization outputs material properties and strain rate, with density and viscosity as the material properties of interest.

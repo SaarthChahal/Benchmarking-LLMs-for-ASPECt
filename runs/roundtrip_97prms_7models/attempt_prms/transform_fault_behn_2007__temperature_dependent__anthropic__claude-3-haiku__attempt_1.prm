@@ -1,0 +1,73 @@
+Here is a complete ASPECT .prm file that matches the reverse-engineered description:
+
+set Dimension = 3
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1
+    set Y extent = 1
+    set Z extent = 1
+  end
+end
+
+subsection Material model
+  set Model name = visco plastic
+  subsection Visco Plastic
+    set Prefactors for diffusion creep = 9.99479239e-12
+    set Activation energies for diffusion creep = 250e3
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, front, back
+  set Zero velocity boundary indicators = top, bottom
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function expression = 1600 - (1600-273)/1*z
+    set Coordinate system = cartesian
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 2
+  set Initial adaptive refinement = 2
+  set Strategy = temperature
+  set Refinement fraction = 0.3
+  set Coarsening fraction = 0.05
+end
+
+subsection Postprocess
+  set List of postprocessors = temperature statistics, heat flux statistics
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance = 1e-7
+    set Number of cheap Stokes solver steps = 200
+  end
+end
+
+subsection Termination criteria
+  set Termination criteria = end time
+  set End time = 1e6
+end

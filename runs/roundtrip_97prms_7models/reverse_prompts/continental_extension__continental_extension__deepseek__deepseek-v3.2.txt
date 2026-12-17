@@ -1,0 +1,11 @@
+Generate a 2D continental extension model using ASPECT with a box geometry of 200 km by 100 km. The model includes a free surface with normal projection and diffusion, and uses particles to advect five compositional fields: noninitial_plastic_strain, plastic_strain, crust_upper, crust_lower, and mantle_lithosphere. The initial composition defines a 20 km thick upper crust, 20 km thick lower crust, and 60 km thick mantle lithosphere, with randomized initial plastic strain in a central weak seed region.
+
+The material model is visco plastic with dislocation creep flow laws for dry olivine (mantle), wet quartzite (upper crust), and wet anorthite (lower crust). Include Drucker Prager plasticity with strain weakening between plastic strain values of 0.5 and 1.5, and use a plastic damper. Thermal properties are defined with explicit thermal conductivities. The initial temperature is a continental geotherm based on Chapman (1986). Internal heating is compositional, with different heat production values for the crustal layers.
+
+Boundary conditions: prescribed horizontal velocities on the left and right sides (0.25 cm/year outward) and vertical velocity at the bottom to balance outflow. Fixed temperatures at the top (273 K) and bottom (1613 K). Fixed composition at the bottom inflow boundary.
+
+Mesh refinement: initial global refinement level 3, plus adaptive refinement to level 4 in a high-resolution region (y >= 50 km, x between 40 and 160 km). Use the Eisenstat-Walker method for the Stokes solver with block AMG.
+
+Postprocessing includes basic statistics, composition statistics, heat flux, material statistics, mass flux, particles, pressure and temperature statistics, topography, velocity statistics, and visualization of material properties, heat flux map, named additional outputs, and strain rate. Output graphical results every 100,000 years in VTU format.
+
+Run for 5 million years with a maximum time step of 10,000 years, using the Boussinesq approximation and pressure normalization disabled.

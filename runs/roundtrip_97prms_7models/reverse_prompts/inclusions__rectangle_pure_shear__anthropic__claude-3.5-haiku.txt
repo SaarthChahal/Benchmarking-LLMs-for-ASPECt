@@ -1,0 +1,18 @@
+Here's a concise reverse-engineering prompt for the source ASPECT parameter file:
+
+Generate a 2D rectangular domain model with prescribed velocity boundary conditions representing a pure shear deformation. Set up a rectangular geometry where:
+
+- Dimension is 2
+- Boundary velocities are prescribed using a function
+- Left and right x-boundaries have opposite horizontal velocities (0.5 and -0.5)
+- Bottom and top y-boundaries have opposite vertical velocities (-0.5 and 0.5)
+- The velocity function depends on x and y coordinates
+- Output directory is set to "output-rectangle-pure-shear"
+
+The model should use a function-based boundary velocity model where:
+- Velocity varies based on x and y position
+- Horizontal velocity switches sign at x=0.5
+- Vertical velocity switches sign at y=0.5
+- Reference velocity magnitude is 0.5
+
+Focus on creating a pure shear deformation scenario with symmetric velocity boundary conditions across the rectangular domain.

@@ -1,0 +1,29 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 2D box with dimensions of 300 km in the X direction and 200 km in the Y direction, with 3 repetitions in the X direction and 2 in the Y direction.
+
+2. **Formulation**: Use mass conservation based on a projected density field and a temperature equation based on real density.
+
+3. **Material Model**: Implement a phase transition kinetics model with specific parameters including a kinetic prefactor of 1e-9, viscosity values ranging from 1e19 to 1e24, and a transition depth of 110 km.
+
+4. **Boundary Conditions**:
+   - **Velocity**: Prescribed velocity boundary indicators are set for the top, right x, left x, and bottom x boundaries, with a function expression defining the velocity.
+   - **Composition**: Fixed composition boundary indicators are set for the top, right, bottom, and left, using a function for the composition.
+   - **Temperature**: Fixed temperature boundary indicators are set for the top and left boundaries, with a list of model names including an initial temperature model.
+   - **Traction**: Prescribed traction boundary indicators are set for the right, left, and bottom boundaries, using an initial lithostatic pressure model.
+
+5. **Initial Conditions**: The initial temperature model includes both an adiabatic model and a function model, with specific expressions for temperature distribution.
+
+6. **Mesh Refinement**: Initial adaptive refinement is set to 0, and initial global refinement is set to 6.
+
+7. **Gravity Model**: A function model is used for gravity with a specific expression.
+
+8. **Heating Model**: Include adiabatic heating and shear heating in the heating model.
+
+9. **Postprocessing**: Specify a list of postprocessors including visualization and various statistics, with detailed settings for output formats and variables.
+
+10. **Solver Parameters**: Use an iterated Advection and Stokes nonlinear solver with specified tolerances and maximum iterations.
+
+11. **Checkpointing**: Set the time between checkpoints to 1800 seconds.
+
+Ensure that all parameters are correctly formatted with `set` statements and appropriate subsections for each model component.

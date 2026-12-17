@@ -1,0 +1,33 @@
+This ASPECT parameter file sets up a 2D box geometry with a depth of 1000 km and a width of 5000 km. The key features of this model are:
+
+Geometry and Dimension:
+- 2D box geometry with a depth of 1000 km and a width of 5000 km.
+- The domain is divided into 5 boxes in the horizontal direction for the initial mesh refinement.
+
+Initial Temperature:
+- The initial temperature is defined using a function expression that implements a half-space cooling model.
+- The temperature increases with age from the left boundary (x=0) to a specified distance (x=xtrm).
+- For x>xtrm, the temperature follows a half-space cooling model with a fixed age.
+- The function expression uses the erf (error function) complement to calculate the temperature profile.
+
+Boundary Conditions:
+- Fixed temperature boundary conditions are applied at the top (273 K) and bottom (1673 K).
+- Free-slip boundary conditions are applied on all sides (tangential velocity V_perp=0, dV/dn=0).
+
+Material Model:
+- The simple material model is used with a reference density of 3300 kg/m^3, reference specific heat of 1250 J/kg/K, reference temperature of 273 K, thermal conductivity of 4.125 W/m/K, thermal expansion coefficient of 2e-5 1/K, and a viscosity of 1e21 Pa·s.
+
+Gravity:
+- The gravity model is set to a constant vertical gravity of 9.81 m/s^2.
+
+Mesh Refinement:
+- The initial global refinement is set to 3 levels.
+- The minimum refinement level is set to 3.
+- An initial adaptive refinement of 4 levels is applied.
+- A refinement function is used to refine the upper 150 km of the domain to a level of 7, while the lower 850 km remains at the initial global refinement level.
+
+Postprocessing:
+- Visualization output is enabled in Gnuplot format, with output every 1 million years.
+- Velocity and temperature statistics are computed as postprocessors.
+
+This parameter file sets up a basic 2D thermal convection problem with a half-space cooling initial temperature profile and free-slip boundary conditions, suitable for studying mantle convection or lithosphere dynamics.

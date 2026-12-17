@@ -1,0 +1,9 @@
+The ASPECT model is a 3D simulation of crystal preferred orientation (CPO) development in a unit cube under simple shear. The geometry is defined as a box with extents of 1 unit in each dimension, centered at the origin. The model uses a simple material model with a reference density, specific heat, temperature, thermal conductivity, thermal expansion coefficient, and viscosity all set to 1, except for the thermal expansion coefficient which is set to 1e-10.
+
+The simulation runs with a CFL number of 0.01 and ends at a time of 300,000 seconds. The gravity model is vertical with zero magnitude. The initial temperature and composition are uniform, set by function expressions of 1 and 0, respectively. The boundary temperature is fixed at 1 on all sides, and the boundary velocity is defined by a function expression of z/1e5 in the x-direction.
+
+Mesh refinement is initially global with one level and no adaptive refinement, with refinement occurring every 10,000 time steps. The solver uses a nonlinear scheme with a temperature solver tolerance of 1e-10.
+
+Postprocessing includes velocity statistics, visualization, particles, and CPO analysis. Visualization outputs stress, material properties, and strain rate every 100,000 seconds. CPO data is output every 100,000 seconds, with options to write raw and volume-weighted data. Particle data is output every 10,000 seconds in VTU format, excluding volume fraction and rotation matrix properties.
+
+The model includes a single compositional field named "water" using static methods. Particles are generated from an ASCII file and have properties such as integrated strain and CPO elastic tensor. The CPO model uses the D-Rex 2004 algorithm with specific parameters for mobility, stress exponents, and nucleation efficiency. The model outputs to a directory named "out_drex_olivineA".

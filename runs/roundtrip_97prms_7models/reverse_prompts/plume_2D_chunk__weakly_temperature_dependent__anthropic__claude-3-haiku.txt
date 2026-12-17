@@ -1,0 +1,17 @@
+Here is a concise prompt that could be used to regenerate the given ASPECT model:
+
+The model is a 2D thermal convection problem with a visco-plastic material model. The geometry is a box with a specified size. The material model uses a visco-plastic rheology with parameters for diffusion creep. Boundary conditions include fixed temperatures on the top and bottom boundaries. No other major physics or fields are specified.
+
+Key details:
+- Dimension: 2D
+- Geometry: Box with specified extents
+- Material model: Visco-plastic with diffusion creep parameters
+- Boundary conditions: Fixed temperatures on top and bottom
+
+To regenerate this model, the prompt should include:
+- Setting the dimension to 2
+- Configuring the box geometry model with the appropriate extents
+- Selecting the visco-plastic material model and setting the diffusion creep parameters
+- Specifying the fixed temperature boundary conditions on the top and bottom
+
+The prompt should use the exact ASPECT parameter names and subsection structure from the official documentation and examples.

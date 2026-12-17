@@ -1,0 +1,107 @@
+set Dimension = 2
+set Formulation = compressible
+set CFL number = 1.0
+set End time = 1e6
+
+subsection Geometry model
+  set Model name = chunk
+  subsection Chunk
+    set Chunk minimum longitude = 45
+    set Chunk maximum longitude = 90
+    set Chunk minimum latitude = 0
+    set Chunk maximum latitude = 90
+    set Chunk inner radius = 0
+    set Chunk outer radius = 2.89e6
+  end
+end
+
+subsection Material model
+  set Model name = visco plastic
+  subsection Visco Plastic
+    set Reference viscosity = 1e22
+    set Reference density = 3300
+    set Thermal expansivity = 2e-5
+    set Specific heat = 1250
+    set Thermal conductivity = 4.7
+    set Adiabatic surface temperature = 1600
+    set Viscosity prefactor = 1.0
+    set Yield mechanism = drucker prager
+    set Friction angle = 15
+    set Cohesion = 1e7
+  end
+end
+
+subsection Gravity model
+  set Model name = radial constant
+  subsection Radial constant
+    set Magnitude = 9.81
+  end
+end
+
+subsection Heating model
+  set List of model names = shear heating, adiabatic heating
+end
+
+subsection Initial temperature model
+  set Model name = adiabatic
+  subsection Adiabatic
+    set Adiabatic surface temperature = 1600
+  end
+  set List of model names = adiabatic, function
+  subsection Function
+    set Variable names = x,y
+    set Function constants = pi=3.14159265358979323846
+    set Function expression = 273.15 + 1000*exp(-((x-1.445e6)^2+(y-1.445e6)^2)/(1e5^2))
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Bottom temperature = 1600
+    set Top temperature = 273.15
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = top, bottom, left, right
+end
+
+subsection Compositional fields
+  set Number of fields = 1
+  set Names of fields = plume
+  subsection Initial composition model
+    set List of model names = function
+    subsection Function
+      set Variable names = x,y
+      set Function expression = exp(-((x-1.445e6)^2+(y-1.445e6)^2)/(1e5^2))
+    end
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 5
+  set Initial adaptive refinement = 4
+  set Refinement criteria = temperature, composition
+  set Strategy = fraction
+  set Fraction type = fraction
+  set Temperature refinement fraction = 0.3
+  set Composition refinement fraction = 0.3
+  set Max refinement level = 9
+end
+
+subsection Solver parameters
+  set Temperature solver tolerance = 1e-12
+  set Composition solver tolerance = 1e-12
+  set Stokes solver tolerance = 1e-12
+  set Use direct solver for Stokes = true
+end
+
+subsection Postprocess
+  set List of postprocessors = statistics, visualization, depth average
+  subsection Visualization
+    set Time between graphical output = 0.1
+    set Output format = vtu
+  end
+end

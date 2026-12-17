@@ -1,0 +1,20 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D box geometry model with prescribed velocities in a circular region. The model has the following key characteristics:
+
+- Dimension: 2D
+- Geometry: Unit length box
+- End time: 0 (essentially a static snapshot)
+- Prescribed velocity region: Circular area with radius 0.125 centered at (0.5, 0.5)
+- Prescribed velocity values: Uniform 1 in both x and y directions
+
+Physics and numerical setup:
+- Zero velocity boundary conditions on all sides
+- Vertical gravity model with zero magnitude
+- Simple material model
+- Initial temperature from a function
+- Mesh refinement: 7 global refinements, no adaptive refinement
+- Postprocessing: Visualization only
+- Uses a custom shared library for prescribed velocity implementation
+
+The model demonstrates a localized prescribed velocity prescription within a small circular region of a uniform box domain, with minimal physical dynamics (zero gravity, simple material model).

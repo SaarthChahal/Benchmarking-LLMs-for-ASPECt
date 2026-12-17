@@ -1,0 +1,65 @@
+```plaintext
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1000000
+    set Y extent = 660000
+  end
+end
+
+subsection Material model
+  set Model name = visco plastic
+  subsection Visco Plastic
+    set Prefactors for diffusion creep = 6.26e-23
+    set Activation energies for diffusion creep = 74829.6
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Coordinate system = cartesian
+    set Variable names = x,y
+    set Function expression = 273 + (1600 - 273) * (1 - y/660000)
+  end
+end
+
+subsection Mesh refinement
+  set Initial adaptive refinement = 2
+  set Time steps between mesh refinement = 5
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization
+  subsection Visualization
+    set Output format = vtu
+    set Time between graphical output = 1e5
+  end
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Maximum number of expensive Stokes solver steps = 1000
+  end
+end
+
+subsection Termination criteria
+  set End time = 1e7
+  set Maximum time steps = 1000
+end
+```

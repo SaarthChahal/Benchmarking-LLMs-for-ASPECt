@@ -1,0 +1,29 @@
+Generate an ASPECT parameter file that replicates the Matsumoto & Tomoda 1983 model. The model should include a subduction initiation setup with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 2D setup, but specific geometry details are not provided in the source file.
+
+2. **Material Model**: Use a `multicomponent` material model with the following properties:
+   - Densities: 3200 kg/m³ for the first two components (asthenosphere left and right), 3300 kg/m³ for the next two components (lithosphere left and right), and 1030 kg/m³ for water.
+   - Viscosities: 1e21 Pa·s for the first two components, 1e22 Pa·s for the next two components, and 1e18 Pa·s for water.
+   - Viscosity averaging scheme: harmonic.
+   - Thermal expansivities: 0.
+
+3. **Compositional Fields**: Set the number of compositional fields to 4.
+
+4. **Initial Composition Model**: Use a `function` model with:
+   - Variable names: `x` and `y`.
+   - Function constants: `L0=300e3` and `H=180e3`.
+   - Function expression: A series of conditional statements defining the composition based on the coordinates.
+
+5. **Postprocessing**: Include a postprocessing section with the following settings:
+   - List of postprocessors: `visualization`, `velocity statistics`, `composition statistics`, `pressure statistics`, `material statistics`, `global statistics`.
+   - In the visualization subsection, specify:
+     - List of output variables: `material properties` and `strain rate`.
+     - Time between graphical output: 0.
+     - Interpolate output: false.
+     - In the Material properties subsection, include:
+       - List of material properties: `density` and `viscosity`.
+
+6. **Output Directory**: Set the output directory to `output-subduction-initiation-comp`.
+
+Ensure that all sections are properly nested and follow ASPECT's syntax rules, using `set` for parameter assignments and `subsection` for nested configurations.

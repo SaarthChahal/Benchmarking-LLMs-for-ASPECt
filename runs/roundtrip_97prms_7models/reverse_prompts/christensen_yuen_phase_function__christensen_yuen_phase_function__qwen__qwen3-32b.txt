@@ -1,0 +1,6 @@
+Generate a 2D ASPECT model of convection in a square box with a central phase transition, based on the Christensen & Yuen 1985 Boussinesq setup. Use a 1.35 Mm × 1.35 Mm box with fixed temperatures (0 K top, 1000 K bottom) and tangential velocity boundaries on all sides. Implement the Boussinesq approximation with incompressible, constant-density material. Configure a latent heat material model with:  
+- Reference temperature 500 K, density 1000 kg/m³, thermal expansion 1e-4  
+- Phase transition at 675 km depth (67.5 km width) with -2.7 MPa/K Clapeyron slope and 200 kg/m³ density jump  
+- Constant viscosity 1e20 Pa·s  
+
+Set initial temperature using a function with conductive boundary layers and sinusoidal perturbations (erfc and cos terms). Use vertical gravity (10 m/s²) and adiabatic surface temperature 500 K. Enable nonlinear solver (500 max iterations) with block GMG Stokes solver. Refine mesh globally 6 times initially. Terminate when steady-state heat flux (≤0.5% deviation) is reached or end time 2e8 years. Output visualization every 1e5 years with material properties (viscosity, density), adiabat, and strain rate.

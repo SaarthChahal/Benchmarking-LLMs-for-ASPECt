@@ -1,0 +1,16 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D phase diagram model exploring material properties and phase transitions using a box geometry. Configure a 800 km x 800 km domain with a temperature gradient from 273K to 2273K across the horizontal axis. Use a visco-plastic material model with multiple phase transition depths and Clapeyron slopes. Include one compositional field named "spharz". Set up temperature boundary conditions on left and right boundaries, with a linear initial temperature distribution. Use vertical gravity, no time evolution, and visualization postprocessing to output material properties. Key requirements:
+
+- 2D box geometry, 50x50 grid repetitions
+- Temperature range: 273K to 2273K
+- Vertical gravity model
+- Visco-plastic material model with:
+  * Constant density (3300 kg/m³)
+  * Phase transition depths at 410, 520, 560, and 670 km
+  * Multiple heat capacity values for background and spharz composition
+  * Thermal expansivity set to 0
+- Tangential velocity boundaries
+- Visualization output of density, thermal expansivity, and specific heat
+- No time evolution (End time = 0)
+- Use years as time unit

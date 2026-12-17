@@ -1,0 +1,63 @@
+Generate a 3D crustal deformation model with a free surface and Drucker-Prager plasticity in a rectangular box domain.
+
+**Geometry and Domain:**
+- Dimension: 3
+- Geometry model: box
+- Box extents: X = 128 km, Y = 96 km, Z = 16 km
+- Box repetitions: X = 8, Y = 3 (for periodic boundaries)
+- Use years instead of seconds for time units.
+
+**Formulation and Physics:**
+- Nonlinear solver scheme: single Advection, iterated Stokes
+- Pressure normalization: none
+- Free surface enabled on the top boundary with vertical surface velocity projection.
+- Gravity model: vertical, magnitude = 9.81 m/s².
+
+**Material Model:**
+- Model: drucker prager
+- Material averaging: harmonic average only viscosity
+- Reference density = 2800 kg/m³
+- Viscosity parameters:
+  - Minimum viscosity = 1e19 Pa·s
+  - Maximum viscosity = 1e25 Pa·s
+  - Reference strain rate = 1e-20 1/s
+  - Angle of internal friction = 30°
+  - Cohesion = 20 MPa
+
+**Boundary Conditions:**
+- Tangential velocity on boundaries: front, back
+- Prescribed velocity on boundaries: left, right, bottom (using a function)
+- Prescribed velocity function (in x,y,z coordinates):
+  - Expression: if (x<56e3 && y<=48e3 | x<72e3 && y>48e3, -1*cm/year, 1*cm/year) ; 0 ; 0
+  - Constants: cm=0.01, year=1
+  - Models a spreading center with left/right motion.
+
+**Initial Conditions:**
+- Initial temperature: constant 0 (function expression = 0)
+
+**Mesh Refinement:**
+- Initial global refinement = 2
+- Initial adaptive refinement = 2
+- Adaptive refinement strategy: strain rate
+- Refinement fraction = 0.9, coarsening fraction = 0.05
+- Minimum refinement level = 2
+- Time steps between mesh refinement = 1
+- Run postprocessors on initial refinement = true
+
+**Solver Settings:**
+- Nonlinear solver tolerance = 1e-8
+- Max nonlinear iterations = 100
+- Stokes linear solver tolerance = 1e-9
+- Maximum number of expensive Stokes solver steps = 0
+- CFL number = 0.5
+
+**Postprocessing and Output:**
+- Postprocessors: visualization, velocity statistics, topography, pressure statistics
+- Visualization output variables: material properties (density, viscosity), strain rate, error indicator, partition
+- Time between graphical output = 0 (output every time step)
+- Output directory: output-crustal_model_3D
+- Timing output frequency = 1
+
+**Run Parameters:**
+- Start time = 0
+- End time = 1e6 years

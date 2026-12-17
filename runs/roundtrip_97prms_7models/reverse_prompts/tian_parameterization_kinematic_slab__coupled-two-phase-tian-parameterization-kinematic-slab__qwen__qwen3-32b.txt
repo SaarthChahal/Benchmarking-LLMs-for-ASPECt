@@ -1,0 +1,21 @@
+A 2D subduction system simulation using a Cartesian box geometry (100 km x 100 km) with 45° dipping slab. The model employs a **reactive fluid transport** material model with **visco plastic** base, incorporating the **Tian 2019** solid-fluid reaction scheme for dehydration/hydration of four lithologies (sediment, MORB, gabbro, peridotite). Key features:
+
+- **Geometry**: 2D box with X/Y extents 100 km, Y/X repetitions 2/2; slab surface aligned with x-axis.
+- **Material Model**: 
+  - Base model: **visco plastic** with composite flow laws (diffusion/dislocation creep).
+  - Fluid properties: water density 1000 kg/m³, permeability 1e-6 m².
+  - Lithology-specific max water content: 3% (sediment), 2% (MORB), 1% (gabbro), 2% (peridotite).
+- **Boundary Conditions**:
+  - **Left boundary**: Fixed temperature (600 K at slab, 1500 K mantle) and composition (layered hydration profile).
+  - **Velocity**: Prescribed 5 cm/yr convergence on slab (y ≤ 20 km), linear decay to 2 cm/yr in mantle wedge.
+- **Initial Conditions**: 
+  - Temperature: 1500 K uniform.
+  - Composition: Dry peridotite mantle with porosity=0; layered hydration (3% sediment, 2% MORB, 1% gabbro) introduced after 100 kyr.
+- **Mesh Refinement**: 
+  - 4 global refinements (3.125 km resolution), adaptive refinement on porosity >1e-6.
+- **Gravity**: 45° angled vector (9.81*0.7071 in x, -9.81*0.7071 in y).
+- **Solver**: Nonlinear iterations (max 25, tolerance 1e-4); Stokes solver tolerance 1e-10.
+- **Postprocessing**: 
+  - Visualization of melt fraction, compaction viscosity, permeability, and material properties (VTU output every 50 kyr).
+  - **Melt transport** fully coupled (Include melt transport = true).
+- **Physics**: Kinematic slab subduction with hydration state evolution, solid-volatile reactions, and fluid-solid mechanical coupling. Surface pressure 1 GPa simulates depth.

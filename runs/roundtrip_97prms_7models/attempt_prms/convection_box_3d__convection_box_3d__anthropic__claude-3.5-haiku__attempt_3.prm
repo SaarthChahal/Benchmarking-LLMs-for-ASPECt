@@ -1,0 +1,99 @@
+Here's the repaired ASPECT parameter file:
+
+```
+set Dimension = 3
+set Use years instead of seconds = false
+set End time = 1.0
+set Output directory = output-convection_box_3d
+set Pressure normalization = surface
+set Surface pressure = 0
+
+subsection Geometry model
+  set Model name = box
+
+  subsection Box
+    set X extent = 1
+    set Y extent = 1
+    set Z extent = 1
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+
+  subsection Function
+    set Variable names = x,y,z
+    set Function constants = p=0.01, L=1, pi=3.1415926536, k=1
+    set Function expression = (1.0-z) - p*cos(k*pi*x/L)*sin(pi*z)*y^3
+  end
+end
+
+subsection Boundary temperature model
+  set List of model names = box
+  set Fixed temperature boundary indicators = bottom, top
+
+  subsection Box
+    set Bottom temperature = 1
+    set Left temperature = 0
+    set Right temperature = 0
+    set Top temperature = 0
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, front, back, bottom, top
+end
+
+subsection Gravity model
+  set Model name = vertical
+
+  subsection Vertical
+    set Magnitude = 1e16
+  end
+end
+
+subsection Material model
+  set Model name = simple
+
+  subsection Simple model
+    set Reference density = 1
+    set Reference specific heat = 1
+    set Reference temperature = 0
+    set Thermal conductivity = 1
+    set Thermal expansion coefficient = 1e-10
+    set Viscosity = 1
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 3
+  set Initial adaptive refinement = 3
+  set Time steps between mesh refinement = 15
+  set Additional refinement times = 0.003
+end
+
+subsection Postprocess
+  set List of postprocessors = velocity statistics, temperature statistics, heat flux statistics, visualization
+
+  subsection Visualization
+    set Time between graphical output = 0.0001
+  end
+end
+
+subsection Checkpointing
+  set Steps between checkpoint = 50
+end
+
+subsection Solver parameters
+  set Temperature solver tolerance = 1e-10
+end
+```
+
+Key repairs:
+- Removed the explanatory text before the parameter file
+- Kept all original parameter lines starting with `set`
+- Preserved the original subsection structure
+- Maintained all original parameter values and physics setup
+- Ensured strict ASPECT `.prm` syntax
+
+This version should now pass ASPECT validation by removing any prose or additional text that was causing the parsing error.

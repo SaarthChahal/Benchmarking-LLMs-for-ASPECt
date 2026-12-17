@@ -1,0 +1,29 @@
+Generate an ASPECT parameter file based on the following specifications:
+
+1. **Geometry and Dimension**: The model is a 2D setup, using a subduction initiation geometry.
+
+2. **Material Model**: 
+   - Use the `multicomponent` material model with a harmonic average for material averaging.
+   - Define the densities as `0, 3200, 3200, 3300, 3300, 1030` and viscosities as `1e30, 1e21, 1e21, 1e22, 1e22, 1e18`. 
+   - Set the viscosity averaging scheme to `harmonic` and thermal expansivities to `0`.
+
+3. **Compositional Fields**: 
+   - Set the number of fields to `5` with names `asth_left`, `asth_right`, `left_lith`, `right_lith`, and `water`.
+   - Use the `particles` method for all fields and map particle properties accordingly.
+
+4. **Initial Composition Model**: 
+   - Use a `function` model with variable names `x,y`.
+   - Define the function constants with `L0=300e3` and provide a complex function expression that determines the initial composition based on the coordinates.
+
+5. **Postprocessing**: 
+   - Include various postprocessors: `visualization`, `velocity statistics`, `composition statistics`, `pressure statistics`, `material statistics`, and `global statistics`.
+   - For visualization, output variables should include `material properties` and `strain rate`, with no interpolation and a time interval of `0`.
+   - For particles, set the output format to `vtu` with a time interval of `0`.
+
+6. **Particles**: 
+   - Define particle properties as `initial composition` and `velocity`, using a `random uniform` generator with `350000` particles.
+
+7. **Output Settings**: 
+   - Set the output directory to `output-subduction-initiation-pic`.
+
+Ensure that all sections are properly nested with `subsection` and `end` syntax, and that each parameter line begins with `set `.

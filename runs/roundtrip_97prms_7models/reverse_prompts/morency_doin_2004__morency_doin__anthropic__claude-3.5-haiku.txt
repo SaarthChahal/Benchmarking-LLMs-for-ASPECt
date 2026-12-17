@@ -1,0 +1,41 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D lithospheric deformation model representing crustal extension with the following key characteristics:
+
+Geometry:
+- 2D Cartesian box
+- Domain size: 3000 km wide, 750 km high
+- 4 x-direction repetitions
+- Tangential velocity boundaries on all sides
+
+Compositional Fields:
+- 2 fields: upper and lower crust
+- Initial composition defined by vertical layering at 700-725 km depth
+
+Temperature:
+- Initial temperature function with:
+  - Surface temperature at 293 K
+  - Mantle temperature of 1350°C
+  - Linear temperature gradient in top/bottom 100 km
+  - Constant mantle temperature in middle region
+
+Material Model:
+- Use Morency and Doin rheological model
+- 3 density layers
+- Temperature-dependent viscosity
+- Plastic and viscous rheology
+- Strain rate and depth-dependent yield stress
+- Thermal expansivity and diffusivity included
+
+Numerical Setup:
+- Initial global mesh refinement: 5
+- Adaptive refinement: 3 levels
+- Refinement strategy focusing on depths < 100 km
+- Block AMG Stokes solver
+- Depth averaging postprocessor
+- Termination at initial step (setup validation)
+
+Boundary Conditions:
+- Fixed temperature top and bottom
+- Tangential velocity on all boundaries
+- Vertical gravity

@@ -1,0 +1,25 @@
+Here is a concise prompt that could be used to regenerate the ASPECT model described in the provided .prm file:
+
+This is a 2D free surface model with a rising hot blob beneath a box-shaped domain. The key features are:
+
+- 2D Cartesian geometry with a box domain of size 500 km x 200 km
+- Vertical downward gravity with a magnitude of 10 m/s^2
+- Free surface boundary condition applied to the top boundary
+- Initial temperature condition is a hot blob with a radius of 25 km in the center of the domain
+- Simple material model with low thermal conductivity to prevent fast diffusion of the temperature anomaly
+- No adaptive mesh refinement, just an initial global refinement of 5 levels
+- Postprocessors to output visualization, velocity statistics, and topography evolution
+
+The key ASPECT configuration blocks are:
+
+- `Geometry model` with `Box` parameters
+- `Gravity model` with `Vertical` parameters 
+- `Mesh deformation` with `Free surface` parameters
+- `Boundary velocity model` with free slip on sides and bottom
+- `Boundary temperature model` with constant 0 temperature
+- `Initial temperature model` using a function for the hot blob
+- `Material model` with `Simpler model` parameters
+- `Mesh refinement` with fixed global refinement
+- `Postprocess` with `Visualization`, `Velocity statistics`, and `Topography`
+
+This setup models a rising thermal anomaly beneath a free surface, generating evolving surface topography over time.

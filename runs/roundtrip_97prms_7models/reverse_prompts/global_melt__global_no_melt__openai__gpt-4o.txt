@@ -1,0 +1,11 @@
+The model is a 2D mantle convection simulation in a box geometry with an aspect ratio of 3, extending to the base of the mantle. The domain dimensions are 8700 km in the x-direction and 2900 km in the y-direction. The simulation runs for 200 million years with a maximum time step of 1 million years, using years as the time unit. The adiabatic surface temperature is set to 1600 K.
+
+The solver uses a linear Stokes solver with a tolerance of 1e-8 and 100 cheap Stokes solver steps. Free-slip boundary conditions are applied on all sides, with tangential velocity boundary indicators set to left, right, top, and bottom.
+
+Initial temperature conditions include an adiabatic profile with conductive boundary layers, using a half-space cooling model. A temperature perturbation is added at the bottom, offset from the left boundary. Boundary temperatures are fixed at the top and bottom, using initial temperature values with a minimal temperature of 293 K and a maximal temperature of 3900 K.
+
+The gravity model is vertical with a magnitude of 9.81 m/s². The material model is "melt global," which supports melt transport, though melt properties are not used here. Key material properties include a thermal conductivity of 4.7 W/m/K, a reference solid density of 3400 kg/m³, and a reference shear viscosity of 5e21 Pa·s.
+
+Mesh refinement is set with an initial adaptive refinement of 2 and a global refinement of 5, focusing on top and bottom boundaries. The heating model includes adiabatic heating.
+
+Postprocessing includes visualization, composition statistics, velocity statistics, temperature statistics, melt statistics, and depth averaging. Visualization outputs include material properties and nonadiabatic temperature, with melt fraction computed as a postprocessing step. Checkpoints are written every 1700 years to allow for restarts.

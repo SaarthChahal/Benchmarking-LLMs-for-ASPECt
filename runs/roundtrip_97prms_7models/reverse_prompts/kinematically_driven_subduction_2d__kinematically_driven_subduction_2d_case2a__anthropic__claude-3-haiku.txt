@@ -1,0 +1,21 @@
+This ASPECT parameter file models oceanic subduction in a 2D box of 3000 x 670 km. The key features are:
+
+Geometry and Dimension:
+- 2D domain with `set Dimension = 2`
+
+Boundary Conditions:
+- Inflow boundary conditions on the top part of the right boundary, with a balancing outflow prescribed underneath
+- Fixed temperature boundary conditions on the bottom, top, and right boundaries
+
+Material Model:
+- Multicomponent material model with different density and viscosity per composition
+- Includes layers for Bulk Oceanic Composition (BOC), Serpentinized Harzburgite (SHB), and a "thermal layer" for both the overriding and subducting plates
+
+Initial Conditions:
+- Initial temperature field based on the plate cooling model and a mantle adiabatic gradient of 0.25 degrees/km
+- 7 compositional fields defined to represent the different layers
+
+Postprocessing:
+- Includes visualization, velocity statistics, heating statistics, maximum depth of field, composition velocity statistics, viscous dissipation statistics, temperature statistics, trench location, isotherm depth, and composition RMS temperature statistics
+
+This setup builds on a previous case (kinematically_driven_subduction_2d_case1.prm) and requires high resolution (100 MPI processes) to resolve the weak zone between the subducting and overriding plates. It also uses a shared library for the initial temperature plugin and several postprocessors.

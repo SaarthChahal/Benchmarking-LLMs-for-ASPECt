@@ -1,0 +1,33 @@
+This ASPECT parameter file describes a 2D box geometry model with the following key features:
+
+Geometry:
+- 2D box domain with unit extents in both x and y dimensions
+
+Gravity:
+- Vertical gravity model with zero magnitude
+
+Initial Temperature:
+- Constant initial temperature of 1
+
+Compositional Fields:
+- 1 compositional field initialized using a function that creates an elliptical inclusion
+
+Mesh Refinement:
+- Initial adaptive refinement of 3 levels
+- Initial global refinement of 7 levels
+- Refinement strategy based on velocity and composition
+
+Boundary Conditions:
+- Prescribed velocity boundary conditions on all sides, with a sinusoidal pattern
+
+Material Model:
+- Visco-plastic material model
+- Dislocation creep viscosity law
+- Minimum and maximum viscosity limits
+- Plasticity with high cohesion
+
+Postprocessing:
+- Visualization of material properties and strain rate
+- Velocity statistics
+
+This model appears to be a 2D pure shear deformation problem with an elliptical compositional inclusion. The prescribed boundary velocities drive the deformation.

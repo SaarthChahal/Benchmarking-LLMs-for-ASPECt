@@ -1,0 +1,9 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D box geometry model with a fixed temperature boundary condition on the bottom and top, and a prescribed velocity boundary condition on the top. The initial temperature is a linear function decreasing from 1 at the bottom to 0 at the top. 
+
+The material model is a simple model with a thermal conductivity of 1e-6, thermal expansion coefficient of 0.01, and a reference density of 1. The density is made composition-dependent, with a density differential of 100 for the first compositional field.
+
+There are two compositional fields, with the first field having a value of 1 in the bottom 0.2 height units and 0 elsewhere, and the second field having a value of 1 in the top 0.2 height units and 0 elsewhere.
+
+The model uses a global mesh refinement of 5 and has postprocessors for visualization, temperature statistics, and composition statistics.

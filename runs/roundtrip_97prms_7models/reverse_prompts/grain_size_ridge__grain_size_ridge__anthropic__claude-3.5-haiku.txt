@@ -1,0 +1,42 @@
+Here's a concise prompt to regenerate this oceanic plate model:
+
+Create a 2D geodynamic model of an oceanic plate moving away from a mid-ocean ridge, with the following key characteristics:
+
+Physics and Formulation:
+- 2D box geometry representing oceanic lithosphere
+- Grain size dependent rheology tracked by particles
+- Nonlinear solver with multiple iterations
+- Adiabatic temperature profile with age-dependent boundary layer
+- Shear and adiabatic heating included
+- Plate velocity of 5 cm/yr prescribed at surface
+
+Domain Setup:
+- Box dimensions: 4000 km wide × 410 km deep
+- Gravity pointing downward (10 m/s²)
+- Surface pressure normalized to 0
+- Adiabatic surface temperature of 1623 K
+
+Boundary Conditions:
+- Left boundary: free slip
+- Top boundary: prescribed plate velocity increasing from ridge
+- Bottom and right boundaries: lithostatic pressure traction
+- Temperature boundaries fixed using initial temperature model
+
+Material Properties:
+- Grain size material model with:
+  * Diffusion and dislocation creep
+  * Temperature and grain size dependent viscosity
+  * Grain size evolution tracked by particles
+- Viscosity range: 10^16 to 10^23 Pa·s
+
+Numerical Methods:
+- Geometric multigrid solver
+- Adaptive mesh refinement based on nonadiabatic temperature
+- Particle-based grain size tracking
+- Time step increases by 10% per iteration
+
+Outputs:
+- Visualization of material properties, temperature, strain rate
+- Particle and velocity statistics
+- Checkpoint every 10 minutes
+- Total simulation time: 200 Myrs

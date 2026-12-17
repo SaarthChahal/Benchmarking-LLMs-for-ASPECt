@@ -1,0 +1,41 @@
+Here's a concise reverse prompt for regenerating this ASPECT model:
+
+Create a 2D geodynamic model of a mantle plume in a spherical chunk geometry, representing a simplified thermal convection scenario based on Kellogg & King (1997). Use the following key specifications:
+
+Geometry:
+- 2D spherical chunk
+- Inner radius: 3480 km
+- Outer radius: 6371 km
+- Longitude range: 67.5° to 90°
+
+Time and Solver:
+- Total simulation time: 200 million years
+- Use years instead of seconds
+- Maximum time step: 50 million years
+- Nonlinear solver: Iterated Advection and Stokes
+
+Material Model:
+- Visco-plastic model with diffusion creep
+- Isoviscous rheology
+- Viscosity range: 1.25e23 to 1.25e26 Pa·s
+- Reference temperature: 273 K
+- Thermal properties matching a simplified geotherm
+
+Boundary Conditions:
+- Tangential velocity on all chunk boundaries
+- Fixed temperature boundaries
+  - Top boundary: 273 K
+  - Bottom boundary: Temperature varies (2773-3273 K)
+
+Initial Conditions:
+- Uniform initial temperature of 1023 K
+
+Additional Physics:
+- Radial constant gravity (9.81 m/s²)
+- Initial mesh refinement: 5
+- Postprocessing includes visualization and statistics
+
+Visualization:
+- Output format: VTU
+- Output interval: 10 million years
+- Track material properties, vertical heat flux, density, viscosity

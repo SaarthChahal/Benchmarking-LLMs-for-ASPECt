@@ -1,0 +1,24 @@
+This ASPECT parameter file models a mid-ocean ridge and the creation of magnetic lineations on the seafloor as the magnetic field changes orientation over time. Here is a concise summary of the key features:
+
+Geometry and Domain:
+- 2D box domain, 400 km wide and 100 km deep
+- Spreading center at the top boundary, with prescribed inflow/outflow velocities
+
+Boundary Conditions:
+- Fixed temperature at top (293 K) and bottom (1600 K)
+- Prescribed velocity at top boundary to model spreading
+- Prescribed traction (lithostatic pressure) at left and right boundaries
+
+Material Model:
+- Custom "magnetic stripes" material model
+- Includes a list of magnetic field reversal times over the simulation
+
+Initial and Boundary Conditions:
+- Constant initial temperature of 1600 K
+- Single compositional field initialized to 0
+
+Mesh and Postprocessing:
+- Initial global refinement of 3, plus 4 levels of adaptive refinement
+- Postprocessors for visualization, temperature statistics, and heat flux
+
+This model is designed to simulate the formation of magnetic lineations on the seafloor as the mid-ocean ridge spreads and the magnetic field reverses over geological timescales.

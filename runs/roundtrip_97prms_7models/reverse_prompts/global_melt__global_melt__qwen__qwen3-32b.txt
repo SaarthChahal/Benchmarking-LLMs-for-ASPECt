@@ -1,0 +1,35 @@
+Generate a 2D global-scale mantle convection model with melt migration using ASPECT. The model should include:
+
+- **Geometry**: A 2D box with X extent 8700 km and Y extent 2900 km, using 3 X repetitions.
+- **Dimension**: 2D.
+- **Boundary Velocity**: Free-slip on all boundaries (left, right, top, bottom).
+- **Melt Transport**: Enabled with two compositional fields: "porosity" and "peridotite".
+- **Material Model**: "Melt global" with solid and melt properties, including thermal conductivity, density, viscosity, permeability, and melt weakening.
+- **Initial Conditions**:
+  - Temperature: Adiabatic profile with conductive boundary layers (top age 70 Ma, bottom age 700 Ma) and a perturbation at x = 2900 km.
+  - Composition: Both fields initialized to zero.
+- **Boundary Conditions**:
+  - Fixed temperature at top and bottom boundaries using the initial temperature model (293 K to 3900 K).
+  - Initial composition applied to all boundaries.
+  - Fluid pressure boundary condition using "fluid density" formulation.
+- **Gravity**: Vertical gravity with magnitude 9.81 m/s².
+- **Mesh Refinement**: Adaptive refinement with:
+  - Minimum 5 global refinements.
+  - Refinement where porosity > 1e-6.
+  - Refinement at top and bottom boundaries.
+  - Refinement every 5 time steps.
+- **Heating Model**: Adiabatic heating only.
+- **Postprocessing**:
+  - Visualization of material properties, nonadiabatic temperature, strain rate, and melt properties (fluid density, permeability, fluid viscosity, compaction viscosity).
+  - Composition, velocity, and temperature statistics.
+  - Depth-averaged output every 600,000 years.
+- **Solver Parameters**:
+  - Nonlinear solver scheme: "Iterated Advection and Stokes" with max 20 iterations and tolerance 1e-5.
+  - Operator splitting enabled with reaction time step 10,000 years and 10 reaction steps per advection step.
+  - Stokes linear solver tolerance 1e-8 and 100 cheap solver steps.
+- **Output**:
+  - Output directory: "output-global_melt".
+  - Use years instead of seconds.
+  - Time between graphical output: 600,000 years.
+  - Checkpoint every 1700 years.
+- **Simulation Duration**: 200 million years.

@@ -1,0 +1,16 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided source .prm file:
+
+This is a 2D spherical shell model with the following key features:
+
+- Dimension: 2D
+- Geometry: Spherical shell with inner radius of 3481 km and outer radius of 6336 km
+- Material Model: Simple model with a reference viscosity of 1e22 Pa·s and thermal viscosity exponent of 5.0
+- Boundary Conditions:
+  - Velocity: Prescribed velocity on the top boundary using the GPlates model, tangential velocity on the bottom boundary
+  - Temperature: Fixed temperatures of 2600 K at the inner boundary and 273 K at the outer boundary
+- Initial Conditions: Adiabatic temperature profile with an age of 50 Myr for the top boundary layer
+- Gravity: Radial constant gravity with a magnitude of 10 m/s^2
+- Mesh Refinement: Initial adaptive refinement of 1 and global refinement of 5, refining based on temperature every 2 time steps
+- Postprocessing: Visualization, velocity/temperature/heat flux statistics, and depth averaging every 1 Myr
+
+The goal of this model is to simulate mantle convection in a 2D spherical shell geometry using the GPlates interface for the top boundary velocity.

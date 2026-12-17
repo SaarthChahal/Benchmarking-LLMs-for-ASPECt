@@ -1,0 +1,60 @@
+Generate a 2D spherical shell mantle convection model using ASPECT with the following specifications:
+
+**Geometry and Domain:**
+- Dimension: 2
+- Geometry model: spherical shell
+- Inner radius: 3481000 m
+- Outer radius: 6336000 m
+- Boundary indicators: `top` (outer) and `bottom` (inner)
+
+**Formulation and Physics:**
+- Formulation: anelastic liquid approximation
+- Use years instead of seconds for time units
+- End time: 2.63e8 years
+- Output directory: `output-burnman`
+
+**Material Model:**
+- Model: ascii reference profile
+- Material averaging: harmonic average
+- Thermal viscosity exponent: 10.0
+- Viscosity prefactors: 1.0, 0.1, 1.0, 10.0
+- ASCII data file: `example_isentrope.txt` from `$ASPECT_SOURCE_DIR/data/adiabatic-conditions/ascii-data/`
+
+**Adiabatic Conditions and Gravity:**
+- Adiabatic conditions model: ascii data, using the same `example_isentrope.txt` file
+- Gravity model: ascii data, using the same `example_isentrope.txt` file
+
+**Boundary Conditions:**
+- Boundary temperature: fixed temperatures at `top` and `bottom` using spherical constant model
+  - Outer temperature: 273 K
+  - Inner temperature: 3500 K
+- Boundary velocity:
+  - Tangential velocity at `bottom`
+  - Prescribed velocity at `top` using GPlates model with file `current_day.gpml` from `$ASPECT_SOURCE_DIR/data/boundary-velocity/gplates/`
+  - GPlates settings: data file time step = 1e6 years, point one = (1.5708, 4.87), point two = (1.5708, 5.24)
+
+**Initial Conditions:**
+- Initial temperature: adiabatic profile with age top boundary layer = 5e7 years
+
+**Heating Models:**
+- Adiabatic heating (using simplified formulation)
+- Shear heating
+
+**Mesh Refinement:**
+- Initial global refinement: 5
+- Initial adaptive refinement: 1
+- Strategy: temperature
+- Refinement fraction: 0.4
+- Coarsening fraction: 0.05
+- Time steps between mesh refinement: 5
+
+**Solver and Termination:**
+- Stokes linear solver tolerance: 1e-6
+
+**Postprocessing and Output:**
+- Postprocessors: visualization, velocity statistics, temperature statistics, heat flux statistics, depth average
+- Visualization output format: vtu
+- Time between graphical output: 0 (every time step)
+- Visualization variables: material properties, gravity, adiabat, nonadiabatic temperature, nonadiabatic pressure
+- Depth average output interval: 1e6 years
+- Checkpointing interval: 1800 seconds

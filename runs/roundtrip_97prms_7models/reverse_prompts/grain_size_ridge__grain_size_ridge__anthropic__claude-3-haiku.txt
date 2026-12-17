@@ -1,0 +1,11 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D model of an oceanic plate moving away from a mid-ocean ridge. The rheology is grain-size dependent, with the grain size evolving over time and tracked on particles. The model runs for 200 million years.
+
+The geometry is a box with a width of 4000 km and a depth of 410 km. Boundary conditions prescribe a plate velocity of 5 cm/yr at the surface, zero horizontal flow at the bottom, and a gradual transition on the right side. The left boundary (ridge axis) is closed and free-slip.
+
+The initial temperature follows an adiabatic profile with a cold boundary layer, plus a small perturbation near the ridge to reduce viscosity. The only compositional field is the evolving grain size, tracked using particles.
+
+The material model is the grain size model, which implements equations for grain size evolution through diffusion and dislocation creep. Shear and adiabatic heating are included. Mesh refinement is based on the non-adiabatic temperature gradient.
+
+Postprocessing includes visualization of material properties, temperature, pressure, strain rate, melt fraction, and particle data. Checkpointing is enabled every 10 minutes.

@@ -1,0 +1,15 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: Use a 2D box model.
+2. **Formulation**: Set the end time to 0 and specify the output directory as "output-circle".
+3. **Material Model**: Implement a simple material model.
+4. **Boundary Conditions**: Define zero velocity boundary indicators for the top, bottom, left, and right boundaries.
+5. **Initial Conditions**: Use a function model for the initial temperature.
+6. **Gravity**: Set the gravity model to vertical with a magnitude of 0.
+7. **Mesh Refinement**: Set the initial global refinement to 7 and initial adaptive refinement to 0.
+8. **Postprocessing**: Include visualization as the postprocessor.
+9. **Prescribed Velocities**: Enable prescribed velocities with the following configurations:
+   - **Indicator Function**: Define variable names as x, y, t, and set the function expression to determine where to prescribe velocities based on a circular region.
+   - **Velocity Function**: Define variable names as x, y, t, and set the function expression to return constant velocities.
+
+Ensure to use the exact ASPECT syntax, including `set` for parameters and `subsection` for nested configurations.

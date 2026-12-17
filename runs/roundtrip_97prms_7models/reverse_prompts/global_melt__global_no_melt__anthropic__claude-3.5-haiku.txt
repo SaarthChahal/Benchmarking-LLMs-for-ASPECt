@@ -1,0 +1,36 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D mantle convection model without melting, using a box geometry representing a section of the Earth's mantle. The model should have the following key characteristics:
+
+Geometry:
+- 2D box with dimensions 8,700,000 m x 2,900,000 m
+- Aspect ratio of 3
+- Free-slip boundary conditions on all sides
+
+Thermal Conditions:
+- Initial temperature based on adiabatic profile
+- Surface temperature of 1600°C
+- Temperature perturbation at bottom left of domain (x = 2,900 km)
+- Fixed temperature boundaries at top and bottom
+
+Physics:
+- Vertical gravity (9.81 m/s²)
+- Melt global material model
+- Adiabatic heating model
+- Compressible formulation
+- Reference solid density of 3400 kg/m³
+- Thermal expansion coefficient of 2e-5 1/K
+- Reference viscosity of 5e21 Pa·s
+
+Numerical Setup:
+- Maximum time step of 1e6 years
+- Total simulation time of 200 million years
+- Initial global mesh refinement of 5
+- Adaptive refinement near top and bottom boundaries
+- Linear Stokes solver tolerance of 1e-8
+
+Postprocessing:
+- Visualization output
+- Composition, velocity, temperature, and melt statistics
+- Depth averaging
+- Checkpoint every 1700 seconds

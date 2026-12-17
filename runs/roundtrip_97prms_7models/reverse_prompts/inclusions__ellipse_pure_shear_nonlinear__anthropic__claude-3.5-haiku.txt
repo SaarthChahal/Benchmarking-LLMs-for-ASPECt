@@ -1,0 +1,40 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D pure shear elliptical inclusion model with the following key characteristics:
+
+Geometry and Discretization:
+- 2D Cartesian box domain, 1x1 unit size
+- Initial global mesh refinement of 7 levels
+- 3 levels of adaptive refinement targeting velocity and composition
+- Locally conservative discretization
+
+Physics:
+- Visco-plastic material model with two-phase rheology
+- Elliptical compositional inclusion defined by trigonometric function
+- Zero gravity
+- Prescribed velocity boundary conditions creating pure shear deformation
+- Strain rate and material property tracking
+
+Boundary Conditions:
+- Prescribed velocity on all boundaries creating alternating velocity field
+- Pure shear-like deformation with velocity magnitude of 0.5
+- Velocity alternates based on position relative to domain center
+
+Material Properties:
+- Visco-plastic model with:
+  - Minimum strain rate: 1e-2
+  - Reference strain rate: 1.0
+  - Viscosity range: 1e-3 to 1e3
+  - Harmonic viscosity averaging
+  - Dislocation creep flow law
+  - Two-phase material with different dislocation creep prefactors
+
+Postprocessing:
+- Visualization output
+- Velocity statistics
+- Material properties tracking (density, viscosity)
+- Strain rate output
+
+Numerical Settings:
+- Nonlinear solver: Iterated Advection and Stokes
+- No time evolution (end time set to 0)

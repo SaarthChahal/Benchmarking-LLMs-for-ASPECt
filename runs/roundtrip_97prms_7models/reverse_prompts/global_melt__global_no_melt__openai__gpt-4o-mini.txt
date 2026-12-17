@@ -1,0 +1,11 @@
+Generate an ASPECT model setup for a 2D box geometry simulating mantle convection without melting. The model should have an adiabatic surface temperature of 1600 K and run for an end time of 200 million years. Use a linear Stokes solver with a tolerance of 1e-8 and 100 cheap solver steps. Implement free-slip boundary conditions on all sides. Set stabilization parameters with beta = 0.5 and cR = 1. 
+
+For initial conditions, use an adiabatic temperature profile with conductive profiles in the top and bottom boundary layers, and add a small temperature perturbation at the bottom. The initial temperature model should include both adiabatic and a function model that introduces a perturbation at x = 2900 km.
+
+For boundary conditions, apply fixed temperature at the top and bottom boundaries, using the initial temperature model. The geometry should be defined as a box with an aspect ratio of 3, with dimensions of 8700000 m in the x-direction and 2900000 m in the y-direction, and 3 repetitions in the x-direction.
+
+Include a vertical gravity model with a magnitude of 9.81 m/s². Use the melt global material model with specified thermal conductivity, density, thermal expansion coefficient, shear viscosity, and compressibility. 
+
+Set mesh refinement with an initial adaptive refinement of 2 and a global refinement of 5, refining at the top and bottom boundaries. Include adiabatic heating in the heating model.
+
+For postprocessing, select visualization and various statistics, including depth averaging, with specific output variables and formats. Implement checkpointing every 1700 seconds to allow for restarts.

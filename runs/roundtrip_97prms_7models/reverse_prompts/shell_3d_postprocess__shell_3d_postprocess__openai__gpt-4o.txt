@@ -1,0 +1,7 @@
+Create a 3D spherical shell convection model in ASPECT with a prescribed initial temperature condition based on a harmonic perturbation. The geometry is defined as a spherical shell with an inner radius of 3481 km and an outer radius of 6371 km. The model runs for an instantaneous solution with the end time set to zero years, and outputs are directed to "output-shell_3d_postprocess". The pressure is normalized to have a zero average at the surface.
+
+Boundary temperatures are constant, with 2000 K at the bottom and 1000 K at the top. The gravity model is a radial constant with a magnitude of 10 m/s² directed towards the Earth's center. The initial temperature condition uses a harmonic perturbation with lateral wave numbers n=4 and l=2, a magnitude of 500, and a reference temperature of 1600 K.
+
+The material model is "simple", assuming a constant density of 3300 kg/m³, viscosity of 1e21 Pa·s, thermal expansion coefficient of 3e-5 1/K, thermal conductivity of 4.125 W/(m·K), and a reference specific heat of 1250 J/(kg·K). The mesh is refined globally twice, without adaptive refinement, which captures the main features of mantle flow despite being low resolution.
+
+Free slip boundary conditions are applied at both the inner and outer boundaries. Postprocessing includes velocity statistics, dynamic topography, visualization, basic statistics, and geoid anomalies. Visualization outputs are in VTU format, including variables such as geoid, dynamic topography, material properties, and gravity, with density and viscosity as material properties.

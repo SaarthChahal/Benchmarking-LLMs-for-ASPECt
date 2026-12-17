@@ -1,0 +1,31 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D box geometry. The dimensions are set with an X extent of \(9.424777 \times 10^6\) (which is \(\pi \times 3 \times 10^6\)), a Y extent of \(3 \times 10^6\), with 3 repetitions in the X direction and 1 repetition in the Y direction.
+
+2. **Formulation**: Use the Boussinesq approximation for the formulation.
+
+3. **Material Model**: Implement a simple material model with the following properties:
+   - Reference density: 4000 kg/m³
+   - Reference specific heat: 1250 J/(kg·K)
+   - Reference temperature: 0 K
+   - Thermal conductivity: 4.0 W/(m·K)
+   - Thermal expansion coefficient: \(3 \times 10^{-5}\) 1/K
+   - Viscosity: \(1 \times 10^{23}\) Pa·s
+
+4. **Boundary Conditions**:
+   - **Temperature**: Fixed temperature boundary indicators are set to bottom and top. The bottom temperature is 2500 K, while the left, right, and top temperatures are set to 0 K.
+   - **Velocity**: Tangential velocity boundary indicators are set to left, right, bottom, and top.
+
+5. **Initial Conditions**: The initial temperature model is defined as a function with variable names x and z. The function expression is \(2500 \times (1.0 - z/H) - p \times \cos(k \times \pi \times x/L) \times \sin(\pi \times z/H)\), where constants are defined as \(p=1\), \(L=9.424777 \times 10^6\), \(H=3.0 \times 10^6\), and \(k=2\).
+
+6. **Gravity Model**: Use a vertical gravity model with a magnitude of 10.0 m/s².
+
+7. **Mesh Refinement**: Set the initial global refinement to 4, with no initial adaptive refinement and no time steps between mesh refinement.
+
+8. **Postprocessing**: Include postprocessors for velocity statistics and visualization, with graphical output generated every 5 time steps.
+
+9. **Termination Criteria**: The simulation should terminate after 100 steps.
+
+10. **Output Settings**: Set the output directory to "output", use years instead of seconds for time, and normalize pressure at the surface with a surface pressure of 0.
+
+Ensure that all parameters are correctly nested under their respective subsections, and use the exact ASPECT syntax for each setting.

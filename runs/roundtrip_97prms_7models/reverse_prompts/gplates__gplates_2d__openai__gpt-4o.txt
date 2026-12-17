@@ -1,0 +1,11 @@
+Create a 2D spherical shell model using ASPECT with the following specifications:
+
+- Set the dimension to 2 and use years instead of seconds for time measurement. The simulation should run until an end time of 300 million years, with output directed to the directory "output-gplates-2d". The adiabatic surface temperature is set to 1600 K.
+- Use the "simple" material model with a viscosity of \(1 \times 10^{22}\) Pa s, a thermal viscosity exponent of 5.0, and a reference temperature of 1600 K.
+- Define the geometry as a spherical shell with an inner radius of 3481 km and an outer radius of 6336 km.
+- For boundary velocity conditions, prescribe velocities at the top boundary using GPlates data, and set tangential velocity conditions at the bottom boundary. The GPlates model should use data from the directory "$ASPECT_SOURCE_DIR/data/boundary-velocity/gplates/" with the velocity file "current_day.gpml", a data file time step of 1 million years, and specific points defined at coordinates (1.5708, 4.87) and (1.5708, 5.24). The lithosphere thickness is set to 660 km.
+- Set fixed temperature boundary conditions at both the top and bottom boundaries using the "spherical constant" model, with an inner temperature of 2600 K and an outer temperature of 273 K.
+- Initialize the temperature using the "adiabatic" model, with the age of the top boundary layer set to 50 million years.
+- Implement a gravity model with a "radial constant" configuration, setting the magnitude to 10 m/s².
+- Configure mesh refinement with an initial adaptive refinement level of 1 and a global refinement level of 5, using a temperature-based strategy and refining the mesh every 2 time steps.
+- Include postprocessing for visualization, velocity statistics, temperature statistics, heat flux statistics, and depth average. Visualization outputs should be in VTU format, with graphical outputs every 1 million years and no grouped files. Depth average outputs should also occur every 1 million years.

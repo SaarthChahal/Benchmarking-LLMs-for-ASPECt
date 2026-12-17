@@ -1,0 +1,21 @@
+A 3D ASPECT model simulating erosion of a 2.5 km high central mountain block using FastScape, set in a 125x100x25 km box geometry with 5x4x? repetitions. Key features:
+
+1. **Geometry**: Box with X=125e3, Y=100e3, Z=25e3 km, using years instead of seconds.
+2. **Material Model**: Simple model with reference density=1, viscosity=1, zero gravity (vertical magnitude=0).
+3. **Initial Conditions**: 
+   - Temperature: Zero everywhere.
+   - Topography: 2500m high block in central 60x60 km region (y=20-80e3, x=32.5-92.5e3).
+4. **Boundary Conditions**:
+   - Fixed temperature on bottom/top.
+   - Tangential velocity on bottom/front/back/left/right.
+5. **Mesh Deformation**: 
+   - Top boundary uses FastScape with:
+     - Max surface refinement level=4, surface refinement difference=0.
+     - 5 FastScape timesteps per ASPECT timestep, max timestep=10,000 years.
+     - Stream Power Law (slope exponent=1, drainage area exponent=0.4) + hillslope diffusion (1e-2).
+     - Fixed boundaries (all sides) and no ghost nodes.
+6. **Mesh Refinement**: 
+   - Initial global refinement=4, adaptive=1.
+   - Z-dependent refinement function: z≥21,000m → level 4, else 2.
+7. **Output**: Visualization of strain rate at every timestep with interpolated higher-order output.
+8. **Physics**: Boussinesq formulation with surface pressure=0 and pressure normalization=off.

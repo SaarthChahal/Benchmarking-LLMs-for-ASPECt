@@ -1,0 +1,47 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D mid-ocean ridge melt transport model with the following key characteristics:
+
+Geometry and Domain:
+- 2D box geometry
+- 105 km wide × 70 km tall
+- Symmetric half-ridge configuration
+- Plate spreading velocity prescribed at top boundary
+
+Physics and Formulation:
+- Melt transport enabled
+- Nonlinear solver with operator splitting
+- Includes melting and freezing reactions
+- Latent heat of melting included
+- Two compositional fields: porosity and peridotite
+- Adiabatic temperature profile with boundary layers
+
+Material and Thermal Conditions:
+- Melt simple material model
+- Reference surface temperature of 1570 K
+- Top boundary temperature at 293 K
+- Bottom boundary temperature at 1570 K
+- Melting time scale of 200 years
+- Freezing rate of 0.005/year
+
+Boundary Conditions:
+- Top boundary: prescribed spreading velocity function
+- Left boundary: tangential free slip
+- Bottom and right boundaries: lithostatic pressure traction
+- Fixed temperature at top and bottom boundaries
+
+Numerical Methods:
+- Adaptive mesh refinement
+- Initial global refinement of 4
+- One additional adaptive refinement
+- Refinement strategy targeting melt regions
+- GMRES solver with restart length of 200
+
+Simulation Parameters:
+- Total simulation time: 8 million years
+- Gravity: constant vertical 10 m/s²
+
+Postprocessing:
+- Visualize material properties
+- Track composition and velocity statistics
+- Output melt fraction and material properties

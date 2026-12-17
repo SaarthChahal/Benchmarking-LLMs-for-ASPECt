@@ -1,0 +1,46 @@
+Here's a concise reverse prompt for regenerating this ASPECT model:
+
+Create a 3D lower crustal flow model around an obstacle, using the following key specifications:
+
+Geometry:
+- 3D box domain
+- X extent: 1200 km
+- Y extent: 600 km
+- Z extent: 15 km
+- Mesh with X=10 and Y=5 repetitions
+
+Physics:
+- Lower crustal flow with an obstacle
+- Single compositional field defining obstacle region
+- Obstacle defined by circular region at (600 km, 0)
+- Velocity-driven boundary conditions
+- Zero vertical gravity
+- Linear viscous material model with composition-dependent rheology
+
+Boundary Conditions:
+- Left and right boundaries: prescribed velocity function
+- Front and back boundaries: tangential velocity
+- Top and bottom boundaries: zero velocity
+- Velocity profile varies with depth, maximum 8 cm/year
+
+Material Properties:
+- Simple material model
+- Base viscosity: 2e18 Pa·s
+- Density contrast for compositional field: 10 kg/m³
+- Composition viscosity prefactor: 1000
+
+Numerical Setup:
+- Initial global mesh refinement: 3
+- Refinement strategy based on composition
+- Harmonic material averaging
+
+Postprocessing:
+- Visualization output in VTU format
+- Track velocity and pressure statistics
+- Output material properties and strain rate
+
+Time and Output:
+- Use years for time units
+- Start time: 0
+- End time: 0 (single timestep)
+- Output directory: output-lower-crustal-flow-obstacle

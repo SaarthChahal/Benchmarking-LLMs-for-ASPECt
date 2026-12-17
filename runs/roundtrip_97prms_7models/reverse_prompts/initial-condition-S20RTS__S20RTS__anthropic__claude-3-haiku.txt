@@ -1,0 +1,24 @@
+This ASPECT parameter file describes a 3D spherical shell convection model with the following key features:
+
+Geometry:
+- 3D spherical shell domain
+- Inner radius of 3481 km, outer radius of 6371 km
+
+Boundary Conditions:
+- Fixed temperature boundary conditions at the top and bottom
+- Constant temperatures of 2000 K at the inner boundary and 1000 K at the outer boundary
+- Free-slip velocity boundary conditions at the top and bottom
+
+Initial Conditions:
+- Initial temperature field based on the S20RTS shear wave velocity model
+- Scaling from shear wave velocity to temperature perturbation using a thermal expansion coefficient of 3e-5 and a Vs to density scaling of 0.15
+
+Material Model:
+- Simple material model with constant density of 3300 kg/m^3, viscosity of 1e21 Pa s, thermal expansion of 3e-5 1/K, thermal conductivity of 4.125 W/m/K, and specific heat of 1250 J/kg/K
+
+Numerical:
+- 2 global mesh refinement steps
+- Stokes solver with a linear solver tolerance of 1e-4
+- Postprocessing outputs including geoid, velocity statistics, heat flux, dynamic topography, and visualization
+
+This model setup is designed to study thermal convection in the Earth's mantle using a prescribed initial condition based on seismic tomography data.

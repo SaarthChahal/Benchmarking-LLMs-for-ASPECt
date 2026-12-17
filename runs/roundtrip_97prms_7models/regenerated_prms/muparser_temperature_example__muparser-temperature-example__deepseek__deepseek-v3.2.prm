@@ -1,0 +1,94 @@
+set Dimension = 2
+set Use years instead of seconds = true
+set Start time = 0
+set End time = 0
+set Output directory = output-muparser_temperature_example
+set Pressure normalization = surface
+set Surface pressure = 0
+set Adiabatic surface temperature = 273
+
+subsection Formulation
+  set Formulation = custom
+  set Mass conservation = incompressible
+  set Temperature equation = reference density profile
+end
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 5e6
+    set Y extent = 1e6
+    set X repetitions = 5
+    set Y repetitions = 1
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 3
+  set Minimum refinement level = 3
+  set Initial adaptive refinement = 4
+  set Time steps between mesh refinement = 1
+  set Strategy = minimum refinement function
+  subsection Minimum refinement function
+    set Coordinate system = cartesian
+    set Variable names = x,y
+    set Function constants = ymax=1e6,lith=1.5e5
+    set Function expression = ((ymax-y<=lith) ? 7 : 0)
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Variable names = x,y
+    set Function constants = ymax=1.0e6, xtrm=2.200e6, vsub=7.927e-10, ageop=9.46e14, Tm=1673, Ts=273, kappa=1e-6
+    set Function expression = (((x>0.0) && (x<=xtrm)) ? (Ts + (Tm-Ts)*(1-erfc((ymax-y)/(2*sqrt(kappa*(x/vsub)))))) : (x>xtrm) ? (Ts + (Tm-Ts)*(1-erfc((ymax-y)/(2*sqrt(kappa*ageop))))) : (Tm) )
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1673
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, bottom, top
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference density = 3300
+    set Reference specific heat = 1250
+    set Reference temperature = 273
+    set Thermal conductivity = 4.125
+    set Thermal expansion coefficient = 2e-5
+    set Viscosity = 1e21
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance = 1e-6
+  end
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics, temperature statistics
+  subsection Visualization
+    set Output format = gnuplot
+    set Time between graphical output = 1e6
+    set Number of grouped files = 0
+  end
+end

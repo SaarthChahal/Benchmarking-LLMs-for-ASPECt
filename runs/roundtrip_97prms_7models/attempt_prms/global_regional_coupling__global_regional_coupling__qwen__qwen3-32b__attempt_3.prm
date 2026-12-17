@@ -1,0 +1,31 @@
+include $ASPECT_SOURCE_DIR/cookbooks/global_regional_coupling/free_slip_boundaries.prm
+set Output directory = output-chunk-global-S20RTS
+set Dimension = 3
+
+subsection Geometry model
+  set Model name = chunk
+  subsection Chunk
+    set Inner radius of chunk = 6370e3
+    set Outer radius of chunk = 6371e3
+    set Phi angle start = 0
+    set Phi angle end = 360
+    set Theta angle start = 210
+    set Theta angle end = 230
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = outer
+  set Prescribed velocity boundary indicators = south:ascii data, west:ascii data, east:ascii data, north:ascii data
+  subsection Ascii data model
+    set Data directory = $ASPECT_SOURCE_DIR/contrib/python/scripts/regional_velocity_files/
+    set Data file name = chunk_3d_%s.%d.txt
+  end
+end
+
+subsection Boundary traction model
+  set Prescribed traction boundary indicators = inner: initial lithostatic pressure
+  subsection Initial lithostatic pressure
+    set Representative point = 6370e3, 210, -20
+  end
+end

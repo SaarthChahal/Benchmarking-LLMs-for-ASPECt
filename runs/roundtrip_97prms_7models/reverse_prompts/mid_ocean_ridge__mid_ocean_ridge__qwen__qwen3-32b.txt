@@ -1,0 +1,28 @@
+A 2D mid-ocean ridge model with melt transport using the "melt simple" material model. The domain is a 105x70 km box (3x2 coarse mesh repetitions) with X=105000 and Y=70000 meters. Key physics includes operator splitting for melting/freezing reactions (time scale 200 years, freezing rate 0.005/year), latent heat effects, and McKenzie equations for melt transport with heat advection.  
+
+Geometry features:  
+- Box model with X/Y extents 105000/70000 m  
+- Vertical gravity model (magnitude 10.0)  
+
+Boundary conditions:  
+- Prescribed velocity: top boundary uses a function model (3 cm/yr half-spreading rate with interpolation near ridge axis at x=10000 m)  
+- Tangential velocity: left boundary (ridge axis)  
+- Fixed temperature: top=293 K, bottom=1570 K  
+- Boundary traction: right and bottom boundaries use initial lithostatic pressure  
+
+Initial conditions:  
+- Adiabatic temperature profile with 100 Ma top boundary layer and 100 ka bottom boundary layer  
+- Zero porosity and peridotite compositional fields  
+
+Mesh refinement:  
+- Adaptive refinement (level 5 total) with 1 initial adaptive refinement and 4 global refinements  
+- Refinement triggers: minimum refinement function (level 4 everywhere) + composition threshold (1e-6 porosity lower threshold, 1.0 upper)  
+
+Output settings:  
+- Visualization postprocessor showing density, viscosity, compaction viscosity, permeability, fluid density, and melt fraction  
+- Composition statistics and velocity statistics postprocessors  
+- Checkpointing every 100 time steps  
+- Nonlinear solver scheme with GMRES restart length 200  
+- Simulation end time 8 million years  
+
+Preserve boundary indicators: top, bottom, left, right. Use exact model names: "melt simple" material, "function" velocity boundary, "adiabatic" initial temperature.

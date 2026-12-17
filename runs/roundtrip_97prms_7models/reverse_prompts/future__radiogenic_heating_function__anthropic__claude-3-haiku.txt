@@ -1,0 +1,33 @@
+This ASPECT parameter file sets up a 2D box geometry model with radiogenic heating, a fixed temperature boundary condition at the top, and a fixed velocity boundary condition at the top and bottom. The key details are:
+
+Geometry and Dimension:
+- 2D box geometry with 1000 km x 1000 km extents
+
+Global Parameters:
+- Simulation runs for 3 million years
+- Output directory is "output-radiogenic_heating_function"
+
+Heating Model:
+- Uses a "function" heating model
+- Radiogenic heating is applied for the first 2 million years, then turns off
+
+Boundary Conditions:
+- Fixed temperature of 1000 K at the top boundary
+- Prescribed downward velocity at top and bottom boundaries
+- Free-slip conditions on left and right boundaries
+
+Initial Conditions:
+- Initial temperature is 1000 K everywhere
+
+Material Model:
+- Uses the "simple" material model with reference properties
+
+Mesh Refinement:
+- Initial global refinement of 6 levels
+- No adaptive refinement during the simulation
+
+Postprocessing:
+- Writes visualization output in VTU format
+- Outputs only the density field
+
+This setup is designed to study the effects of radiogenic heating in a simple 2D box convection model.

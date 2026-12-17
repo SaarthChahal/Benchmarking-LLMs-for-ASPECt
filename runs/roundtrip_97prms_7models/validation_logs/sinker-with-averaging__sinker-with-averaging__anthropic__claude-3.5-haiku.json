@@ -1,0 +1,24 @@
+[
+  {
+    "timestamp_utc": "2026-04-16T22:12:04+00:00",
+    "attempt_number": 1,
+    "success": true,
+    "returncode": 0,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"sinker-with-averaging__sinker-with-averaging__anthropic__claude-3.5-haiku.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n\n-----------------------------------------------------------------------------\nThe output directory <output-sinker-with-averaging/> provided in the input file appears not to exist.\nASPECT will create it for you.\n-----------------------------------------------------------------------------\n\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 70,789 (33,282+4,225+16,641+16,641)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Skipping temperature solve because RHS is zero.\n   Solving C_1 system ... 0 iterations.\n   Rebuilding Stokes preconditioner...\n   Solving Stokes system (AMG)... 1000+110 iterations.\n\n   Postprocessing:\n     Writing graphical output:  output-sinker-with-averaging/solution/solution-00000\n     RMS, max velocity:         4.69e+05 m/year, 8.93e+05 m/year\n     Compositions min/max/mass: 0/1/0.151\n\nTermination requested by criterion: end time\n\n\n+----------------------------------------------+------------+------------+\n| Total wallclock time elapsed since start     |      68.9s |            |\n|                                              |            |            |\n| Section                          | no. calls |  wall time | % of total |\n+----------------------------------+-----------+------------+------------+\n| Assemble Stokes system           |         1 |      5.77s |       8.4% |\n| Assemble composition system      |         1 |      5.25s |       7.6% |\n| Assemble temperature system      |         1 |       5.4s |       7.8% |\n| Build Stokes preconditioner      |         1 |       3.7s |       5.4% |\n| Build composition preconditioner |         1 |    0.0321s |         0% |\n| Initialization                   |         1 |     0.936s |       1.4% |\n| Postprocessing                   |         1 |       1.2s |       1.7% |\n| Setup dof systems                |         1 |      1.53s |       2.2% |\n| Setup initial conditions         |         1 |      1.54s |       2.2% |\n| Setup matrices                   |         1 |      2.36s |       3.4% |\n| Solve Stokes system              |         1 |      39.2s |        57% |\n| Solve composition system         |         1 |    0.0168s |         0% |\n+----------------------------------+-----------+------------+------------+\n\n-- Total wallclock time elapsed including restarts: 69s\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\n",
+    "stderr": "",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\sinker-with-averaging__sinker-with-averaging__anthropic__claude-3.5-haiku__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\sinker-with-averaging__sinker-with-averaging__anthropic__claude-3.5-haiku.prm"
+  }
+]

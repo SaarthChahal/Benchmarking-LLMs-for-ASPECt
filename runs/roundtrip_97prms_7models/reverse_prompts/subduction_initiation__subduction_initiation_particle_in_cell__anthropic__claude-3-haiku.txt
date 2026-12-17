@@ -1,0 +1,21 @@
+Here is a concise prompt that could be used to regenerate the same ASPECT model based on the provided source file:
+
+This model simulates subduction initiation using a 2D domain with a layered composition representing the asthenosphere, lithosphere, and water. The key features are:
+
+- 2D geometry with a box domain
+- Multicomponent material model with varying densities and viscosities for the different compositional layers
+- 5 compositional fields tracked using particle methods: asthenosphere left/right, lithosphere left/right, and water
+- Initial composition defined using a piecewise function to set up the layered structure
+- Postprocessing includes visualization, statistics, and particle output
+
+The model is configured to run for a specified time with output generated at regular intervals. This setup is designed to replicate the Matsumoto & Tomoda 1983 subduction initiation case.
+
+To regenerate this model, the key steps would be:
+
+1. Set the 2D domain geometry
+2. Configure the multicomponent material model with the specified density and viscosity values
+3. Define the 5 compositional fields and set up the initial composition using the provided piecewise function
+4. Enable particle tracking and set the interpolation scheme
+5. Configure the desired postprocessing outputs, including visualization, statistics, and particle data
+
+The resulting ASPECT parameter file should closely match the structure and physics of the provided source example.

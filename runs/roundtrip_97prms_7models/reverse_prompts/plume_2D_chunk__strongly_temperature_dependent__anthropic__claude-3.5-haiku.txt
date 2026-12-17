@@ -1,0 +1,16 @@
+Here's a concise reverse-engineering prompt for regenerating this ASPECT model:
+
+Create a 2D geodynamic model using a viscoplastic material model with diffusion creep parameters. The model uses an included base configuration from `plume2D.prm`, suggesting a plume or thermal convection scenario. Configure the material model with:
+
+- Viscoplastic rheology
+- Diffusion creep prefactor of 6.26e-23
+- Diffusion creep activation energy of 74,829.6 J/mol
+- Additional parameters from the base `plume2D.prm` file will define geometry, boundary conditions, and other model details
+
+Key points to preserve:
+- Use the included base configuration file
+- Maintain the viscoplastic material model
+- Keep the exact diffusion creep parameters
+- Ensure the model remains a 2D setup
+
+Recommended approach: Combine the base `plume2D.prm` configuration with the specified viscoplastic material model subsection, preserving all other default settings from the source configuration.

@@ -1,0 +1,23 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: Set the dimension to 2 and use a box model with extents of 2 in the X direction and 1 in the Y direction.
+   
+2. **Boundary Conditions**:
+   - For temperature, set fixed temperature boundary indicators to bottom and top, with a bottom temperature of 1 and a top temperature of 0.
+   - For velocity, set tangential velocity boundary indicators to left, right, and bottom, and use a prescribed velocity boundary at the top defined by a function. The function should have variable names x, z, t, and the expression should be `if(x>1+sin(0.5*pi*t), 1, -1); 0`.
+
+3. **Initial Conditions**:
+   - Set the initial temperature model to a function with variable names x, z, and the expression `(1-z)`.
+   - Set the initial composition model to a function with variable names x, y, and the expression `if(y<0.2, 1, 0) ; if(y>0.8, 1, 0)`.
+
+4. **Material Model**: Use a simple model with parameters including thermal conductivity of 1e-6, thermal expansion coefficient of 0.01, viscosity of 1, reference density of 1, reference temperature of 0, and a density differential for compositional field 1 of 100.
+
+5. **Gravity Model**: Set the gravity model to vertical.
+
+6. **Mesh Refinement**: Set initial adaptive refinement to 0, initial global refinement to 5, and time steps between mesh refinements to 0.
+
+7. **Postprocessing**: Include visualization, temperature statistics, and composition statistics as postprocessors. For visualization, output material properties with a time interval of 0.1 for graphical output, specifically including density as a material property.
+
+8. **Compositional Fields**: Specify that there are 2 compositional fields to be advected.
+
+9. **Simulation Control**: Set the start time to 0, end time to 20, and specify that the output directory is `output-composition-active`. Indicate that the simulation should not use years instead of seconds.

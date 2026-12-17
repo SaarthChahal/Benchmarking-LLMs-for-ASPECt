@@ -1,0 +1,26 @@
+This ASPECT parameter file sets up a 2D box geometry model with the following key features:
+
+Geometry:
+- 2D box domain with dimensions 2 x 1
+
+Boundary Conditions:
+- Fixed temperature boundary conditions on the bottom and top boundaries
+- Prescribed velocity boundary condition on the top boundary, with a function that prescribes a velocity that changes over time
+- Tangential velocity boundary conditions on the left, right, and bottom boundaries
+
+Material Model:
+- Simple material model with constant thermal conductivity, thermal expansion coefficient, and viscosity
+
+Initial Conditions:
+- Linear temperature profile decreasing from 1 at the bottom to 0 at the top
+- Two compositional fields with initial conditions defined by a function - one field is 1 in the bottom 0.2 height units and 0 elsewhere, the other is 1 in the top 0.2 height units and 0 elsewhere
+
+Mesh Refinement:
+- Initial global refinement of 5 levels
+- No adaptive refinement during the simulation
+
+Postprocessing:
+- Visualization output every 0.1 time units
+- Particle data output every 0.1 time units, including particle function, initial composition, initial position, and pressure-temperature path
+
+This setup models a simple 2D convection problem with passive compositional fields and particle tracking. The prescribed velocity boundary condition on the top creates a time-varying flow field.

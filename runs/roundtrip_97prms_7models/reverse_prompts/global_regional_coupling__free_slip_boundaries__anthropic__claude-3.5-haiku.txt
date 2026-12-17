@@ -1,0 +1,31 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 3D regional chunk model using the S20RTS temperature model, with the following key characteristics:
+
+Geometry:
+- Spherical chunk geometry
+- Inner radius: 4770 km
+- Outer radius: 6370 km
+- Latitude range: -55 to -20 degrees
+- Longitude range: 152 to 210 degrees
+
+Mesh and Refinement:
+- Initial global refinement: 5 steps
+
+Boundary Conditions:
+- Free slip boundaries on all sides (outer, inner, east, west, south, north)
+- Fixed temperature boundaries at top and bottom
+- Use initial temperature model for boundary temperatures
+
+Physics and Output:
+- Include S20RTS temperature model from initial condition cookbook
+- Output velocity statistics and visualization
+- Visualize material properties and depth
+- VTU output format
+- No rotational nullspace removal
+
+Key Differences from Global Model:
+- Regional chunk geometry instead of full spherical shell
+- More refined mesh
+- Free slip boundary conditions
+- Focused on regional velocity and temperature investigation

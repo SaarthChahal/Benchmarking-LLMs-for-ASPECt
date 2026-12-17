@@ -1,0 +1,36 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D free surface model with a viscous layered crust, featuring:
+
+Geometry:
+- Box domain, 500 km wide, 200 km tall
+- 5 x 2 mesh repetitions
+
+Physics:
+- Free surface deformation
+- Vertical gravity (10 m/s²)
+- Temperature-driven convection with a hot central blob
+- Viscosity-stratified material model with crust layer
+
+Boundary Conditions:
+- Tangential velocity on left, right, bottom
+- Fixed temperature (0°C) on all boundaries
+- Top boundary allows free surface motion
+
+Material Properties:
+- Reference density: 3300 kg/m³
+- Lower layer viscosity: 1e20 Pa·s
+- Upper (crustal) layer viscosity: 1e23 Pa·s
+- Viscosity transition depth: 170 km
+- Thermal expansion: 4e-5 1/K
+
+Simulation Controls:
+- Total simulation time: 20 million years
+- Initial global mesh refinement: level 5
+- Adaptive refinement disabled
+- CFL number: 1.0
+
+Postprocessing:
+- Visualize material properties (density, viscosity)
+- Track velocity statistics
+- Record surface topography

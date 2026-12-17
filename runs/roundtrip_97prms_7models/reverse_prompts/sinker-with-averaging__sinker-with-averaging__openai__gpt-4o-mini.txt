@@ -1,0 +1,12 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D box with dimensions set to X extent = 1.0000 and Y extent = 1.0000.
+2. **Boundary Conditions**: Implement a boundary velocity model with zero velocity at the left, right, bottom, and top boundaries.
+3. **Material Model**: Use a simple material model with no averaging. Set reference density = 1, viscosity = 1, thermal expansion coefficient = 0, composition viscosity prefactor = 1e6, and density differential for compositional field 1 = 10.
+4. **Gravity Model**: Apply a vertical gravity model with a magnitude of 1.
+5. **Initial Temperature**: Set the initial temperature model to a function with a function expression of 0.
+6. **Compositional Fields**: Include one compositional field with an initial composition model defined as a function. The variable names are x and y, with a function expression that evaluates to 1 if the distance from the center (0.5, 0.5) is less than or equal to 0.22, otherwise 0.
+7. **Mesh Refinement**: Set the initial global refinement to 6 and initial adaptive refinement to 0.
+8. **Postprocessing**: Include postprocessing with visualization, velocity statistics, and composition statistics. For visualization, set the output format to vtu, the time between graphical outputs to 0, and the list of output variables to include material properties (density and viscosity).
+
+Ensure the output directory is set to "output-sinker-with-averaging", the start time is 0, and the end time is also 0. The pressure normalization method should be set to "volume".

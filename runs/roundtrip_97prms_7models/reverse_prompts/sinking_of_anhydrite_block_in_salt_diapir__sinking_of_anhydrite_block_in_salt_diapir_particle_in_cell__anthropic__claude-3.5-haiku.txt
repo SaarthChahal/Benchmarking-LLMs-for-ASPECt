@@ -1,0 +1,35 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Generate a 2D geodynamic model simulating the sinking of an anhydrite block in a salt diapir, using particle tracking and multicomponent material properties. The model should include:
+
+Geometry and Physics:
+- 2D domain with complex compositional initial conditions
+- Particle-based tracking for three compositional fields: salt_left, salt_right, and anhydrite_block
+- Multicomponent material model with variable densities and viscosities
+- No thermal effects (thermal expansivity = 0)
+
+Material Properties:
+- Four material components with distinct properties
+- Densities: [0, 2200, 2200, 2900]
+- Viscosities: [1e30, 1e16, 1e17, 1e20]
+- Harmonic viscosity and material averaging
+
+Initial Composition:
+- Complex spatial distribution using function-based initial conditions
+- Particles used to map initial compositional fields
+- Specific geometric placement of salt and anhydrite block regions
+
+Postprocessing:
+- Comprehensive visualization and statistics tracking
+- Output material properties, strain rate, particle data
+- Continuous output with no time intervals
+- 2 million randomly distributed particles
+
+Numerical Setup:
+- Particle interpolation using cell average
+- Particle properties include initial composition and velocity
+
+Key Constraints:
+- Reproduce the diapir dynamics from Burchardt et al. [2012]
+- Focus on compositional and mechanical interactions
+- Use particle methods for tracking material evolution

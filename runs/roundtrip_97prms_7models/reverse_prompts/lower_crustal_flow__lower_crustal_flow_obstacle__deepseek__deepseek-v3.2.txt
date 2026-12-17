@@ -1,0 +1,24 @@
+**ASPECT Reverse-Engineering Prompt**
+
+**Geometry:** 3D box domain with extents: X = 1200 km, Y = 600 km, Z = 15 km. Geometry model is "box" with X repetitions = 10, Y repetitions = 5.
+
+**Formulation:** Stokes flow with no thermal effects (temperature set to zero). Pressure normalization is "volume". Solver uses Stokes solver type = "block GMG" with Maximum number of expensive Stokes solver steps = 3000 and Number of cheap Stokes solver steps = 0.
+
+**Material Model:** "simple" material model with Material averaging = "harmonic average". Viscosity = 2e18 Pa·s. Compositional field 1 has a Density differential = 10 kg/m³ and Composition viscosity prefactor = 1000.
+
+**Boundary Conditions:**  
+- Velocity: Tangential velocity boundary indicators = "front, back". Zero velocity boundary indicators = "bottom, top". Prescribed velocity boundary indicators = "left: function, right: function". Prescribed velocity uses a "Function" model with Variable names = "x,y,z" and Function expression = "8*cm/year*(1-((z-b)/b)^2) ; 0 ; 0" (cm=0.01, year=1, b=7.5e3).  
+- Temperature: Not explicitly set; initial temperature is zero.  
+- Gravity: "vertical" gravity model with Magnitude = 0.
+
+**Initial Conditions:**  
+- Temperature: Initial temperature model = "function" with Function expression = 0.  
+- Composition: Initial composition model = "function" with one compositional field. Function uses Variable names = "x,y,z", Function constants = "a=200e3", and Function expression = "if ((x-600e3)^2+(y)^2 < a^2,1,0)" to define a cylindrical obstacle centered at (600 km, 0).
+
+**Mesh Refinement:** Initial global refinement = 3. Strategy = "composition". Initial adaptive refinement = 0. Refinement fraction = 0.9, Coarsening fraction = 0., Minimum refinement level = 1.
+
+**Postprocessing:** Postprocessors = "visualization, velocity statistics, pressure statistics". Visualization outputs in "vtu" format with List of output variables = "material properties, strain rate". Material properties subsection lists "density, viscosity". Time between graphical output = 0.
+
+**Output Settings:** Output directory = "output-lower-crustal-flow-obstacle". Use years instead of seconds = true. Timing output frequency = 0. End time = 0 (steady-state flow setup).
+
+**Major Physics:** Lower crustal flow around a cylindrical obstacle (compositional field 1) with prescribed inflow/outflow velocity profiles on left/right boundaries. No gravity, no heating, isothermal.

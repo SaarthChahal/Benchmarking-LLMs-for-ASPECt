@@ -1,0 +1,16 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same model:
+
+"Create a 3D convection model of the inner core with a simple material model, a spherical geometry, and a prescribed traction boundary condition at the surface. Use a constant radiogenic heating rate and a fixed temperature boundary condition at the surface. The model should have a non-dimensional radius of 1 and a Rayleigh number of 2. The material properties should be constant and set to 1, except for the density, which scales with temperature. The phase change resistance function should be a simple function that represents the resistance to melting/freezing at the inner core boundary. The mesh refinement should be adaptive with a minimum refinement function that depends on the depth, phi, and theta variables. The postprocessing should include visualization, velocity statistics, temperature statistics, and heat flux statistics. The solver parameters should use a block AMG Stokes solver type."
+
+This prompt covers the following aspects of the original ASPECT.prm file:
+
+* Geometry and dimension: 3D convection model of the inner core
+* Formulation: simple material model, spherical geometry, prescribed traction boundary condition
+* Material model: simple material model with constant properties except for density
+* Boundary conditions: fixed temperature boundary condition at the surface, prescribed traction boundary condition
+* Initial conditions: initial temperature model is a spherical hexagonal perturbation
+* Compositional fields: none
+* Mesh refinement: adaptive with minimum refinement function
+* Gravity and heating: constant radiogenic heating rate
+* Postprocessing: visualization, velocity statistics, temperature statistics, heat flux statistics
+* Solver and termination: block AMG Stokes solver type

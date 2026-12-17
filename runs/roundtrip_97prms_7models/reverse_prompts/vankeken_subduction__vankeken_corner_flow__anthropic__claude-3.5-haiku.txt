@@ -1,0 +1,39 @@
+Here's a concise prompt to regenerate this subduction model:
+
+Create a 2D subduction model based on van Keken et al. (2008), with the following key characteristics:
+
+Geometry and Physics:
+- 2D domain representing a subduction zone
+- Custom geometry model for subduction setup
+- Prescribed velocity boundary conditions
+- Subducting plate at 45-degree angle
+- Subduction velocity of 5 cm/year
+- No active gravity (set to zero)
+- Boussinesq approximation
+- Half-space cooling initial temperature model
+
+Numerical Setup:
+- Block AMG Stokes solver
+- Q2Q1 velocity-pressure discretization
+- Initial global mesh refinement of 5
+- Use years as time unit
+- End time of 340 million years
+
+Thermal and Material Properties:
+- Surface temperature of 273 K
+- Adiabatic surface temperature of 1600 K
+- Isoviscous material with viscosity of 1e20 Pa·s
+- Reference density of 3300 kg/m³
+- Thermal expansion coefficient of 3.5e-5 K⁻¹
+
+Boundary Conditions:
+- Fixed temperature on top, left, and right boundaries
+- Zero traction on bottom boundary
+- Prescribed velocity on left and top boundaries
+- Initial temperature following half-space cooling model
+
+Postprocessing:
+- Visualization output
+- Temperature and velocity statistics
+- Material properties visualization
+- Output every 10 million years in VTU format

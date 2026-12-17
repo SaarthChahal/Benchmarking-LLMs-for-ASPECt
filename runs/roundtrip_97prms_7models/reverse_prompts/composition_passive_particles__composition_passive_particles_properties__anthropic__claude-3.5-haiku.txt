@@ -1,0 +1,43 @@
+Here's a concise reverse-engineering prompt for this ASPECT model:
+
+Generate a 2D box model demonstrating passive compositional advection with particles, featuring:
+
+Geometry:
+- 2D Cartesian box
+- 2 x 1 domain extent
+- Periodic horizontal boundaries
+
+Physics:
+- Passive compositional transport
+- Two compositional fields
+- Particle tracking
+- Vertical gravity
+- Simple thermal and material model
+- Temperature gradient from bottom (1) to top (0)
+
+Boundary Conditions:
+- Top boundary: prescribed velocity with sinusoidal time-dependent function
+- Bottom and side boundaries: tangential velocity
+- Fixed temperature at top and bottom boundaries
+
+Initial Conditions:
+- Linear temperature decrease from bottom to top
+- Two compositional fields:
+  1. Active in bottom 20% of domain
+  2. Active in top 20% of domain
+
+Numerical Setup:
+- Global mesh refinement level 5
+- No adaptive refinement
+- Simulation time: 0 to 20 time units
+- Visualization and particle output every 0.1 time units
+
+Particle Properties:
+- 50,000 randomly distributed particles
+- Track function, initial composition, initial position, and P-T path
+
+Material Properties:
+- Simple material model
+- Thermal conductivity: 1e-6
+- Thermal expansion: 1e-4
+- Constant viscosity: 1

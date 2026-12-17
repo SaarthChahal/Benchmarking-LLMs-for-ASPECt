@@ -1,0 +1,41 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D thermal convection model in a box geometry representing a geodynamic system with the following key characteristics:
+
+Geometry:
+- 2D rectangular domain
+- Width: 4.2 million meters
+- Height: 3 million meters
+
+Time and Units:
+- Use years as time unit
+- Total simulation time: 30 billion years
+- Surface pressure set to zero
+
+Thermal Conditions:
+- Linear temperature profile with small sinusoidal perturbation
+- Bottom boundary temperature: 3300 K
+- Top boundary temperature: 300 K
+- Thermal boundary conditions: heated from below, cooled from above
+
+Physics:
+- Boussinesq approximation
+- Vertical gravity (10 m/s²)
+- Simple material model with temperature-dependent properties
+- Viscosity: 3e24 Pa·s
+- Thermal expansion coefficient: 2e-5 1/K
+
+Numerical Setup:
+- Global mesh refinement: 3 levels
+- No adaptive refinement
+
+Postprocessing:
+- Velocity and temperature statistics
+- Heat flux statistics
+- Visualization output every 10 million years
+- Particle tracking with 1000 random particles
+
+Additional Features:
+- Tangential velocity boundary conditions
+- Particle output in VTU format
+- Detailed material property visualization

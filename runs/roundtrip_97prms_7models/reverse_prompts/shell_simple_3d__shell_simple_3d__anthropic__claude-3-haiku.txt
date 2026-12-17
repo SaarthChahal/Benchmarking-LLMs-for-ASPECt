@@ -1,0 +1,13 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the given ASPECT model:
+
+This is a 3D spherical shell convection model. The geometry is a spherical shell with an inner radius of 3481 km and an outer radius of 6336 km. The material model is a simple linear viscosity model with a thermal expansion coefficient of 4e-5 and a reference viscosity of 1e22 Pa-s.
+
+The boundary conditions include:
+- Fixed temperature of 1973 K at the inner boundary and 973 K at the outer boundary
+- Zero velocity at the bottom (inner) boundary and tangential velocity at the top (outer) boundary
+
+The initial temperature is a constant 1473 K throughout the domain. Gravity is modeled using an ASCII data file.
+
+The mesh is initially refined globally 2 times, then adaptively refined 3 times based on the temperature field. Mesh refinement occurs every 15 time steps.
+
+The model is run for 1.5 billion years. Output includes visualization files (VTU format) every 1 million years, depth-averaged fields every 1.5 million years, and statistics on velocity, temperature, and heat flux. Checkpointing occurs every 50 time steps.

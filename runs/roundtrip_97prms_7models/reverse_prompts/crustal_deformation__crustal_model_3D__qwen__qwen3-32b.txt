@@ -1,0 +1,14 @@
+Generate a 3D crustal deformation model using ASPECT with the following specifications:  
+
+- **Geometry**: 3D box domain (X: 128 km, Y: 96 km, Z: 16 km) with 8 X-repetitions and 3 Y-repetitions.  
+- **Physics**: Nonlinear Stokes flow with free surface deformation (vertical surface velocity projection for stability).  
+- **Material Model**: Drucker-Prager plasticity with harmonic viscosity averaging, reference density 2800 kg/m³, viscosity range 1e19–1e25 Pa·s, internal friction angle 30°, and cohesion 20 MPa.  
+- **Boundary Conditions**:  
+  - **Velocity**: Tangential velocity on front/back boundaries; prescribed velocity on left/right/bottom using a spreading center function (±1 cm/year depending on x/y position).  
+  - **Gravity**: Vertical gravity field (9.81 m/s²).  
+- **Initial Conditions**: Zero temperature field.  
+- **Mesh Refinement**: Initial global and adaptive refinement (level 2), strain-rate-based adaptive refinement (90% refine, 5% coarsen), and refinement every time step.  
+- **Postprocessing**: Visualization of density, viscosity, strain rate, and error indicators; velocity and pressure statistics; topography output.  
+- **Output**: Graphical output at every time step (0-year interval) to directory `output-crustal_model_3D`.  
+- **Solver**: Nonlinear tolerance 1e-8, max 100 iterations, no pressure normalization.  
+- **Time**: Simulation duration 1 million years (CFL 0.5).

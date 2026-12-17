@@ -1,0 +1,5 @@
+Generate a 2D ASPECT model using a **chunk geometry** with the following parameters:  
+- **Chunk minimum longitude** = 45  
+- **Chunk maximum longitude** = 90  
+
+Preserve the exact `Chunk` subsection structure and model name as specified in the ASPECT geometry model configuration.

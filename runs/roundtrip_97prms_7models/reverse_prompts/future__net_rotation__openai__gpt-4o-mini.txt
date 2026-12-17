@@ -1,0 +1,12 @@
+Generate an ASPECT parameter file for a 2D spherical shell model with the following specifications:
+
+- **Geometry**: The model is a spherical shell with an inner radius of 3,481,000 meters and an outer radius of 6,336,000 meters, covering a full opening angle of 360 degrees.
+- **Material Model**: Use a simple material model with a thermal expansion coefficient of 4e-5 and a viscosity of 1e20.
+- **Boundary Conditions**: Implement a boundary velocity model with tangential velocity boundary indicators set to 'bottom' and 'top'. For temperature, set fixed temperature boundary indicators to 'bottom' and 'top', using a spherical constant model with an inner temperature of 4,273 K and an outer temperature of 973 K.
+- **Initial Conditions**: The initial temperature model is defined as a spherical hexagonal perturbation.
+- **Gravity Model**: Use an ASCII data model for gravity.
+- **Mesh Refinement**: Set the initial global refinement to 4, with no initial adaptive refinement, using temperature as the strategy and performing mesh refinement every 5 time steps.
+- **Postprocessing**: Include postprocessors for visualization, velocity statistics, temperature statistics, heat flux statistics, and depth average. The visualization output format is set to VTU, with graphical output every 1 time unit and depth average output every 1e6 time units.
+- **Nullspace Removal**: Configure to remove net rotation.
+
+Set the end time to 1.5 billion years and specify the output directory as 'output-netrot'. Use years instead of seconds for time measurement.

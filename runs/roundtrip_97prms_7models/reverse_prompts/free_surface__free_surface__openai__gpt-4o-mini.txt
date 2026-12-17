@@ -1,0 +1,15 @@
+Generate an ASPECT model with the following specifications:
+
+1. **Geometry**: A 2D box model with dimensions set to X extent = 500,000 meters, Y extent = 200,000 meters, X repetitions = 5, and Y repetitions = 2.
+2. **Formulation**: The model includes a free surface, with pressure normalization set to "no" to accommodate free surface equations.
+3. **Gravity**: Use a vertical gravity model with a magnitude of 10.0 m/s².
+4. **Mesh Deformation**: Specify mesh deformation for the top boundary as a free surface with a stabilization parameter (theta) set to 0.5.
+5. **Boundary Conditions**: Implement free slip velocity boundary conditions for the left, right, and bottom boundaries. The top boundary is treated as a zero stress boundary.
+6. **Temperature Conditions**: Set fixed temperature boundary indicators for all boundaries (left, right, bottom, top) with a constant temperature of 0°C.
+7. **Initial Conditions**: Define initial temperature using a function that creates a hot blob in the center of the domain, with a variable expression based on coordinates x and y.
+8. **Material Model**: Use a simpler material model with reference density = 3300 kg/m³, reference specific heat = 1250 J/(kg·K), reference temperature = 0°C, thermal conductivity = 1.0 W/(m·K), thermal expansion coefficient = 4e-5 1/K, and viscosity = 1e20 Pa·s.
+9. **Mesh Refinement**: Disable adaptive mesh refinement, set initial global refinement to 5, and define refinement and coarsening fractions.
+10. **Postprocessing**: Include visualization, velocity statistics, and topography postprocessors, with graphical output set to every 1 million seconds.
+11. **Output Settings**: Set the output directory to "output-free_surface" and use years instead of seconds for time, with an end time of 20 million years. Limit the maximum first time step to 1000 years and allow a maximum relative increase in time step of 30%.
+
+Ensure the model adheres to ASPECT syntax with appropriate subsections for each configuration area.

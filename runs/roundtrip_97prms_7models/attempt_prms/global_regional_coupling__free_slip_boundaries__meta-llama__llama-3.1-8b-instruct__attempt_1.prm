@@ -1,0 +1,61 @@
+set Dimension = 3
+
+subsection Geometry model
+  set Model name = chunk
+
+  subsection Chunk
+    set Chunk inner radius  = 4770e3
+    set Chunk outer radius  = 6370e3
+
+    set Chunk maximum latitude = -20
+    set Chunk minimum latitude = -55
+
+    set Chunk maximum longitude = 210
+    set Chunk minimum longitude = 152
+  end
+end
+
+subsection Material model
+  set Model name = S20RTS
+
+  subsection S20RTS
+    set Reference viscosity = 1e21
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = initial temperature
+
+  subsection Initial temperature
+    set Model name = S20RTS
+
+    subsection S20RTS
+      set Coordinate system = spherical
+      set Variable names = r,phi
+    end
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = outer, east, west, south, north, inner
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 5
+end
+
+subsection Postprocess
+  set List of postprocessors = velocity statistics, visualization
+
+  subsection Visualization
+    set Output format                 = vtu
+    set List of output variables      = material properties, depth
+    set Time between graphical output = 0
+    set Number of grouped files       = 1
+  end
+end
+
+subsection Nullspace removal
+  set Remove nullspace =
+end

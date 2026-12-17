@@ -1,0 +1,13 @@
+Generate an ASPECT parameter file that replicates the model described in the source file. The model is set in a 2D domain with a geometry defined by a sinking anhydrite block in a salt diapir. The output directory is specified as `output-sinking-anhydrite-bloc-pic`. 
+
+The material model is a multicomponent model using a harmonic average for material properties. It includes densities of 0, 2200, 2200, and 2900 kg/m³, viscosities of 1e30, 1e16, 1e17, and 1e20 Pa·s, and a thermal expansivity of 0.
+
+There are three compositional fields named `salt_left`, `salt_right`, and `anhydrite_block`, all using particles for compositional field methods. The mapped particle properties are defined for each field.
+
+The initial composition model is defined as a function with variable names `x` and `y`, and a complex function expression that determines the initial composition based on the coordinates.
+
+For postprocessing, include several postprocessors: visualization, velocity statistics, composition statistics, material statistics, global statistics, and particles. The visualization subsection should output material properties and strain rate with no interpolation. The particles subsection should output data in VTU format.
+
+Additionally, include a subsection for particles with properties for initial composition and velocity, using a random uniform generator for 2,000,000 particles. 
+
+Ensure all sections and subsections are properly nested and follow ASPECT syntax conventions.

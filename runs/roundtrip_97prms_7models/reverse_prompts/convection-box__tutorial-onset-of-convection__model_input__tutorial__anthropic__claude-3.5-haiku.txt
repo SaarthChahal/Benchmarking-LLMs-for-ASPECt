@@ -1,0 +1,36 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Generate a 2D thermal convection model in a rectangular box domain representing a simplified geodynamic system. Use the following key specifications:
+
+Geometry:
+- 2D Cartesian box
+- X extent: 4.2 million meters
+- Y extent: 3 million meters
+
+Time and Output:
+- Use years as time unit
+- Total simulation time: 10 billion years
+- Output directory: "output-tutorial"
+- Graphical output every 10 million years
+
+Physics:
+- Vertical gravity model with standard Earth gravity (9.81 m/s²)
+- Simple material model with viscosity of 5.099e23 Pa·s
+- Thermal convection with bottom heating and top cooling
+- Bottom boundary temperature: 3600 K
+- Top boundary temperature: 273 K
+
+Initial Conditions:
+- Linear temperature profile with small sinusoidal perturbation
+- Temperature varies from 273 K at surface to 3600 K at bottom
+
+Numerical Setup:
+- Global mesh refinement: 3 levels
+- No adaptive mesh refinement
+- Tangential velocity boundary conditions on all sides
+
+Postprocessing:
+- Velocity and temperature statistics
+- Heat flux statistics
+- Visualization output
+- Particle tracking with 1000 random particles

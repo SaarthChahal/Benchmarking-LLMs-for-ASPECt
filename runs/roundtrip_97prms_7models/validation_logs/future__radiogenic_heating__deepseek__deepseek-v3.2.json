@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-15T12:30:22+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"future__radiogenic_heating__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 54,148 (33,282+4,225+16,641)\n\n*** Timestep 0:  t=0 seconds, dt=0 seconds\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 8+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00000\n\n*** Timestep 1:  t=7812.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 15 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n\n*** Timestep 2:  t=15625 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00001\n\n*** Timestep 3:  t=23437.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00002\n\n*** Timestep 4:  t=31250 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00003\n\n*** Timestep 5:  t=39062.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n\n*** Timestep 6:  t=46875 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00004\n\n*** Timestep 7:  t=54687.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 13 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00005\n\n*** Timestep 8:  t=62500 seconds, dt=7812.5 seconds\n   Solving temperature system... 13 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\future__radiogenic_heating__deepseek__deepseek-v3.2__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\future__radiogenic_heating__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T12:33:41+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"future__radiogenic_heating__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 54,148 (33,282+4,225+16,641)\n\n*** Timestep 0:  t=0 seconds, dt=0 seconds\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 8+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00000\n\n*** Timestep 1:  t=7812.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 15 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n\n*** Timestep 2:  t=15625 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00001\n\n*** Timestep 3:  t=23437.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00002\n\n*** Timestep 4:  t=31250 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00003\n\n*** Timestep 5:  t=39062.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n\n*** Timestep 6:  t=46875 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00004\n\n*** Timestep 7:  t=54687.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 13 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00005\n\n*** Timestep 8:  t=62500 seconds, dt=7812.5 seconds\n   Solving temperature system... 13 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00006\n\n*** Timestep 9:  t=70312.5 seconds, dt=7812.5 seconds\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\future__radiogenic_heating__deepseek__deepseek-v3.2__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\future__radiogenic_heating__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T12:40:33+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"future__radiogenic_heating__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 54,148 (33,282+4,225+16,641)\n\n*** Timestep 0:  t=0 seconds, dt=0 seconds\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 8+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00000\n\n*** Timestep 1:  t=7812.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 15 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n\n*** Timestep 2:  t=15625 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00001\n\n*** Timestep 3:  t=23437.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00002\n\n*** Timestep 4:  t=31250 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00003\n\n*** Timestep 5:  t=39062.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n\n*** Timestep 6:  t=46875 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00004\n\n*** Timestep 7:  t=54687.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 13 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00005\n\n*** Timestep 8:  t=62500 seconds, dt=7812.5 seconds\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\future__radiogenic_heating__deepseek__deepseek-v3.2__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\future__radiogenic_heating__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T12:45:27+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"future__radiogenic_heating__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 54,148 (33,282+4,225+16,641)\n\n*** Timestep 0:  t=0 seconds, dt=0 seconds\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 8+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00000\n\n*** Timestep 1:  t=7812.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 15 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n\n*** Timestep 2:  t=15625 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00001\n\n*** Timestep 3:  t=23437.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00002\n\n*** Timestep 4:  t=31250 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00003\n\n*** Timestep 5:  t=39062.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n\n*** Timestep 6:  t=46875 seconds, dt=7812.5 seconds\n   Solving temperature system... 12 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00004\n\n*** Timestep 7:  t=54687.5 seconds, dt=7812.5 seconds\n   Solving temperature system... 13 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00005\n\n*** Timestep 8:  t=62500 seconds, dt=7812.5 seconds\n   Solving temperature system... 13 iterations.\n   Solving Stokes system (GMG)... 0+0 iterations.\n\n   Postprocessing:\n     Writing graphical output: output-radiogenic_heating/solution/solution-00006\n\n*** Timestep 9:  t=70312.5 seconds, dt=7812.5 seconds\n",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\future__radiogenic_heating__deepseek__deepseek-v3.2__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\future__radiogenic_heating__deepseek__deepseek-v3.2.prm"
+  }
+]

@@ -1,0 +1,9 @@
+Generate a 2D Boussinesq convection model in a square box with a phase transition, based on Christensen & Yuen (1985). Use a 1350 km x 1350 km box geometry. Set the formulation to Boussinesq approximation, disabling all heating models. Apply fixed temperatures: 0 K at the top and 1000 K at the bottom, with tangential velocity boundaries on all sides. Use vertical gravity with magnitude 10 m/s².
+
+For the initial temperature, use a function with conductive boundary layers and sinusoidal perturbations, referencing a depth of 1350 km. Set the adiabatic surface temperature to 500 K and use an adiabatic conditions model with a function defining reference temperature, pressure, and density.
+
+Implement the material model as "latent heat" with harmonic averaging only for viscosity. Use constant properties: reference density 1000 kg/m³, thermal expansion coefficient 1e-4 K⁻¹, thermal conductivity 246.0375 W/(m·K), and constant viscosity 1e20 Pa·s. Include a single phase transition at 675 km depth with a width of 67.5 km, a Clapeyron slope of -2.7 MPa/K, a density jump of 200 kg/m³, and a transition temperature of 500 K. Define the transition by depth.
+
+Configure the nonlinear solver scheme as "iterated Advection and Stokes" with a maximum of 500 nonlinear iterations. Use a block GMG Stokes solver. Set the maximum time step to 1e5 years and the end time to 2e8 years. Terminate based on end time or steady-state heat flux at the top boundary with a maximum relative deviation of 0.005 over 1e7 years.
+
+For mesh refinement, use an initial global refinement of 6. In postprocessing, include velocity, temperature, heat flux, and heating statistics, along with visualization output every 1e5 years showing material properties (viscosity, density), adiabat, and strain rate. Set the output directory to "christensen_yuen".

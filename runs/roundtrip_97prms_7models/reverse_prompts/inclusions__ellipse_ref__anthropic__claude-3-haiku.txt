@@ -1,0 +1,22 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D box geometry model with the following key features:
+
+- Dimension: 2D
+- Geometry: Box with X and Y extents of 1 unit each
+- Material Model: Simple model with reference density of 1, constant viscosity of 1, and a compositional density differential of 1. Composition has a viscosity prefactor of 0.001.
+- Gravity: Vertical gravity with magnitude 0
+- Initial Temperature: Constant 0 temperature
+- Compositional Field: 1 compositional field with an initial function-based distribution that creates a circular inclusion
+- Mesh Refinement: 3 levels of initial adaptive refinement, 7 levels of initial global refinement, 75% refinement fraction, using velocity and composition as the refinement strategy
+- Postprocessing: Visualization of material properties (density, viscosity) and strain rate
+
+The model is set up to run for a fixed duration, with the Stokes solver using a volume-based pressure normalization. It uses a locally conservative discretization and does not employ any cheap Stokes solver steps.
+
+Retrieval targets:
+- ASPECT geometry model documentation for 'box'
+- ASPECT material model documentation for 'simple'
+- ASPECT initial composition model documentation for 'function'
+- ASPECT mesh refinement documentation
+- ASPECT postprocessing documentation for 'visualization'
+- One or more 2D box geometry ASPECT examples

@@ -1,0 +1,34 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 3D ASPECT model of a mid-ocean ridge transform fault based on Behn et al. (2007), with the following key characteristics:
+
+Geometry:
+- 3D Cartesian box domain
+- 250 km x 100 km x 100 km
+- Coarse mesh with initial global refinement of 4
+- Additional local refinement near transform fault regions
+
+Physics:
+- Thermal model using Geodynamic World Builder for initial temperature
+- Constant viscosity diffusion creep material model
+- No thermal buoyancy
+- Plate spreading velocity of 3 cm/year
+- Lithostatic pressure boundary conditions
+- Surface temperature of 273.15 K
+- Mantle potential temperature of 1573.15 K
+
+Boundary Conditions:
+- Top boundary: fixed temperature (273.15 K), prescribed velocity
+- Bottom boundary: fixed temperature (1573.15 K), stress-free
+- Side boundaries: symmetric/tangential velocity
+- Vertical gravity (10 m/s²)
+
+Numerical Setup:
+- Nonlinear solver with iterated Advection and Stokes scheme
+- Geometric multigrid solver with extended restart length
+- Output visualization of material properties, temperature, strain rate
+
+Simulation Parameters:
+- Total simulation time: 10 million years
+- Pressure normalized to surface
+- Viscosity range: 1e18 to 1e23 Pa·s

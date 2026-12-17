@@ -1,0 +1,49 @@
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = rectangle
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference viscosity = 1e21
+  end
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = left y: function, right y: function, bottom: function, top: function
+
+  subsection Function
+    set Variable names = x, y
+    set Function constants = v=0.5
+    set Function expression = if (y<0.5,-v,+v) ; 0
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Variable names = x, y
+    set Function expression = 300
+  end
+end
+
+subsection Initial composition model
+  set Model name = constant
+  subsection Constant
+    set Value = 0
+  end
+end
+
+subsection Mesh refinement
+  set Minimum refinement level = 0
+  set Maximum refinement level = 3
+end
+
+set Output directory = output-rectangle-simple-shear
+
+subsection Solver parameters
+  set Maximum number of iterations = 1000
+  set Tolerance = 1e-6
+end

@@ -1,0 +1,23 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 2. Use a box geometry model with the following extents: X extent of 799000 km, Y extent of 499000 km, X repetitions of 192, and Y repetitions of 120.
+
+2. **Formulation and Major Physics**: Implement a vertical gravity model with a magnitude of 10. Use a multicomponent material model with reference temperature 0.0, densities of 3300, specific heats of 2500, thermal conductivities of 4.7, thermal expansivities of 6e-5, and viscosities of 1.e19. The viscosity averaging scheme should be arithmetic.
+
+3. **Boundary Conditions**: Set zero velocity boundary indicators at the top, bottom, left, and right. For initial temperature and composition, use the ASCII data model, reading from specified data directories and files.
+
+4. **Initial Conditions**: The initial temperature model and initial composition model should both read from ASCII data files located in `$ASPECT_SOURCE_DIR/cookbooks/prescribed_velocity_ascii_data/` with respective filenames `aspect_name_initial_temperature.txt` and `aspect_name_initial_composition.txt`.
+
+5. **Compositional Fields**: Include one compositional field.
+
+6. **Mesh Refinement**: Set initial global refinement and adaptive refinement to 0, with no time steps between mesh refinement. Use a strategy based on strain rate, composition, and temperature.
+
+7. **Postprocessing**: Include visualization as a postprocessor, with interpolation output enabled, a time between graphical output of 1, and a list of output variables including material properties, nonadiabatic temperature, nonadiabatic pressure, and strain rate. Under material properties, include density, viscosity, thermal expansivity, and reaction terms.
+
+8. **Output Settings**: Set the output directory to `output-prescribed_velocity_ascii_data`.
+
+9. **Solver Settings**: Use a nonlinear solver scheme of single Advection, iterated Stokes. Set the CFL number to 1.0, maximum time step to 1e5, and end time to 1e7. Resume computation should be set to false. 
+
+10. **Additional Libraries**: Load the shared library `./libprescribed_velocity_ascii_data.so`.
+
+Ensure all parameters are correctly nested under their respective subsections, and use the appropriate ASPECT syntax throughout.

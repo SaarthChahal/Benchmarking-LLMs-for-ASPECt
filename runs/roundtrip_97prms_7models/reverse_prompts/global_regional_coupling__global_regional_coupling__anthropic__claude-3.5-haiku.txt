@@ -1,0 +1,33 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 3D regional spherical chunk model that applies global convection velocities as boundary conditions. The model uses an included base configuration from a global-regional coupling cookbook. Key features:
+
+Geometry and Dimension:
+- 3D spherical chunk geometry
+- Includes base configuration from global-regional coupling cookbook
+- Uses free slip boundaries
+
+Boundary Conditions:
+- Tangential velocity on outer boundary
+- Prescribed ASCII data velocities on south, west, east, and north boundaries
+- ASCII velocity data from a specific directory
+- Prescribed lithostatic pressure traction on inner boundary
+- Uses a representative point for pressure calculation
+
+Output:
+- Output directory set to "output-chunk-global-S20RTS"
+
+Boundary Velocity Details:
+- Velocity data files are named "chunk_3d_%s.%d.txt"
+- Data directory is from ASPECT source contribution scripts
+- Allows dynamic mass conservation through open boundaries
+
+Boundary Traction:
+- Initial lithostatic pressure applied on inner boundary
+- Representative point specified at (6370e3, 210, -20)
+
+Recommended Approach:
+- Refer to the base included configuration file
+- Carefully reproduce the boundary velocity and traction subsections
+- Preserve the exact ASCII data model configuration
+- Maintain the specific output directory name

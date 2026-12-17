@@ -1,0 +1,30 @@
+This ASPECT parameter file sets up a 2D box geometry model to generate a phase diagram. The key features of this model are:
+
+Geometry:
+- 2D box domain with 800 km x 800 km extents
+- 50 x 50 grid resolution
+
+Temperature:
+- Fixed temperature boundary conditions on left and right sides
+- Left side temperature of 273 K, right side temperature of 2273 K
+- Initial temperature linearly interpolated between the left and right boundaries
+
+Composition:
+- Single compositional field named "spharz"
+- Initial composition set to a constant 0.0
+
+Material Model:
+- Visco-plastic material model
+- Constant density of 3300 kg/m^3
+- Constant thermal expansivity of 0.0
+- Phase transitions defined at depths of 410 km, 520 km, 560 km, 670 km
+- Phase transition temperatures, Clapeyron slopes, and heat capacities specified for the background and "spharz" compositions
+
+Boundary Conditions:
+- Tangential velocity boundary conditions on all sides
+
+Postprocessing:
+- Visualization output in VTU format
+- Material properties (density, thermal expansivity, specific heat) written to output
+
+This model is designed to generate a phase diagram that could be useful for studying material properties and phase transitions in a 2D box geometry.

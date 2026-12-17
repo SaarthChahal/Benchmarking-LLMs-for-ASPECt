@@ -1,0 +1,19 @@
+Generate an ASPECT parameter file for a 3D spherical shell convection model. The model should have a dimension of 3 and use years instead of seconds, with an end time of 1.5e9 years and output directed to the "output-shell_simple_3d" directory. 
+
+For the material model, use the "simple" model with a thermal expansion coefficient of 4e-5 and a viscosity of 1e22. 
+
+The geometry model should be "spherical shell" with an inner radius of 3481000 meters and an outer radius of 6336000 meters. 
+
+Set the boundary velocity model with zero velocity at the bottom boundary and tangential velocity at the top boundary. 
+
+For the boundary temperature model, use fixed temperature indicators at the top and bottom, with a list of model names set to "spherical constant." The inner temperature should be 1973 K and the outer temperature 973 K. 
+
+The initial temperature model should be defined as a function with a function expression of 1.473e3. 
+
+Include a gravity model using "ascii data." 
+
+Set mesh refinement with an initial global refinement of 2, initial adaptive refinement of 3, a strategy based on temperature, and time steps between mesh refinements set to 15. 
+
+For postprocessing, include visualization, velocity statistics, temperature statistics, heat flux statistics, and depth average. The visualization should output in vtu format, with graphical output every 1e6 years and grouped files set to 1. The depth average should also output in vtu format with graphical output every 1.5e6 years. 
+
+Finally, set checkpointing to occur every 50 steps.

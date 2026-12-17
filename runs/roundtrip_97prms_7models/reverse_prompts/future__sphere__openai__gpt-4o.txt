@@ -1,0 +1,12 @@
+Create a 2D spherical convection model in ASPECT with the following setup:
+
+- The geometry is a sphere with a radius of 1,250,000 meters.
+- The material model is "simple" with a thermal expansion coefficient of \(4 \times 10^{-5}\) and a viscosity of \(1 \times 10^{20}\).
+- The boundary velocity model specifies tangential velocity at the "top" boundary.
+- Nullspace removal is set to remove net rotation.
+- The boundary temperature model uses a "constant" model with a fixed temperature of 0.0 at the "top" boundary.
+- The initial temperature is defined by a function: it is 0 inside a circle of radius 100,000 meters centered at (500,000, 500,000) and 100 elsewhere.
+- The gravity model is "radial linear" with a magnitude of 0.0 at the bottom and 4.5 at the surface.
+- Mesh refinement starts with an initial global refinement of 5 and an initial adaptive refinement of 2, using a temperature-based strategy with mesh refinement every 15 time steps.
+- The simulation runs for 500 million years, using years as the time unit.
+- Output is directed to "output-sphere" with visualization, velocity statistics, temperature statistics, and heat flux statistics as postprocessors. Visualization outputs are in VTU format every 1 million years, with no file grouping.

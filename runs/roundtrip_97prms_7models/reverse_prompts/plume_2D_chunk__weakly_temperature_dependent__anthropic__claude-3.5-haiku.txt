@@ -1,0 +1,10 @@
+Here's a concise reverse-engineering prompt for this ASPECT model:
+
+Generate a 2D geodynamic model with a viscoplastic material model focused on diffusion creep. Use a material model that allows for non-linear viscous deformation, with specific prefactors and activation energies for diffusion creep. The model appears to be sourced from an existing configuration file (plume2D.prm), suggesting it may be part of a plume or thermal convection scenario. Ensure the material model can handle temperature-dependent rheological behavior, with diffusion creep parameters set to prefactor 5.05e-24 and activation energy of 6317.6. The model likely requires additional context from the included base configuration file for complete geometry and boundary conditions.
+
+Key details to preserve:
+- Dimension: 2D
+- Material Model: Visco Plastic
+- Diffusion Creep Prefactor: 5.05e-24
+- Diffusion Creep Activation Energy: 6317.6
+- Source includes another configuration file (plume2D.prm)

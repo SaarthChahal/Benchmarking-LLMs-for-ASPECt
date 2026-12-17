@@ -1,0 +1,18 @@
+Here's a concise reverse prompt for regenerating this ASPECT model:
+
+Create a 2D subduction initiation model using a multicomponent material model with 4 compositional fields representing different lithospheric and asthenospheric regions. The model should:
+
+- Use a box geometry with total width of 300 km and height of 180 km
+- Include 4 compositional fields with specific initial distributions
+- Use a multicomponent material model with:
+  * 5 material types (asthenosphere left/right, lithosphere left/right, water)
+  * Densities: 3200, 3200, 3300, 3300, 1030 kg/m³
+  * Viscosities: 1e21, 1e21, 1e22, 1e22, 1e18 Pa·s
+  * Harmonic viscosity averaging
+  * Zero thermal expansion
+- Configure initial composition using a function that defines complex regional distributions
+- Include postprocessors for visualization, statistics (velocity, composition, pressure, material, global)
+- Output material properties and strain rate
+- Set continuous visualization output with no interpolation
+
+The model represents a subduction initiation scenario with contrasting lithospheric and asthenospheric regions, focusing on compositional and mechanical interactions.

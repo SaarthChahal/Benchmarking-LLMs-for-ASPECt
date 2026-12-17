@@ -1,0 +1,18 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D box with dimensions of X extent = 2 and Y extent = 1.
+2. **Boundary Conditions**:
+   - **Temperature**: Fixed temperature boundaries at the bottom (1) and top (0).
+   - **Velocity**: Tangential velocity boundaries on the left, right, and bottom; prescribed velocity on the top defined by a function of time and position.
+3. **Gravity Model**: Use a vertical gravity model.
+4. **Initial Conditions**:
+   - **Temperature**: Defined by a function that varies with the z-coordinate, specifically (1-z).
+   - **Composition**: Two compositional fields named 'lower' and 'upper', initialized based on the y-coordinate.
+5. **Material Model**: A simple model with specified thermal conductivity (1e-6), thermal expansion coefficient (0.01), viscosity (1), reference density (1), reference temperature (0), and a density differential for the first compositional field (100).
+6. **Mesh Refinement**: Initial adaptive refinement set to 0, initial global refinement set to 5, and no time steps between mesh refinement.
+7. **Postprocessing**: Include visualization, temperature statistics, composition statistics, and particles. Visualization outputs material properties with a time interval of 0.1 for graphical output. Particle data output format is set to vtu, with no time interval for data output.
+8. **Particles**: Track properties such as velocity and initial composition, using a random uniform generator for 100,000 particles.
+9. **Output Directory**: Set to "output-composition-active-particles".
+10. **Time Settings**: Start time at 0 and end time at 20, with the option to use years instead of seconds set to false. 
+
+Ensure to follow the ASPECT syntax rules, using `set` for parameters and `subsection` for nested configurations.

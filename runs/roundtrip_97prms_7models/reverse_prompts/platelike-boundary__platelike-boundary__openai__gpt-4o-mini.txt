@@ -1,0 +1,14 @@
+Generate an ASPECT parameter file for a 2D convection model in a rectangular box with dimensions 2x1. The model includes the following features:
+
+1. **Geometry**: Use a box model with X extent set to 2 and Y extent set to 1.
+2. **Boundary Conditions**:
+   - **Temperature**: Fixed temperature at the bottom (1) and top (0) boundaries.
+   - **Velocity**: Prescribe a temporally variable velocity along the top boundary using a function, with free slip along the left, right, and bottom boundaries.
+3. **Gravity**: Use a vertical gravity model with default strength.
+4. **Initial Conditions**: Set the initial temperature using a function with a vertical gradient.
+5. **Material Model**: Use a simple material model with thermal conductivity of 1e-6, thermal expansion coefficient of 1e-4, and viscosity of 1.
+6. **Mesh Refinement**: Set initial adaptive refinement to 0 and initial global refinement to 5, with no time steps between mesh refinements.
+7. **Postprocessing**: Include visualization, temperature statistics, and heat flux statistics, with graphical output every 0.1 time units.
+8. **Global Parameters**: Set the start time to 0, end time to 20, and output directory to "output-platelike-boundary".
+
+Ensure to follow the ASPECT syntax rules, using `set` for parameter assignments and `subsection` for nested configurations.

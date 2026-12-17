@@ -1,0 +1,32 @@
+This ASPECT parameter file sets up a 2D box geometry model with the following key features:
+
+Geometry and Dimension:
+- 2D box geometry with extents of 799,000 m x 499,000 m
+- Discretized with 192 x 120 cells
+
+Boundary Conditions:
+- Zero velocity on all boundaries (top, bottom, left, right)
+- Prescribed internal velocities using an ASCII data file
+
+Initial Conditions:
+- Initial temperature and composition read from separate ASCII data files
+
+Material Model:
+- Multicomponent material model with constant properties
+
+Numerical:
+- Stokes velocity and temperature polynomial degree of 2
+- Entropy viscosity stabilization
+- No mesh refinement during the simulation
+
+Postprocessing:
+- Visualization output every 1 time step
+- Records material properties, temperature, pressure, and strain rate
+
+The key aspects of this setup are:
+- Prescribed internal velocities using an external data source
+- Reading initial temperature and composition from ASCII files
+- Using a simple multicomponent material model
+- Generating visualization output during the simulation
+
+The goal of this setup appears to be modeling a flow field with prescribed internal velocities, while tracking the resulting temperature, pressure, and strain rate evolution.

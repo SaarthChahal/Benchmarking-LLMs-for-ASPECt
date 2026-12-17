@@ -1,0 +1,26 @@
+[
+  {
+    "source_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\source_prm_dataset\\files\\2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "deepseek/deepseek-v3.2",
+    "reverse_prompt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_demo\\reverse_prompts\\2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.txt",
+    "regenerated_prm_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_demo\\regenerated_prms\\2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "source_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\source_prm_dataset\\files\\2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "qwen/qwen3-32b",
+    "reverse_prompt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_demo\\reverse_prompts\\2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.txt",
+    "regenerated_prm_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_demo\\regenerated_prms\\2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.prm"
+  },
+  {
+    "source_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\source_prm_dataset\\files\\allken_et_al_2012_rift_interaction__allken.prm",
+    "model": "deepseek/deepseek-v3.2",
+    "reverse_prompt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_demo\\reverse_prompts\\allken_et_al_2012_rift_interaction__allken__deepseek__deepseek-v3.2.txt",
+    "regenerated_prm_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_demo\\regenerated_prms\\allken_et_al_2012_rift_interaction__allken__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "source_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\source_prm_dataset\\files\\allken_et_al_2012_rift_interaction__allken.prm",
+    "model": "qwen/qwen3-32b",
+    "reverse_prompt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_demo\\reverse_prompts\\allken_et_al_2012_rift_interaction__allken__qwen__qwen3-32b.txt",
+    "regenerated_prm_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_demo\\regenerated_prms\\allken_et_al_2012_rift_interaction__allken__qwen__qwen3-32b.prm"
+  }
+]

@@ -1,0 +1,17 @@
+Generate a 2D convection model in a unit square box (X=1, Y=1) with:  
+- **Boussinesq formulation** for incompressible flow  
+- **Simple material model** with reference density=1, viscosity=1, thermal expansion coefficient=1, thermal conductivity=1, and reference temperature=0  
+- **Boundary conditions**:  
+  - Fixed temperature on `bottom` (1.0) and `top` (0.0) boundaries  
+  - Insulated `left` and `right` boundaries  
+  - Tangential velocity on all four boundaries (`left, right, bottom, top`)  
+- **Initial temperature**:  
+  - Linear profile (1.0-z) with small cosine perturbation (amplitude=0.01) using function constants: p=0.01, L=1, pi=3.1415926536, k=1  
+- **Gravity**: Vertical magnitude=1e4 (Rayleigh number scaling)  
+- **Mesh**: Initial global refinement=4, no adaptivity  
+- **Postprocessing**:  
+  - Velocity/temperature/heat flux statistics  
+  - Visualization output every 0.01 time units  
+- **Output**: Directory "output-convection-box", end time=0.5 seconds  
+- **Solver**: Temperature tolerance=1e-10  
+Preserve boundary indicator conventions (`bottom, top` for temperature; all four for velocity).

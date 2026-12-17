@@ -1,0 +1,13 @@
+Generate a 2D spherical shell thermochemical plume model using the multicomponent Steinberger material model, similar to Dannberg and Sobolev (2015). The domain is a 90-degree opening-angle spherical shell with inner radius 3481 km and outer radius 6371 km. Use a single compositional field named "basalt_fraction" of type chemical composition.
+
+Set the initial composition with a circular anomaly of radius 400 km centered at (2744.3 km, 2744.3 km) with a basalt fraction of 0.15, and a linear depth-dependent profile in the lower mantle. Use the Steinberger material model with two material files: pyr_MS95_with_volume_fractions_lo_res.dat (background) and morb_G13_with_volume_fractions_lo_res.dat (field 1). Enable bilinear interpolation and pressure-temperature-dependent thermal conductivity. Disable latent heat and set "Use lateral average temperature for viscosity" to false. Provide lateral and radial viscosity files: temp-viscosity-prefactor.txt and radial-visc-simple.txt.
+
+For initial temperature, combine an adiabatic profile (with top boundary layer age 50 Myr and bottom boundary layer age 700 Myr) with a function adding plume excess temperature. The plume has an excess temperature of 450 K, centered at the same location as the compositional anomaly, decaying with depth using an error function. Use adiabatic surface temperature 1600 K.
+
+Apply fixed temperature boundary conditions: inner boundary 3550 K, outer boundary 288 K. Use free-slip tangential velocity boundaries on all sides (top, bottom, left, right). Use radial constant gravity with magnitude 9.81 m/s² and adiabatic heating.
+
+Set mesh refinement: initial global refinement 7, initial adaptive refinement 1, refinement strategy based on temperature with refinement fraction 0.3 and no coarsening. Refine every time step.
+
+Configure postprocessing: output visualization (VTU format) every 5 Myr, interpolate output false, include depth, material properties (viscosity, density, specific heat, thermal conductivity, thermal expansivity, compressibility), and named additional outputs. Also include velocity statistics, basic statistics, temperature statistics, heat flux statistics, and depth average.
+
+Set CFL number 1.0, end time 300 Myr, use years instead of seconds, maximum first time step 10,000 years, and output directory "output-multicomponent-steinberger".

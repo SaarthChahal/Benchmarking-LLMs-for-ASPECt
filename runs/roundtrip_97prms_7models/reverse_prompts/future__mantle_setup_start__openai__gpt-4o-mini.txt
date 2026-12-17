@@ -1,0 +1,23 @@
+Generate an ASPECT parameter file for a 2D model of melt transport within the lowermost mantle. The model runs without melt transport to steady state and is designed to restart with melt migration enabled. Set the dimension to 2 and use years instead of seconds, with an end time of 1.5e8 years. The output directory should be "output_ULVZ_2". Use the "iterated Advection and Stokes" nonlinear solver scheme with a maximum of 20 iterations. Set the surface pressure to 1.25e11 Pa and the adiabatic surface temperature to 2510 K. Enable conduction timestep and operator splitting with a maximum time step of 1e6 seconds.
+
+Define three compositional fields: porosity, molar_Fe_in_solid, and molar_Fe_in_melt. Include melt transport with a melt scaling factor threshold set to 1e20 to disable melt transport initially.
+
+In the solver parameters, set the linear solver tolerance to 1e-7 and the GMRES solver restart length to 200. For operator splitting parameters, use a fixed step reaction solver type with a reaction time step of 4e3 seconds.
+
+For the geometry model, use a box with dimensions of 600 km in the X direction and 200 km in the Y direction, with three repetitions in the X direction.
+
+Set the initial temperature model to include both adiabatic and function models, with specific expressions for each. The initial composition model should also include function and porosity models.
+
+For boundary conditions, set tangential velocity boundary indicators to bottom, left, and right, and fixed temperature boundary indicators to bottom and top. Allow fixed composition on outflow boundaries to be false, with fixed composition boundary indicators at the top.
+
+In the heating model, include adiabatic heating, shear heating, and latent heat melt, with specific settings for latent heat melt. Use a vertical gravity model with a magnitude of 10.0.
+
+For the material model, use "melt boukare" with specific parameters for thermal conductivity, reference shear and bulk viscosity, and melting temperatures. 
+
+Set mesh refinement with initial global refinement of 4 and initial adaptive refinement of 2, with a strategy based on composition threshold and minimum refinement function. 
+
+Include a boundary fluid pressure model with density formulation set to fluid density. 
+
+In postprocessing, list various statistics and visualization outputs, with specific settings for graphical output and material properties. 
+
+Finally, set checkpointing to occur every 900 seconds and ensure checkpoints are made on termination.

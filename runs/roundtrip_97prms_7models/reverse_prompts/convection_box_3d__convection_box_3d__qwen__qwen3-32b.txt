@@ -1,0 +1,12 @@
+Generate a 3D convection model in a box geometry with the following setup: 
+
+- **Geometry**: A 3D box with X, Y, Z extents all equal to 1. 
+- **Initial Temperature**: A function-based model with a linear profile (1.0 - z) and a small perturbation defined by the expression: `(1.0 - z) - p*cos(k*pi*x/L)*sin(pi*z)*y^3`, where `p=0.01`, `L=1`, `k=1`, and `pi=3.1415926536`. 
+- **Boundary Temperature**: Fixed temperatures on the bottom (1) and top (0), with left and right sides also set to 0. 
+- **Boundary Velocity**: Tangential velocity allowed on all six sides (left, right, front, back, bottom, top), with zero normal component. 
+- **Gravity**: A vertical gravity model with magnitude `1e16`. 
+- **Material Model**: A simple model with reference density 1, reference specific heat 1, reference temperature 0, thermal conductivity 1, thermal expansion coefficient `1e-10`, and viscosity 1. 
+- **Mesh Refinement**: Initial global and adaptive refinement of 3, with refinement every 15 time steps and an additional refinement at time 0.003. 
+- **Postprocessing**: Include velocity statistics, temperature statistics, heat flux statistics, and visualization output every 0.0001 time units. 
+- **Solver Parameters**: Temperature solver tolerance set to `1e-10`. 
+- **Output**: Save to the directory `output-convection_box_3d`.

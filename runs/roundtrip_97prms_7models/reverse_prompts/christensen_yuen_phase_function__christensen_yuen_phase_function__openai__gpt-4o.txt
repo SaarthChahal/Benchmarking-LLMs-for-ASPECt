@@ -1,0 +1,9 @@
+The ASPECT model is a 2D convection simulation in a quadratic box geometry with a phase transition, based on the Boussinesq approximation. The domain has dimensions of 1,350,000 meters in both X and Y directions. The simulation runs until an end time of 2e8 seconds, with a maximum time step of 1e5 seconds. The nonlinear solver scheme used is "iterated Advection and Stokes" with a maximum of 500 nonlinear iterations, and the Stokes solver type is "block GMG".
+
+The material model is "latent heat" with harmonic averaging for viscosity. It includes a phase transition at a depth of 675,000 meters, with a width of 67,500 meters, a Clapeyron slope of -2.7 MPa/K, and a density jump of 200 kg/m³. The reference temperature is 500 K, and the viscosity is constant at 1e20 Pa·s. The thermal conductivity is set to achieve a Rayleigh number of 1e5.
+
+Boundary conditions include fixed temperatures of 0 K at the top and 1000 K at the bottom, with tangential velocity boundaries on all sides. The gravity model is "vertical" with a magnitude of 10 m/s². Initial temperature conditions are defined by a function with sinusoidal perturbations.
+
+Mesh refinement starts with an initial global refinement of 6 and no adaptive refinement. The termination criteria are based on reaching either the end time or a steady state heat flux, with specific settings for the maximum relative deviation and time in steady state.
+
+Postprocessing includes velocity, temperature, heat flux, and heating statistics, as well as visualization outputs every 1e5 seconds, capturing material properties like viscosity and density, along with adiabat and strain rate. The output directory is set to "christensen_yuen".

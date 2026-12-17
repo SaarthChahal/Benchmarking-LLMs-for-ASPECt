@@ -1,0 +1,108 @@
+set Additional shared libraries = ./libsubduction_plate_cooling.so
+set Dimension = 2
+include $ASPECT_SOURCE_DIR/cookbooks/kinematically_driven_subduction_2d/kinematically_driven_subduction_2d_case2a.prm
+set Output directory = output-Case2b
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 4000000
+    set Y extent = 1000000
+  end
+end
+
+subsection Material model
+  set Model name = multicomponent
+  subsection Multicomponent
+    set Reference temperature = 473.15
+    set Densities = 3290.66,3000.0,3000.0,3250.0,3250.0,3290.66,3290.66,3200.0
+    set Thermal expansivities = 2.5e-5
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1573.15
+    set Top temperature = 273.15
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, top, bottom
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Variable names = x,y
+    set Function expression = 273.15 + (1573.15-273.15) * (1-y/1e6)
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 8
+  set Names of fields = lithosphere_left, lithosphere_right, sediment_left, sediment_right, thermal_OP, thermal_SP, asthenosphere_left, asthenosphere_right
+end
+
+subsection Initial composition model
+  set List of model names = function
+  subsection Function
+    set Variable names = x,y
+    set Function expression = if(y>800000, 1, 0); if(y>800000, 1, 0); if(y>800000, 1, 0); if(y>800000, 1, 0); if(y>800000, 1, 0); if(y>800000, 1, 0); if(y>800000, 1, 0); if(y>800000, 1, 0)
+  end
+end
+
+subsection Mesh refinement
+  set Initial adaptive refinement = 0
+  set Initial global refinement = 5
+  set Strategy = composition, temperature
+  set Time steps between mesh refinement = 10
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, statistics, depth profile
+  subsection Visualization
+    set Time between graphical output = 1e5
+  end
+  subsection Statistics
+    set Time between statistical output = 1e4
+  end
+  subsection Depth profile
+    set Time between depth profile output = 1e5
+  end
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver type = direct
+  end
+  subsection Temperature solver parameters
+    set Linear solver type = iterative
+  end
+end
+
+subsection Termination criteria
+  set Termination criteria = end time
+  subsection End time
+    set End time = 1e7
+  end
+end
+
+subsection Discretization
+  set Temperature degree = 2
+  set Composition degree = 2
+  set Use locally conservative discretization = true
+end
+
+subsection Formulation
+  set Use years in output instead of seconds = false
+end

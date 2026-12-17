@@ -1,0 +1,32 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D thermal convection model representing a subduction-like scenario with the following key characteristics:
+
+Geometry:
+- 2D Cartesian box
+- 5 million meters wide (x) by 1 million meters deep (y)
+- Rectangular domain with 5x1 initial mesh repetitions
+
+Physics:
+- Boussinesq approximation with incompressible mass conservation
+- Temperature-dependent density using reference density profile
+- Initial temperature based on half-space cooling model with subduction plate dynamics
+- Thermal boundary conditions: bottom at 1673K, top at 273K
+- Free-slip velocity boundaries on all sides
+
+Material Properties:
+- Simple material model with:
+  - Reference density of 3300 kg/m³
+  - Thermal expansion coefficient of 2e-5 1/K
+  - Constant viscosity of 1e21 Pa·s
+  - Thermal conductivity of 4.125 W/m/K
+
+Numerical Setup:
+- Initial global mesh refinement: 3 levels
+- Adaptive refinement focused on upper 150 km (lithosphere)
+- Vertical gravity of 9.81 m/s²
+
+Simulation Control:
+- Uses years instead of seconds
+- Zero time step to validate initial condition
+- Outputs visualization, velocity, and temperature statistics

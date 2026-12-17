@@ -1,0 +1,11 @@
+Create a 2D ASPECT model using a box geometry with dimensions 500 km by 200 km, divided into 5 and 2 repetitions along the x and y axes, respectively. The model simulates a free surface scenario with a rising thermal anomaly beneath the surface. Set the end time to 20 million years and use years as the time unit. The initial time step is limited to 1000 years, with a maximum relative increase of 30% per step, and a CFL number of 1.0. Disable pressure normalization for the free surface.
+
+Use a vertical gravity model with a magnitude of 10 m/s². Implement mesh deformation on the top boundary as a free surface, with a stabilization theta of 0.5. Apply free slip velocity boundary conditions on the left, right, and bottom boundaries, and allow the top boundary to have zero stress.
+
+Set boundary temperatures to zero on all boundaries using a constant model. Initialize the temperature with a hot blob in the center of the domain, defined by a function that assigns 200°C within a 25 km radius and 0°C elsewhere.
+
+Employ a simpler material model with a reference density of 3300 kg/m³, specific heat of 1250 J/(kg·K), thermal conductivity of 1 W/(m·K), thermal expansion coefficient of 4e-5 1/K, and viscosity of 1e20 Pa·s.
+
+Disable adaptive mesh refinement, using an initial global refinement level of 5. Set the refinement strategy to temperature, with a refinement fraction of 0.3 and a coarsening fraction of 0.05, and perform no mesh refinement during the simulation.
+
+Include postprocessing for visualization every 1 million years, velocity statistics, and topography to track maximum and minimum surface elevations over time. Output results to the directory "output-free_surface".

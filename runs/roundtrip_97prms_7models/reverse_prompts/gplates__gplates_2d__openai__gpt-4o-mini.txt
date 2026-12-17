@@ -1,0 +1,19 @@
+Generate a 2D ASPECT model using the GPlates interface with the following specifications:
+
+- Set the dimension to 2 and use years instead of seconds for time. The end time is set to 3e8, and the output directory is specified as "output-gplates-2d". The adiabatic surface temperature is set to 1600.
+
+- For the material model, use the "simple" model with a viscosity of 1e22, a thermal viscosity exponent of 5.0, and a reference temperature of 1600.
+
+- The geometry model is a "spherical shell" with an inner radius of 3481000 and an outer radius of 6336000.
+
+- For the boundary velocity model, set the prescribed velocity boundary indicators to "top:gplates" and the tangential velocity boundary indicators to "bottom". Use the "GPlates model" subsection with a data directory pointing to "$ASPECT_SOURCE_DIR/data/boundary-velocity/gplates/", a velocity file name of "current_day.gpml", a data file time step of 1e6, point coordinates (1.5708, 4.87) and (1.5708, 5.24), and a lithosphere thickness of 660000.
+
+- The boundary temperature model should have fixed temperature boundary indicators at "top" and "bottom", with a list of model names set to "spherical constant". In the "Spherical constant" subsection, set the inner temperature to 2600 and the outer temperature to 273.
+
+- For the initial temperature model, use the "adiabatic" model with an age top boundary layer of 5e7.
+
+- The gravity model is set to "radial constant" with a magnitude of 10.
+
+- In the mesh refinement subsection, set the initial adaptive refinement to 1, the initial global refinement to 5, the strategy to "temperature", and the time steps between mesh refinement to 2.
+
+- For postprocessing, include visualization, velocity statistics, temperature statistics, heat flux statistics, and depth average. In the "Visualization" subsection, set the output format to "vtu", the time between graphical output to 1e6, and the number of grouped files to 0. In the "Depth average" subsection, set the time between graphical output to 1e6.

@@ -1,0 +1,5 @@
+Generate a 2D ASPECT model using an elliptical geometry (from `ellipse_ref.prm`) with output directory `output-ellipse-pure-shear`. Configure the **boundary velocity model** as "prescribed velocity" on indicators `left x`, `right x`, `bottom y`, and `top y`, using a **function-based velocity** with variables `x,y`, constant `v=0.5`, and expressions:  
+- `if (x<0.5, v, -v)` for x-direction  
+- `if (y<0.5, -v, v)` for y-direction.  
+
+Preserve exact boundary indicator names and function syntax as specified.

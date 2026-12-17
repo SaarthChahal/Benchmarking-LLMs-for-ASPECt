@@ -1,0 +1,14 @@
+Generate an ASPECT parameter file for a 3D convection model in a box geometry. The model should have the following specifications:
+
+1. **Geometry**: Use a box with dimensions of 1 unit in the X, Y, and Z directions.
+2. **Initial Conditions**: Set the initial temperature using a function model with a linear temperature profile defined by the expression `(1.0-z) - p*cos(k*pi*x/L)*sin(pi*z)*y^3`, where the constants are `p=0.01`, `L=1`, `k=1`, and `pi=3.1415926536`.
+3. **Boundary Conditions**: Implement fixed temperature boundaries with the bottom set to 1 and the top, left, right, and front boundaries set to 0. The model should allow tangential velocity on all sides of the box.
+4. **Gravity**: Use a vertical gravity model with a magnitude of `1e16`.
+5. **Material Model**: Select a simple material model with reference density, specific heat, and temperature all set to 1, thermal conductivity set to 1, thermal expansion coefficient set to `1e-10`, and viscosity set to 1.
+6. **Mesh Refinement**: Set the initial global refinement to 3, initial adaptive refinement to 3, with 15 time steps between mesh refinements and additional refinement times of 0.003.
+7. **Postprocessing**: Include postprocessors for velocity statistics, temperature statistics, heat flux statistics, and visualization, with graphical output generated every 0.0001 time units.
+8. **Checkpointing**: Set the number of steps between checkpoints to 50.
+9. **Solver Parameters**: Set the temperature solver tolerance to `1e-10`.
+10. **Global Settings**: The end time should be set to 1.0, and the output directory should be `output-convection_box_3d`. Use years instead of seconds set to false, and normalize pressure at the surface with a surface pressure of 0.
+
+Ensure all sections are properly nested and follow ASPECT syntax conventions.

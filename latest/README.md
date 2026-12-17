@@ -49,7 +49,10 @@ run. Model availability is determined by the API provider.
 
 Run artifacts live in `runs/<run_name>/`: `run_manifest.json`, `reverse_prompts/`,
 `regenerated_prms/`, `attempt_prms/`, `logs/`, `validation_logs/`, and `summary.json`.
-Runs reuse existing artifacts; change `run_name` for an independent experiment.
+Supplied generation configs use names ending in `_new` to avoid overwriting
+the imported snapshots. Runs reuse existing artifacts; change `run_name` for
+each independent experiment. See [recorded runs](../runs/README.md) for the
+original snapshots.
 The legacy `parse_valid` field means the complete ASPECT command exited zero,
 not just that syntax parsed. A timeout is unsuccessful execution and does not
 prove a syntax error. The repair loop may use that feedback; inspect the logs.
@@ -58,7 +61,7 @@ The full annulus simulation can exceed the default 180-second validation limit.
 ## Evaluate a generated run
 
 ```bash
-python -m latest.comprehensive_metrics.evaluate_pipe_run --run-dir runs/roundtrip_annulus_demo
+python -m latest.comprehensive_metrics.evaluate_pipe_run --run-dir runs/roundtrip_annulus_demo_new
 ```
 
 Run this after generating that run. The evaluator writes

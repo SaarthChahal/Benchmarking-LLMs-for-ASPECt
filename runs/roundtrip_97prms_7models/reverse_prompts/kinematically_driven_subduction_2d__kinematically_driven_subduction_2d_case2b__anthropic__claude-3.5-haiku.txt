@@ -1,0 +1,22 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Generate a 2D kinematically-driven subduction model with temperature-dependent density using a multicomponent material model. The setup is based on a modified version of a previous subduction cookbook case, incorporating temperature effects on density. Key features include:
+
+1. Dimension: 2D simulation
+2. Material Model:
+   - Multicomponent model with 8 different compositional densities
+   - Reference temperature of 473.15 K
+   - Thermal expansivity of 2.5e-5
+   - Density variations based on temperature and composition
+
+3. Additional Configuration:
+   - Uses a custom shared library for subduction plate cooling
+   - Includes a base configuration from an existing ASPECT cookbook
+   - Outputs to a specified directory
+
+4. Notable Physics:
+   - Temperature-dependent density calculation
+   - Multiple compositional layers with different density references
+   - Thermal expansion effects integrated into the Stokes equations
+
+Reproduce the model using the multicomponent material model, preserving the density and thermal expansion parameters, and maintaining the 2D subduction geometry from the original cookbook example.

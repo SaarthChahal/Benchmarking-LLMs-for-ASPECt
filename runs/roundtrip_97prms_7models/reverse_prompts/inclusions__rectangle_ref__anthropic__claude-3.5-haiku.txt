@@ -1,0 +1,38 @@
+Here's a concise reverse prompt for regenerating this ASPECT model:
+
+Create a 2D box domain simulation with compositional field tracking, focusing on a localized initial composition region. The model uses a simple material model with density and viscosity variations, and includes adaptive mesh refinement. Key features:
+
+Geometry:
+- 2D Cartesian box
+- 1x1 unit domain
+
+Physics:
+- Single compositional field
+- Initial composition defined by a rotated elliptical region
+- Zero gravity
+- No temperature evolution
+- Tracking velocity and strain rate
+
+Numerical Setup:
+- Initial global mesh refinement of 7
+- 3 levels of adaptive refinement
+- Refinement strategies targeting velocity and composition
+- Locally conservative discretization
+
+Material Model:
+- Simple model with:
+  - Reference density of 1
+  - Uniform viscosity of 1
+  - Composition-dependent density (differential of 1)
+  - Composition viscosity prefactor of 1000
+  - Harmonic material averaging
+
+Postprocessing:
+- Visualization output
+- Velocity statistics
+- Material property tracking (density, viscosity)
+- Strain rate computation
+
+Solver and Time:
+- Zero-length simulation (end time = 0)
+- Volume pressure normalization

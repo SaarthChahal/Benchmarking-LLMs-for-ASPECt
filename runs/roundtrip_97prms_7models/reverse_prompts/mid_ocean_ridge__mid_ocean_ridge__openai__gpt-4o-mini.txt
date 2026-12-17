@@ -1,0 +1,20 @@
+Generate an ASPECT parameter file for a 2D model simulating melting and melt transport at a mid-ocean ridge. The model assumes symmetry about the ridge axis and focuses on one half of the ridge. Set the adiabatic surface temperature to 1570 K and use an iterative nonlinear solver scheme for the temperature composition and Stokes equations. The simulation should run until steady state, with an end time of 8 million years.
+
+Include the following sections:
+
+1. **Melting and Freezing**: Enable operator splitting for reactions occurring faster than the model's time step.
+2. **Solver Parameters**: Use GMRES with a restart length of 200 to handle localized viscosity contrasts.
+3. **Material Model**: Use the "melt simple" model with specific parameters for reference permeability, freezing rate, and melting time scale.
+4. **Geometry**: Define a box geometry with dimensions 105 km by 70 km, and set the aspect ratio for mesh refinement.
+5. **Gravity Model**: Set a vertical gravity model with a magnitude of 10.0.
+6. **Boundary Velocity Model**: Prescribe a velocity at the top boundary using a function that varies with distance from the ridge axis, and apply free slip conditions on the left boundary.
+7. **Boundary Traction Model**: Apply lithostatic pressure as boundary traction on the right and bottom sides.
+8. **Initial Temperature Model**: Use an adiabatic profile with boundary layers, setting the top boundary layer age to 100 million years and the bottom to 100,000 years.
+9. **Boundary Temperature Model**: Fix temperatures at the top (293 K) and bottom (1570 K) boundaries.
+10. **Heating Model**: Include latent heat as the only heat source.
+11. **Melt Settings**: Enable melt transport and heat advection by melt.
+12. **Compositional Fields**: Track porosity and peridotite with initial values set to zero.
+13. **Mesh Refinement**: Use adaptive refinement with specified coarsening and refinement fractions, and set thresholds for composition.
+14. **Postprocessing**: Include visualization and statistics for material properties, melt properties, and checkpointing every 100 time steps.
+
+Ensure to follow the ASPECT syntax rules for parameter definitions and subsection structures.

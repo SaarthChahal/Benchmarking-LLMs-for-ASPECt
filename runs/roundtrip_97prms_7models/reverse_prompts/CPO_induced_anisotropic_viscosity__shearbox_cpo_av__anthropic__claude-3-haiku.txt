@@ -1,0 +1,9 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided source file:
+
+This is a 3D model demonstrating the evolution of CPO-induced anisotropic viscosity during simple shearing. The domain is a unit box with no gravity. The initial temperature is 1600 K everywhere. Boundary conditions prescribe a linear shear velocity profile on all sides. 
+
+The model includes 14 compositional fields to track the CPO evolution, including scalar viscosity, Euler angles, and eigenvalues of the CPO fabric tensor. The material model is a custom "CPO-induced Anisotropic Viscosity" model with a reference viscosity of 1e9 Pa-s.
+
+Particles are used to advect the CPO, with 1000 grains per particle and a D-Rex 2004 model for the CPO evolution. Postprocessing includes velocity statistics, composition statistics, visualization of material properties and stress, and output of the CPO data.
+
+The mesh is initially coarse with no adaptive refinement. The simulation runs for 0.1 time units.

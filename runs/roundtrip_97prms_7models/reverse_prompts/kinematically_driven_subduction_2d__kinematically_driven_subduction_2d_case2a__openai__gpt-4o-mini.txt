@@ -1,0 +1,10 @@
+Generate an ASPECT parameter file for a 2D oceanic subduction model within a box domain measuring 3000 km by 670 km. The model includes inflow boundary conditions at the top of the right boundary and a balancing outflow prescribed underneath. The material model is multicomponent, with density and viscosity varying by composition. The initial temperature field is based on a plate cooling model with a mantle adiabatic gradient of 0.25 degrees/km. High mesh resolution is required to resolve the weak zone between the subducting and overriding plates, necessitating 100 MPI processes. Include a shared library for the initial temperature plugin and various postprocessors for visualization, velocity statistics, heating statistics, maximum depth of field, composition velocity statistics, viscous dissipation statistics, temperature statistics, trench location, isotherm depth, and composition RMS temperature statistics.
+
+Set the following parameters:
+- `set Additional shared libraries = ./libsubduction_plate_cooling.so`
+- `set Dimension = 2`
+- `set Output directory = output-Case2a`
+
+Define the boundary temperature model with fixed temperature indicators at the bottom, top, and right boundaries. Include the material model with reference temperature and thermal properties. Specify compositional fields for the overriding and subducting plates, divided into layers of Bulk Oceanic Composition (BOC), Serpentinized Harzburgite (SHB), and thermal layers. Use a function for the initial composition model with defined constants and expressions. The initial temperature model should reference the subduction plate cooling plugin.
+
+Ensure to include all necessary subsections for boundary conditions, material properties, initial conditions, and postprocessing, maintaining the structure and naming conventions as specified in the source file.

@@ -1,0 +1,46 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Generate a 2D spherical shell convection model representing a quarter of the Earth's mantle, using the following specifications:
+
+Geometry:
+- 2D spherical shell geometry
+- Inner radius: 3481 km
+- Outer radius: 6336 km
+- Opening angle: 90 degrees
+
+Time and Scaling:
+- Use years instead of seconds
+- Total simulation time: 1.5 billion years
+
+Physics:
+- Simple material model with temperature-dependent viscosity
+- Thermal expansion coefficient: 4e-5
+- Reference viscosity: 1e22 Pa·s
+- Harmonic viscosity averaging
+- Shear heating included
+
+Boundary Conditions:
+- Bottom boundary: Zero velocity, fixed temperature
+- Top and side boundaries: Tangential velocity
+- Temperature boundaries:
+  * Top: 973 K
+  * Bottom: 4273 K
+
+Thermal Structure:
+- Initial temperature: Spherical hexagonal perturbation
+- Boundary temperatures set using spherical constant model
+
+Numerical Setup:
+- Initial global mesh refinement: 5
+- Initial adaptive refinement: 4
+- Refinement strategy: Temperature-based
+- Refinement interval: Every 15 time steps
+
+Postprocessing:
+- Visualization output in VTU format
+- Output interval: 1 million years
+- Depth averaging
+- Velocity, temperature, and heat flux statistics
+
+Solver:
+- Block geometric multigrid (GMG) Stokes solver

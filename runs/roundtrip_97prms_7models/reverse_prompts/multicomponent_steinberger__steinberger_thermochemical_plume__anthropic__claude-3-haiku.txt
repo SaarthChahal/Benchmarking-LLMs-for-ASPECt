@@ -1,0 +1,16 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided source .prm file:
+
+This model simulates a thermochemical plume using the Steinberger material model, similar to the setup in Dannberg and Sobolev (2015). It is a 3D spherical shell geometry with the following key features:
+
+- 2D Cartesian coordinate system
+- 1 compositional field representing basalt fraction
+- Initial composition defined by a function with a circular compositional anomaly
+- Steinberger material model with two material files (background and basalt)
+- Initial temperature defined by a half-space cooling model with a plume excess temperature
+- Constant temperature boundary conditions (288 K at the top, 3550 K at the bottom)
+- Free-slip velocity boundary conditions on all sides
+- Radial constant gravity model
+- Adiabatic heating model
+- Adaptive mesh refinement based on temperature, with an initial global refinement of 7
+
+The model is run for 300 million years with a CFL number of 1.0. Output includes visualization, velocity statistics, temperature statistics, and heat flux statistics.

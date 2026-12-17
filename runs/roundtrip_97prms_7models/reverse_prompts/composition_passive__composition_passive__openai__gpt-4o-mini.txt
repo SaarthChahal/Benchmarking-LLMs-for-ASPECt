@@ -1,0 +1,14 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: Set the dimension to 2 and use a box model with extents of X = 2 and Y = 1.
+2. **Boundary Conditions**:
+   - **Temperature**: Use fixed temperature boundary indicators at the bottom and top, with temperatures set to 1 and 0, respectively.
+   - **Velocity**: Set tangential velocity boundary indicators at the left, right, and bottom, and use a prescribed velocity boundary at the top defined by a function. The function should have variable names x, z, t, with constants pi=3.1415926 and an expression that evaluates to 1 or -1 based on the condition involving x and time t.
+3. **Gravity Model**: Use a vertical gravity model.
+4. **Initial Conditions**:
+   - **Temperature**: Use a function model for initial temperature with variable names x, z and an expression that equals (1-z).
+   - **Composition**: Define two compositional fields with an initial composition model based on a function that assigns values of 1 or 0 based on the y-coordinate.
+5. **Material Model**: Use a simple material model with thermal conductivity of 1e-6, thermal expansion coefficient of 1e-4, and viscosity of 1.
+6. **Mesh Refinement**: Set initial adaptive refinement to 0, initial global refinement to 5, and time steps between mesh refinements to 0.
+7. **Postprocessing**: Include visualization, temperature statistics, and composition statistics as postprocessors, with graphical output every 0.1 time units.
+8. **Simulation Control**: Set the start time to 0, end time to 20, and specify that output should not use years instead of seconds, directing output to "output-composition-passive".

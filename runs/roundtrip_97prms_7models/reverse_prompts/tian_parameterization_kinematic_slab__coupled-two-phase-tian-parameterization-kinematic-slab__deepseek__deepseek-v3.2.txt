@@ -1,0 +1,19 @@
+Generate a 2D subduction model with coupled solid-fluid reactive transport using the Tian (2019) approximation for dehydration reactions. The domain is a 100 km × 100 km Cartesian box, rotated such that gravity acts at a 45° angle to simulate a slab dipping at 45°. The model includes six compositional fields: porosity, bound_fluid, peridotite, gabbro, MORB, and sediment.
+
+The geometry is a box with 2×2 initial mesh repetitions. The material model is "reactive fluid transport" with a "visco plastic" base model. Use harmonic averaging for viscosity. Set reference fluid density to 1000 kg/m³ (water), reference fluid viscosity to 1 Pa·s, reference permeability to 1e-6 m², and fluid reaction time scale for operator splitting to 50 kyr. Enable the "tian approximation" fluid-solid reaction scheme with maximum weight percent water limits: peridotite = 2, gabbro = 1, MORB = 2, sediment = 3.
+
+For the visco-plastic rheology, use a composite flow law (diffusion and dislocation creep) with dry olivine parameters from Hirth & Kohlstedt (2004). Set minimum viscosity = 1e19 Pa·s, maximum viscosity = 1e23 Pa·s, and viscosity averaging scheme = harmonic.
+
+Initial composition is pure peridotite mantle (peridotite=1). At the left boundary, prescribe incoming hydrated lithologies after 100 kyr: a 5 km sediment layer with 3 wt% bound water, a 7 km MORB layer with 2 wt% water, and an 8 km gabbro layer with 1 wt% water. Porosity is initially zero.
+
+Initial temperature is uniformly 1500 K. Fix temperature on the left boundary with a linear gradient from 600 K at the slab surface to 1500 K at the base of the slab (20 km depth). Other boundaries have unconstrained temperature.
+
+Prescribe velocities on all boundaries: 5 cm/yr on the bottom and within the slab (y ≤ 20 km), decreasing linearly to 2 cm/yr at the top boundary to approximate corner flow in the mantle wedge.
+
+Set surface pressure = 1 GPa. Use adiabatic surface temperature = 1600 K. Enable melt transport. Use operator splitting with a reaction time step of 10 years. Set nonlinear solver scheme = "iterated Advection and Stokes", max nonlinear iterations = 25, nonlinear solver tolerance = 1e-4, Stokes linear solver tolerance = 1e-10.
+
+Perform 4 initial global refinements and 1 initial adaptive refinement. Refine mesh based on porosity > 1e-6. Use time steps between mesh refinement = 2, coarsening fraction = 0.05, refinement fraction = 0.8.
+
+Output visualization every 50 kyr, including material properties (density, viscosity, thermal expansivity) and melt material properties (fluid density, permeability, fluid viscosity, compaction viscosity). Also output composition and velocity statistics. Use VTU format with interpolation enabled.
+
+Set end time = 2 Myr, maximum time step = 1000 years. Checkpoint every 20 steps. Use stabilization parameters beta = 0.5, cR = 1.

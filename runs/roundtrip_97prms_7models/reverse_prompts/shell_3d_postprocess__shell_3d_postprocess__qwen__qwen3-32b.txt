@@ -1,0 +1,17 @@
+Generate a 3D spherical shell convection model with the following setup:  
+
+- **Geometry**: Spherical shell domain with inner radius 3481 km and outer radius 6371 km.  
+- **Material Model**: Use the "simple" model with reference density 3300 kg/m³, viscosity 1e21 Pa·s, thermal expansion coefficient 3e-5 1/K, reference temperature 1600 K, thermal conductivity 4.125 W/m/K, and reference specific heat 1250 J/kg/K.  
+- **Boundary Conditions**:  
+  - Fixed temperatures: bottom boundary at 2000 K, top boundary at 1000 K (via "spherical constant" model).  
+  - Tangential free slip velocity boundaries on bottom and top.  
+- **Initial Conditions**: Temperature field initialized with a harmonic perturbation (degree n=4, lateral wave number l=2, magnitude 500 K, reference temperature 1600 K).  
+- **Gravity**: Radial constant gravity field with magnitude 10 m/s² directed toward the shell center.  
+- **Mesh Refinement**: 2 global refinement steps, no adaptive refinement.  
+- **Postprocessing**:  
+  - Output velocity statistics, dynamic topography, geoid, and visualization in VTU format.  
+  - Visualization variables: geoid, dynamic topography, material properties (density, viscosity), and gravity.  
+  - Single grouped output file.  
+- **Simulation Settings**: End time of 0 years (instantaneous solution), output directory `output-shell_3d_postprocess`, and pressure normalized to zero at the surface.  
+
+Preserve exact boundary indicators (`bottom`, `top`) and model names ("simple", "harmonic perturbation", "spherical constant", "radial constant").

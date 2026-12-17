@@ -1,0 +1,9 @@
+Here is a concise natural-language prompt that could be used to regenerate the ASPECT model described in the provided .prm file:
+
+The model is a 2D thermal convection problem with a box geometry. It includes radiogenic heat production in the crust and mantle, as well as shear heating. The material model is a composition reaction model with a thermal conductivity of 4.7 and a thermal expansion coefficient of 1e-4. The viscosity is set to 3e21 Pa·s. 
+
+The boundary conditions fix the temperature at the top and bottom, with the top temperature set to 273 K and the bottom temperature set to 1600 K. There are no prescribed velocity boundary conditions.
+
+The mesh is refined using an adaptive strategy. Postprocessing includes visualization of material properties, heat flux, and the different heating terms (radiogenic and shear heating).
+
+The model is designed to output the different heating terms in the visualization postprocessor.

@@ -1,0 +1,15 @@
+Generate a 2D convection box model in ASPECT with the following setup:  
+
+- **Geometry**: 2D box with X and Y extents of 1.  
+- **Initial Temperature**: Function-based profile `(1.0 - z) - p*cos(k*pi*x/L)*sin(pi*z)` using constants `p=0.01`, `L=1`, `k=1`, and `pi=3.1415926536`.  
+- **Boundary Temperature**: Fixed temperatures on `bottom` (1) and `top` (0); left and right boundaries insulated.  
+- **Boundary Velocity**: Tangential flow allowed on all sides (`left, right, bottom, top`).  
+- **Gravity**: Vertical model with magnitude `1e4`.  
+- **Material Model**: "Simple" model with reference density, viscosity, thermal expansion, and conductivity all set to 1.  
+- **Formulation**: Boussinesq approximation.  
+- **Mesh**: Initial global refinement of 5, no adaptive refinement.  
+- **Postprocessing**: Include velocity/temperature statistics, heat flux statistics, visualization (HDF5 format, output every 0.00 time units), and heat flux map.  
+- **Solver**: Temperature solver tolerance of `1e-10`.  
+- **Output**: Directory `output-convection-box2`, end time `0.1`, pressure normalized to surface (`0`).  
+
+Preserve exact boundary indicators (`bottom, top` for temperature; `left, right, bottom, top` for velocity) and model names (e.g., "simple" for material model).

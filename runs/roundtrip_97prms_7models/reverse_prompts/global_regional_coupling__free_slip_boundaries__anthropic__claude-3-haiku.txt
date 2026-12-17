@@ -1,0 +1,15 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided source file:
+
+This model simulates a 3D regional chunk of the Earth's mantle, using the S20RTS temperature model as the initial condition. The domain has an inner radius of 4770 km and an outer radius of 6370 km, spanning from -20 to -55 degrees latitude and 152 to 210 degrees longitude. 
+
+The geometry is set up using the "chunk" model, with 5 global refinement steps to resolve the regional details. Boundary conditions are free-slip on all sides. The bottom boundary temperature is fixed using the initial temperature model from the S20RTS cookbook.
+
+The model outputs velocity statistics and visualization data, including material properties and depth. Nullspace removal is disabled since this is a regional chunk rather than a global spherical shell.
+
+The key features of this model are:
+- 3D regional chunk geometry
+- S20RTS initial temperature model
+- Free-slip boundary conditions
+- 5 levels of global mesh refinement
+- Velocity, material property, and depth visualization outputs
+- Disabled nullspace removal

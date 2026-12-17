@@ -1,0 +1,21 @@
+Generate an ASPECT parameter file with the following specifications:
+
+- **Geometry**: The model is a 2D chunk geometry. Set the dimension to 2. The chunk has a minimum longitude of 0 and a maximum longitude of 90.
+  
+- **Material Model**: Include a material model section. Specify the model name as "simple" and include a child subsection for the simple model with a reference viscosity of 1e21.
+
+- **Boundary Conditions**: Define boundary conditions using a boundary temperature model. Set fixed temperature boundary indicators to "bottom" and "top". Specify a list of model names as "chunk". In the child subsection for the chunk, set the bottom temperature to 1600 and the top temperature to 273.
+
+- **Initial Conditions**: Include an initial temperature model with a model name of "function". In the child subsection, set the coordinate system to "spherical" and the variable names to "r, phi".
+
+- **Mesh Refinement**: Specify mesh refinement settings appropriate for the model.
+
+- **Postprocessing**: Include postprocessing settings to visualize the results.
+
+- **Output Settings**: Define output settings to ensure the results are saved correctly.
+
+- **Solver Parameters**: Include solver parameters relevant to the simulation.
+
+- **Termination Criteria**: Set appropriate termination criteria for the simulation run.
+
+Ensure that all parameters are correctly nested under their respective subsections and that the syntax follows the ASPECT ParameterHandler style, beginning each line with `set ` and using `subsection <name>` and `end` for nested sections.

@@ -1,0 +1,23 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D subduction model simulating a kinematically-driven system with multiple lithologies and fluid-solid reactions. The model should:
+
+- Use a 2D Cartesian box geometry (100 km x 100 km)
+- Set initial temperature to 1500 K
+- Impose a 45-degree gravity vector
+- Include 6 compositional fields: porosity, bound_fluid, peridotite, gabbro, MORB, and sediment
+- Implement a slab subduction scenario with:
+  - 5 km sediment layer (3 wt% water)
+  - 7 km MORB layer (2 wt% water)
+  - 8 km gabbro layer (1 wt% water)
+- Use the reactive fluid transport material model with Tian et al. (2019) approximation
+- Enable melt transport
+- Apply boundary conditions for:
+  - Temperature: cold slab on left boundary
+  - Velocity: 5 cm/yr subduction rate
+- Use adaptive mesh refinement based on porosity
+- Output visualization and composition statistics every 50 kyr
+- Simulate for 2 million years
+- Use operator splitting and nonlinear solver with 25 max iterations
+
+The model explores solid-volatile reactions and fluid-solid mechanical coupling in a subduction context.

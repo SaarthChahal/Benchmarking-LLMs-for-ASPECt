@@ -1,0 +1,13 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D box geometry model of the onset of thermal convection. The domain has dimensions of 9,424,777 m by 3,000,000 m, with 3 repetitions in the x-direction and 1 in the y-direction.
+
+The initial temperature field is a function that varies linearly from 2,500 K at the bottom to 0 K at the top, with a perturbation of the form cos(kπx/L)sin(πz/H) where k=2, L=9,424,777 m, and H=3,000,000 m.
+
+The boundary conditions fix the temperature at 2,500 K on the bottom and 0 K on the top, left, and right boundaries. The velocity has free-slip conditions on all boundaries.
+
+Gravity acts in the negative y-direction with a magnitude of 10 m/s^2. The material model is a simple linear viscous model with a reference density of 4,000 kg/m^3, specific heat of 1,250 J/kg/K, thermal conductivity of 4 W/m/K, thermal expansivity of 3e-5 1/K, and a reference viscosity of 1e23 Pa·s.
+
+The model is discretized with an initial global refinement of 4 and no initial adaptive refinement. Mesh refinement is disabled. Postprocessing includes velocity statistics and visualization output every 5 time steps.
+
+The model is run for 100 time steps using the Boussinesq approximation and the end time as the termination criteria.

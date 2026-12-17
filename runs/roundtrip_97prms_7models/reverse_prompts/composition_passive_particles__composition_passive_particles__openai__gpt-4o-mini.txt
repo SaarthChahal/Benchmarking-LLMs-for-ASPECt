@@ -1,0 +1,16 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D box with dimensions set to X extent = 2 and Y extent = 1.
+2. **Boundary Conditions**:
+   - **Temperature**: Fixed temperature boundary indicators are set to bottom and top, with bottom temperature = 1 and top temperature = 0.
+   - **Velocity**: Tangential velocity boundary indicators are left, right, and bottom; the top boundary uses a prescribed velocity defined by a function with variable names x, z, t, and a function expression that evaluates based on the position and time.
+3. **Gravity Model**: Use a vertical gravity model.
+4. **Initial Conditions**:
+   - **Temperature**: Defined by a function with variable names x, z and a function expression that varies linearly with z.
+   - **Composition**: Two compositional fields are defined, with initial conditions given by a function that assigns values based on the y-coordinate.
+5. **Material Model**: A simple model with thermal conductivity = 1e-6, thermal expansion coefficient = 1e-4, and viscosity = 1.
+6. **Mesh Refinement**: Initial adaptive refinement = 0, initial global refinement = 5, and time steps between mesh refinement = 0.
+7. **Postprocessing**: Include visualization and particles postprocessors, with specific settings for time between graphical output and data output format.
+8. **Particles**: Generate 1000 particles using a random uniform generator.
+
+Ensure to set the dimension to 2, start time to 0, end time to 7.2, and output directory to "output-composition-passive-particles".

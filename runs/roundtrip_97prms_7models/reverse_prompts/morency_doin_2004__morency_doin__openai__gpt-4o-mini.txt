@@ -1,0 +1,16 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D box with dimensions of 3000 km in the X direction and 750 km in the Y direction, with 4 repetitions in the X direction.
+2. **Formulation**: Use the iterated Advection and Stokes nonlinear solver scheme.
+3. **Material Model**: Implement the Morency and Doin material model with specific parameters including densities of 3300, 2920, and 2920 kg/m³, activation energies of 500, 320, and 320 kJ/mol, and a coefficient of yield stress increase with depth of 0.25. Include thermal expansivity of 3.5e-5, stress exponents for viscous and plastic rheology of 3 and 30 respectively, thermal diffusivity of 0.8e-6, heat capacity of 1.25e3 J/(kg·K), activation volume of 6.4e-6 m³/mol, reference strain rate of 6.4e-16 s⁻¹, cohesive strength of rocks at the surface of 117 kPa, and a reference temperature of 293 K.
+4. **Boundary Conditions**: Set tangential velocity boundary indicators at the top, bottom, left, and right. For temperature, use fixed boundary indicators at the top and bottom, linked to the initial temperature model. For composition, link to the initial composition model.
+5. **Initial Conditions**: Use a function model for both initial temperature and initial composition. The temperature function should vary based on depth, with specific constants for the mantle temperature and other parameters. The composition function should define two fields based on the Y coordinate.
+6. **Gravity Model**: Implement a vertical gravity model.
+7. **Mesh Refinement**: Set initial global refinement to 5 and initial adaptive refinement to 3, using a minimum refinement function based on depth.
+8. **Postprocessing**: Include a depth average postprocessor with 500 zones and output in gnuplot format.
+9. **Solver Parameters**: Use a block AMG solver for the Stokes solver parameters.
+10. **Termination Criteria**: Set to end step with an end step value of 0.
+11. **Output Settings**: Specify the output directory as "output-morency_doin" and include additional shared libraries as "./libmorency_doin.so".
+12. **Time Step**: Set the maximum time step to 1e4.
+
+Ensure all parameters are correctly nested within their respective subsections and follow the ASPECT syntax rules.

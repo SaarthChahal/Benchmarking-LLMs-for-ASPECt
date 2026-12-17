@@ -1,0 +1,28 @@
+This ASPECT parameter file models a mid-ocean ridge with a transform fault, specifically reproducing the setup of Behn et al., 2007. The key features of this model are:
+
+Geometry:
+- 3D box domain with dimensions 250 km x 100 km x 100 km
+- Refined mesh near the transform fault region
+
+Boundary Conditions:
+- Prescribed velocity boundary conditions on the top surface, with different velocities on either side of the transform fault
+- Stress-free boundary conditions on the bottom and sides perpendicular to the spreading direction
+- Fixed temperature boundary conditions on the top (273.15 K) and bottom (1573.15 K)
+
+Material Model:
+- Visco-plastic material model with a constant reference viscosity of 1e19 Pa·s
+- Viscosity limited between 1e18 Pa·s and 1e23 Pa·s
+- Constant thermal conductivity of 3.5 W/(m·K)
+
+Gravity:
+- Constant downward gravity of 10 m/s^2
+
+Numerical:
+- Geometric multigrid solver with increased number of cheap Stokes solver steps and GMRES restart length
+- Initial global refinement of 4 levels, with additional adaptive refinement near the transform fault region
+
+Postprocessing:
+- Visualization output including material properties, temperature, strain rate, and melt fraction
+- Velocity and mass flux statistics
+
+The initial temperature is provided by the Geodynamic World Builder, and the model is run for 10 million years. This setup aims to reproduce the transform fault dynamics observed in the Behn et al., 2007 study.

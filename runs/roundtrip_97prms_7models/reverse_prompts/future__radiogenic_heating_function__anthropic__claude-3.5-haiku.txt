@@ -1,0 +1,13 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D thermal convection model with radiogenic heating in a 1 million meter square box domain. Use a simple material model with a reference density of 3400 kg/m³ and viscosity of 1e21 Pa·s. Set initial and top boundary temperature to 1000°C, with a vertical gravity of 10 m/s². Implement a downward velocity boundary condition at top and bottom boundaries. Use radiogenic heating with a function that varies with x-coordinate and time, active only in the first 2 million years. Configure mesh refinement to 6 global levels, and set up visualization output to track density properties. Run the simulation for 3 million years with time steps that capture the system's steady-state evolution.
+
+Key physics details:
+- 2D box geometry (1000 km x 1000 km)
+- Vertical gravity (10 m/s²)
+- Radiogenic heating function
+- Prescribed downward velocity
+- Simple material model
+- Thermal boundary condition at top
+- Initial uniform temperature
+- Visualization of material properties

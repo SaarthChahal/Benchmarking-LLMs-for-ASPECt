@@ -1,5 +1,5 @@
 {
-  "run_name": "roundtrip_annulus_demo",
+  "run_name": "roundtrip_annulus_demo_new",
   "key_file": "key.txt",
   "models": [
     "deepseek/deepseek-v3.2",

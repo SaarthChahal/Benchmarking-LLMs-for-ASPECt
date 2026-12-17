@@ -1,0 +1,29 @@
+This ASPECT parameter file describes a 2D model of a simplified subducting slab, featuring the olivine-to-wadsleyite phase transition. The key aspects of the model are:
+
+Geometry and Mesh:
+- 2D box geometry with dimensions of 300 km x 200 km
+- Initial global refinement of 6 levels
+
+Boundary Conditions:
+- Prescribed velocity boundary conditions on all sides
+- Fixed temperature boundary conditions on the top and left sides
+- Fixed composition boundary conditions on all sides
+
+Initial Conditions:
+- Adiabatic temperature profile with a cold anomaly in the center
+- Initial composition field with a high-density region at depths < 110 km
+
+Material Model:
+- Phase transition kinetics material model with olivine-to-wadsleyite transition at 110 km depth
+- Viscosity range of 1e19 to 1e24 Pa·s
+
+Numerical Parameters:
+- Nonlinear solver scheme: iterated Advection and Stokes
+- CFL number of 0.7
+- Operator splitting with a reaction time step of 5e-4 years
+
+Postprocessing:
+- Visualization output including material properties, adiabat, stresses, and seismic anomalies
+- Depth-averaged output every 1 Myr
+
+The goal of this model is to study the effects of the thermodynamic driving force on the olivine-wadsleyite phase transition and the resulting changes in velocity and density within a simplified subducting slab.

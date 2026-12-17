@@ -1,0 +1,45 @@
+set Dimension = 3
+set Output directory = output-chunk-free-slip-S20RTS
+
+include $ASPECT_SOURCE_DIR/cookbooks/initial-condition-S20RTS/S20RTS.prm
+
+subsection Geometry model
+  set Model name = chunk
+
+  subsection Chunk
+    set Chunk inner radius = 4770e3
+    set Chunk outer radius = 6370e3
+    set Chunk minimum latitude = -55
+    set Chunk maximum latitude = -20
+    set Chunk minimum longitude = 152
+    set Chunk maximum longitude = 210
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 5
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = initial temperature
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = outer, east, west, south, north, inner
+end
+
+subsection Postprocess
+  set List of postprocessors = velocity statistics, visualization
+
+  subsection Visualization
+    set Output format = vtu
+    set List of output variables = material properties, depth
+    set Time between graphical output = 0
+    set Number of grouped files = 1
+  end
+end
+
+subsection Nullspace removal
+  set Remove nullspace =
+end

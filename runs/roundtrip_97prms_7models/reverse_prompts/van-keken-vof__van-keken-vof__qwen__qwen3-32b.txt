@@ -1,0 +1,11 @@
+Generate a 2D ASPECT model for the van Keken et al. thermochemical composition benchmark with these parameters:  
+- **Geometry**: Box model with X extent 0.9142 and Y extent 1.0.  
+- **Material Model**: "Simple model" with reference density 1010, viscosity 1e2, thermal expansion coefficient 0, and compositional field 1 density differential -10.  
+- **Boundary Velocity**: Tangential velocity on `left, right` boundaries; zero velocity on `bottom, top`.  
+- **Initial Temperature**: Constant zero via function model (temperature inactive in this setup).  
+- **Compositional Fields**: One field using "volume of fluid" method. Initial composition defined by function `0.2 + 0.02*cos(pi*x/0.9142) - z` with variables `x,z` and constant `pi=3.1415926`.  
+- **Mesh Refinement**: Global refinement 6, adaptive refinement strategy "volume of fluid interface" with fractions 0.05 (coarsening) and 0.3 (refinement), no adaptive refinement initially.  
+- **Postprocessing**: Visualization in VTU format every 100 time units, including volume-of-fluid interface contours; velocity and composition statistics.  
+- **Simulation**: End time 2000, CFL 0.5, output directory `output-van-keken-vof`.  
+- **Gravity**: Vertical model with magnitude 10.  
+- **Discretization**: Discontinuous composition discretization enabled.

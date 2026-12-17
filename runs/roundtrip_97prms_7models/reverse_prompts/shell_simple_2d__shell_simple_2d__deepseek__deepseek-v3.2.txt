@@ -1,0 +1,13 @@
+Generate a 2D spherical shell quarter model for thermal convection with shear heating. Use a spherical shell geometry with inner radius 3481000 m, outer radius 6336000 m, and 90-degree opening angle. Set dimension to 2 and use years instead of seconds. End time is 1.5e9 years with output directory "output-shell_simple_2d".
+
+Material model is "simple" with harmonic average only viscosity. Use thermal expansion coefficient 4e-5 and viscosity 1e22.
+
+Boundary velocity: zero velocity at bottom boundary indicator; tangential velocity at top, left, and right boundaries. Boundary temperature: fixed temperatures at top and bottom using "spherical constant" model with inner temperature 4273 K and outer temperature 973 K.
+
+Initial temperature uses "spherical hexagonal perturbation". Gravity model is "ascii data". Heating model includes "shear heating".
+
+Mesh refinement: initial global refinement 5, initial adaptive refinement 4, strategy "temperature", time steps between mesh refinement 15.
+
+Solver: Stokes solver type "block GMG".
+
+Postprocessors: visualization (VTU format, time between output 1e6 years, number of grouped files 0), velocity statistics, temperature statistics, heat flux statistics, and depth average (time between output 1e6 years).

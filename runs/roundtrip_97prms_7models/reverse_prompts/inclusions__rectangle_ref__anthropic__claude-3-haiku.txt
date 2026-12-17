@@ -1,0 +1,29 @@
+This ASPECT parameter file describes a 2D box geometry model with the following key features:
+
+Geometry:
+- 2D box domain with extents of 1 x 1
+
+Material Model:
+- Simple material model with reference density of 1, constant viscosity of 1, and a compositional density differential of 1
+- Composition viscosity prefactor of 1000
+
+Gravity:
+- Vertical gravity model with magnitude of 0
+
+Temperature:
+- Initial temperature model is a constant 0 function
+
+Composition:
+- 1 compositional field
+- Initial composition is a function that creates a square inclusion with a=0.2 and b=0.1 centered at (0.5, 0.5)
+
+Mesh:
+- Initial adaptive refinement of 3
+- Initial global refinement of 7
+- Refinement fraction of 0.75
+- Refinement strategy based on velocity and composition
+
+Postprocessing:
+- Visualization output for material properties (density, viscosity) and strain rate
+
+This setup appears to be a simple 2D box convection or inclusion problem with a single compositional field. The key physics are the material model, initial composition, and mesh refinement strategy.

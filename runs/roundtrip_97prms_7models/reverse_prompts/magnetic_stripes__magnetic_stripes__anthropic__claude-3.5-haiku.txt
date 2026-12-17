@@ -1,0 +1,28 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+A 2D mid-ocean ridge magnetic stripes model that simulates seafloor magnetic lineation formation during geomagnetic field reversals. The model uses a 400 km wide by 100 km deep box domain with a spreading center, tracking magnetic field orientation changes over 83.5 million years.
+
+Key model characteristics:
+- 2D geometry with box domain from -200 km to 200 km horizontally
+- Vertical gravity model
+- Prescribed velocity boundary conditions simulating seafloor spreading
+- Initial uniform temperature of 1600°C
+- Bottom boundary temperature fixed at 1600°C, top at 293°C
+- Custom magnetic stripes material model with predefined magnetic field reversal times
+- One compositional field tracking magnetic orientation
+- Adaptive mesh refinement with 4 initial adaptive and 3 global refinement levels
+- Uses custom shared library for magnetic stripes physics
+- Outputs visualization, temperature, and heat flux statistics
+- Time units in years
+- Simulation runs from 0 to 83.5 million years
+
+Boundary conditions:
+- Prescribed horizontal velocities at left, right, and top boundaries
+- Lithostatic pressure traction at lateral boundaries
+- Fixed temperature at top and bottom
+- Fixed composition at bottom boundary
+
+Numerical settings:
+- Discontinuous composition discretization
+- Limiter for composition solution
+- Minimum refinement strategy based on depth

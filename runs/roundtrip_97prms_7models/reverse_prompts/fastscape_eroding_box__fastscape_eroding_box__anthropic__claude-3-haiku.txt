@@ -1,0 +1,18 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 3D box geometry model with a 2.5 km high central mountain block that is eroded through hillslope diffusion and the Stream Power Law. The model is based on the convection-box-3d example, but nothing happens in the geodynamic model itself.
+
+The key features are:
+
+- 3D box geometry with 125 km x 100 km x 25 km dimensions
+- Initial topography has a 60 km x 60 km mountain block 2.5 km above the surface
+- No temperature effects are considered
+- All boundaries except the top are free-slip
+- The top boundary uses the FastScape erosion model with stream power and hillslope diffusion
+- Gravity is vertical with 0 magnitude
+- Simple material model with constant properties
+- Boussinesq approximation is used
+- Mesh has a maximum refinement level of 4 at the surface
+- Postprocessing outputs strain rate visualization
+
+The model is set up to run for 250,000 years with a maximum time step of 50,000 years. Output is written to the "eroding_box" directory.

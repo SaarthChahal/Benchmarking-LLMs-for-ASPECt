@@ -1,0 +1,41 @@
+Here's a concise reverse-engineering prompt for regenerating this ASPECT model:
+
+Create a 2D spherical shell geodynamics model representing onset of thermal convection with the following key characteristics:
+
+Geometry:
+- 2D spherical shell domain
+- Outer radius: 6,371,000 m
+- Inner radius: 3,481,000 m
+
+Physics Formulation:
+- Boussinesq approximation
+- Thermal convection with radial gravity
+- Simple material model with temperature-dependent density
+
+Thermal Conditions:
+- Initial temperature: 1600 K with sinusoidal 10*sin(10*phi) perturbation
+- Bottom boundary temperature: 2000 K
+- Top boundary temperature: 0 K
+- Fixed temperature at top and bottom boundaries
+
+Simulation Controls:
+- Use years for time
+- Surface pressure normalization
+- Terminate after 100 timesteps
+- Use conduction timestep
+
+Material Properties:
+- Reference density: 4000 kg/m³
+- Specific heat: 1250 J/kg/K
+- Thermal conductivity: 4.0 W/m/K
+- Thermal expansion: 3e-5 1/K
+- Reference viscosity: 1e23 Pa·s
+
+Numerical Setup:
+- Initial global mesh refinement: 4 levels
+- Tangential velocity boundaries
+- Radial constant gravity: 10.0 m/s²
+
+Postprocessing:
+- Output velocity statistics
+- Visualization every 5 timesteps

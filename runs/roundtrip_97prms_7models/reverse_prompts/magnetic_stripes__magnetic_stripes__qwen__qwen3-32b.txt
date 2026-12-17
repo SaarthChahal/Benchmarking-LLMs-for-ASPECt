@@ -1,0 +1,29 @@
+A 2D mid-ocean ridge model simulating magnetic lineation formation through seafloor spreading with magnetic field reversals. Key features:
+
+1. **Geometry**: 400km-wide by 100km-deep box domain (X: -200km to +200km, Y: 0 to 100km) with 4 X repetitions.
+
+2. **Physics**:
+   - Fixed temperature boundaries: bottom (1600K) and top (293K)
+   - Spreading center velocity boundary: 
+     - Left/right x-velocity: ±1cm/year (function-based)
+     - Top: free slip with function-based velocity
+   - Vertical gravity (10 m/s²)
+   - Single compositional field tracking magnetic stripes
+
+3. **Material Model**: 
+   - "Magnetic stripes" model with:
+     - Viscosity: 1e23 Pa·s
+     - Thermal conductivity: 4.7 W/m/K
+     - Thermal expansion: 1e-4 1/K
+   - 83 reversal times between 500k and 83.5Myr defining magnetic polarity changes
+
+4. **Mesh**: 
+   - Initial global refinement: 3
+   - Adaptive refinement: 4
+   - Depth-dependent refinement strategy (7-3 levels)
+
+5. **Output**:
+   - Visualization every 100kyr with material properties (density), heat flux maps, and vertical heat flux
+   - Temperature and heat flux statistics
+
+6. **Time**: 83.5Myr simulation with discontinuous composition discretization and limiter. Uses custom library libmagnetic_stripes.so.

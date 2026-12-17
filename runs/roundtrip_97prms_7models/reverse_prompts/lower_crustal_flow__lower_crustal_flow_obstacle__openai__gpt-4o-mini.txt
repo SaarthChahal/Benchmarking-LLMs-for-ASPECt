@@ -1,0 +1,14 @@
+Generate a 3D ASPECT model for lower crustal flow around an obstacle based on Clark et al, GJI, 2005. The model should have the following specifications:
+
+- **Geometry**: Use a box geometry with dimensions set to X extent = 1200e3, Y extent = 600e3, Z extent = 15e3, with X repetitions = 10 and Y repetitions = 5.
+- **Initial Composition**: Implement a function model for the initial composition with variable names x, y, z, and a function expression defined as `if ((x-600e3)^2+(y)^2 < a^2,1,0)` where a = 200e3.
+- **Material Model**: Use a simple material model with viscosity = 2e18, density differential for compositional field 1 = 10, and composition viscosity prefactor = 1000. The material averaging should be set to harmonic average.
+- **Gravity Model**: Set the gravity model to vertical with a magnitude of 0.
+- **Boundary Conditions**: Define boundary velocity conditions with tangential velocity boundary indicators as front and back, zero velocity boundary indicators as bottom and top, and prescribed velocity boundary indicators as left: function and right: function. The function for prescribed velocity should have variable names x, y, z, constants cm = 0.01, year = 1, b = 7.5e3, and an expression of `8*cm/year*(1-((z-b)/b)^2) ; 0 ; 0`.
+- **Initial Temperature**: Set the initial temperature model to a function with a function expression of 0.
+- **Mesh Refinement**: Start with an initial global refinement of 3, using a composition strategy, with initial adaptive refinement = 0, refinement fraction = 0.9, coarsening fraction = 0, and a minimum refinement level of 1.
+- **Postprocessing**: Include postprocessing with visualization, velocity statistics, and pressure statistics. For visualization, set the output format to vtu, output variables to material properties and strain rate, and time between graphical outputs to 0. The material properties should include density and viscosity.
+
+Set the global parameters as follows: Dimension = 3, Start time = 0, End time = 0, Use years instead of seconds = true, Output directory = output-lower-crustal-flow-obstacle, Pressure normalization = volume, and Timing output frequency = 0. 
+
+Finally, configure the solver parameters with a block GMG type, setting the number of cheap Stokes solver steps to 0 and the maximum number of expensive Stokes solver steps to 3000.

@@ -1,0 +1,11 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D periodic box model with a simple thermal convection setup. The geometry is a box with a periodic x-direction and extents of 1,000,000 m in x and 500,000 m in y. The initial temperature field has two hot spots, one at (100,000, 400,000) with a radius of 50,000 m and one at (300,000, 200,000) with a radius of 100,000 m. The top and bottom boundaries have fixed temperatures of 0 C and 1000 C, respectively. 
+
+The material model is a simple linear viscous model with a reference density of 3300 kg/m^3, reference specific heat of 1250 J/kg/K, thermal conductivity of 4.7 W/m/K, and thermal expansivity of 4e-5 1/K. The viscosity is set to a constant 1e20 Pa*s.
+
+Gravity is a constant 10 m/s^2 in the negative y-direction. The mesh is initially globally refined 6 times, then adaptively refined based on thermal energy density with a refinement fraction of 0.3 and coarsening fraction of 0.03. Mesh refinement occurs every 10 time steps.
+
+The boundary conditions fix the tangential velocity on the top and bottom boundaries. The nullspace is removed by subtracting the net x-translation.
+
+Postprocessing outputs visualization data in VTU format every 1000 years, with a single grouped output file.

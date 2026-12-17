@@ -1,0 +1,7 @@
+This 2D ASPECT model simulates a subduction scenario with a thermodynamic driving force for the olivine-to-wadsleyite phase transition. The model uses a box geometry with X extent 300 km and Y extent 200 km, refined globally 6 times. A prescribed velocity boundary condition is applied on top, right, left, and bottom boundaries, with a function-based velocity profile. 
+
+The model includes two compositional fields: X_field and density_field. Initial and boundary compositions are defined using a function that assigns a value of 1 for y < 110 km and 0 otherwise. The initial temperature model combines an adiabatic profile with a Gaussian function representing a cold slab. Boundary temperatures are fixed on the top and left boundaries.
+
+Material properties are defined using the "phase transition kinetics" model, with a transition depth at 110 km and a kinetic prefactor Q of 1e-9. The model includes adiabatic and shear heating. Gravity is modeled with a constant vertical acceleration of -10.0 m/s². 
+
+Postprocessing includes visualization in VTU format every 1 million years, velocity and temperature statistics, pressure statistics, material statistics, and depth-averaged outputs. The simulation runs for 75 million years with a CFL number of 0.7 and uses an operator-splitting scheme for nonlinear solving.

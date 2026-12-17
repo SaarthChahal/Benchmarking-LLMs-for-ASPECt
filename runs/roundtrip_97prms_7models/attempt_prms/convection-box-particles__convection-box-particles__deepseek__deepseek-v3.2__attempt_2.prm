@@ -1,0 +1,90 @@
+set Dimension = 2
+set Use years instead of seconds = true
+set End time = 3e10
+set Output directory = output-tutorial
+set Pressure normalization = surface
+set Surface pressure = 0
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 4.2e6
+    set Y extent = 3e6
+  end
+end
+
+subsection Formulation
+  set Formulation = Boussinesq approximation
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Viscosity = 3e24
+    set Reference density = 3000
+    set Thermal conductivity = 4.86
+    set Thermal expansion coefficient = 2e-5
+    set Reference specific heat = 1000
+    set Reference temperature = 0
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 10.0
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Variable names = x,y
+    set Function constants = p=-0.01, L=4.2e6, D=3e6, pi=3.1415926536, k=1, T_top=273, T_bottom=3600
+    set Function expression = T_top + (T_bottom - T_top) * (1 - (y/D) - p * cos(k * pi * x / L) * sin(pi * y / D))
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 3300
+    set Top temperature = 300
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, bottom, top
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 3
+  set Initial adaptive refinement = 0
+  set Time steps between mesh refinement = 0
+end
+
+subsection Postprocess
+  set List of postprocessors = velocity statistics, temperature statistics, heat flux statistics, visualization, particles, basic statistics
+  subsection Visualization
+    set Time between graphical output = 1e7
+    set Output format = vtu
+    set List of output variables = material properties
+  end
+  subsection Particles
+    set Time between data output = 1e7
+    set Data output format = vtu
+  end
+end
+
+subsection Solver parameters
+  set Temperature solver tolerance = 1e-10
+end
+
+subsection Particles
+  subsection Generator
+    subsection Random uniform
+      set Number of particles = 1000
+    end
+  end
+end

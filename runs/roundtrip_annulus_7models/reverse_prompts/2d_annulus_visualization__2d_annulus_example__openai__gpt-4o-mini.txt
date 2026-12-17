@@ -1,0 +1,33 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D cylindrical annulus represented as a spherical shell. Set the outer radius to 6371000 meters and the inner radius to 3481000 meters.
+
+2. **Formulation**: Use the Boussinesq approximation for the formulation.
+
+3. **Initial Conditions**: The initial temperature model is defined by a function. Set the coordinate system to spherical, with variable names as `r` and `phi`. The function expression should be `1600 + 10*sin(10*phi)`.
+
+4. **Boundary Conditions**: 
+   - For the boundary temperature model, set fixed temperature boundary indicators to `bottom` and `top`. Use a spherical constant model with an inner temperature of 2000 K and an outer temperature of 0 K.
+   - For the boundary velocity model, set tangential velocity boundary indicators to `bottom` and `top`.
+
+5. **Gravity Model**: Use a radial constant model with a magnitude of 10.0 m/s².
+
+6. **Material Model**: The material model is simple, with the following properties:
+   - Reference density: 4000 kg/m³
+   - Reference specific heat: 1250 J/(kg·K)
+   - Reference temperature: 0 K
+   - Thermal conductivity: 4.0 W/(m·K)
+   - Thermal expansion coefficient: 3e-5 1/K
+   - Viscosity: 1e23 Pa·s
+
+7. **Mesh Refinement**: Set the initial global refinement to 4, initial adaptive refinement to 0, and time steps between mesh refinement to 0.
+
+8. **Postprocessing**: Include postprocessors for velocity statistics and visualization, with time steps between graphical output set to 5.
+
+9. **Output Settings**: Set the output directory to `output`, and configure the pressure normalization to surface with a surface pressure of 0. 
+
+10. **Termination Criteria**: The termination criteria should be set to end step, with the end step defined as 100.
+
+11. **Time Settings**: Use years instead of seconds for the time unit, and enable conduction timestep.
+
+Ensure that all parameters are correctly formatted with `set` and organized into appropriate subsections as specified.

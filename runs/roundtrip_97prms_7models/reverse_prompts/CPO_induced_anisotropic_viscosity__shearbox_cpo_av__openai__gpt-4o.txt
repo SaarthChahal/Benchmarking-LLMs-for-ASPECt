@@ -1,0 +1,11 @@
+The model is a 3D simple shear box simulation designed to study the evolution of CPO-induced anisotropic viscosity using ASPECT. The geometry is a cubic box with dimensions 1x1x1. The simulation uses a single cell with one particle containing 1000 grains, initially with random orientations. The model evolves these grains into a CPO aligned with the shear direction. The material model is "CPO-induced anisotropic viscosity" with a reference viscosity of \(1 \times 10^9\).
+
+Boundary conditions include fixed temperatures of 1600K on all sides and prescribed velocity boundaries using a function that varies with the z-coordinate. The gravity model is vertical with zero magnitude. Initial temperature is set uniformly at 1600K.
+
+The model includes 14 compositional fields, with specific fields mapped to particle properties to track the evolution of CPO. The gravity model is set to "vertical" with zero magnitude. The initial composition is defined using a function model with zero values.
+
+Mesh refinement is static with no adaptive refinement or AMR, as the test is simple. The solver uses a block AMG Stokes solver.
+
+Postprocessing includes velocity, composition, and memory statistics, as well as visualization of material properties, strain rate, shear stress, and stress. Particle data is output in gnuplot and vtu formats, excluding certain properties. The model also outputs crystal preferred orientation data, including volume fraction and Euler angles.
+
+Particles are managed with properties like integrated strain and velocity, using an ASCII file generator. The model uses a nearest neighbor interpolation scheme and requires at least one particle per cell. The CPO is modeled using the D-Rex 2004 algorithm with specific parameters for mobility, stress exponents, and threshold GBS. The simulation runs until a non-dimensional time of 0.1 with output every 0.1 time units.

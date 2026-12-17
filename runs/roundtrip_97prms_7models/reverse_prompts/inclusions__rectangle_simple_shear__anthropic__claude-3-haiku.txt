@@ -1,0 +1,20 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D rectangular domain model with simple shear boundary conditions. The geometry is a box with unit extents in both x and y. The boundary velocity conditions prescribe a constant shear velocity of 0.5 on the left and right boundaries, with the top and bottom boundaries fixed. The model has no other physics or fields configured, and uses default settings for the solver, mesh, and output.
+
+The key aspects of this model are:
+
+- 2D Cartesian box geometry with unit extents
+- Prescribed velocity boundary conditions on all four sides
+- Constant shear velocity of 0.5 applied on left and right boundaries
+- Top and bottom boundaries fixed
+- No additional physics, composition, or heating included
+- Uses default solver, mesh, and postprocessing settings
+
+To regenerate this model, the main sections that would need to be configured are:
+
+- Geometry model: set to "box" with appropriate extents
+- Boundary velocity model: prescribe velocity functions on left, right, top, and bottom boundaries
+- Leave other sections like material model, gravity, and initial/boundary conditions at default
+
+The goal of this model is to set up a simple 2D shear flow problem without any additional complexities.

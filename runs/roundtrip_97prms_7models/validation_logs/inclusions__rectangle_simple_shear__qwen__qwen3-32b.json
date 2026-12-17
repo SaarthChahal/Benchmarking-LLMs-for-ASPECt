@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-16T03:55:07+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"inclusions__rectangle_simple_shear__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n",
+    "stderr": "---------------------------------------------------------\nTimerOutput objects finalize timed values printed to the\nscreen by communicating over MPI in their destructors.\nSince an exception is currently uncaught, this\nsynchronization (and subsequent output) will be skipped\nto avoid a possible deadlock.\n---------------------------------------------------------\n\n\n----------------------------------------------------\nException 'ExcMessage(\"You need to select a material model \" \"(`set Model name' in `subsection Material model').\")' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <129> of file </home/dealii/aspect/source/material_model/interface.cc> in function\n    std::unique_ptr<aspect::MaterialModel::Interface<dim> > aspect::MaterialModel::create_material_model(dealii::ParameterHandler&) [with int dim = 2]\nThe violated condition was: \n    model_name != \"unspecified\"\nAdditional information: \n    You need to select a material model (`set Model name' in `subsection\n    Material model').\n\nStacktrace:\n-----------\n#0  aspect: std::unique_ptr<aspect::MaterialModel::Interface<2>, std::default_delete<aspect::MaterialModel::Interface<2> > > aspect::MaterialModel::create_material_model<2>(dealii::ParameterHandler&)\n#1  aspect: aspect::Simulator<2>::Simulator(ompi_communicator_t*, dealii::ParameterHandler&)\n#2  aspect: \n#3  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\inclusions__rectangle_simple_shear__qwen__qwen3-32b__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\inclusions__rectangle_simple_shear__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T03:55:35+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"inclusions__rectangle_simple_shear__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n",
+    "stderr": "\n\n----------------------------------------------------\nException 'ExcCannotParseLine(current_line_n, input_filename, (\"No entry with name <\" + entry_name + \"> was declared in the current subsection.\"))' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <2030> of file <./source/base/parameter_handler.cc> in function\n    void dealii::ParameterHandler::scan_line(std::string, const string&, unsigned int, bool)\nThe violated condition was: \n    skip_undefined\nAdditional information: \n    Line <14> of file <input string>: No entry with name <Reference\n    viscosity> was declared in the current subsection.\n\nStacktrace:\n-----------\n#0  /lib/x86_64-linux-gnu/libdeal.ii.g.so.9.6.0: dealii::ParameterHandler::scan_line(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned int, bool)\n#1  /lib/x86_64-linux-gnu/libdeal.ii.g.so.9.6.0: \n#2  /lib/x86_64-linux-gnu/libdeal.ii.g.so.9.6.0: dealii::ParameterHandler::parse_input(std::istream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)\n#3  /lib/x86_64-linux-gnu/libdeal.ii.g.so.9.6.0: dealii::ParameterHandler::parse_input_from_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)\n#4  aspect: \n#5  aspect: \n#6  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\inclusions__rectangle_simple_shear__qwen__qwen3-32b__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\inclusions__rectangle_simple_shear__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T03:55:50+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"inclusions__rectangle_simple_shear__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n",
+    "stderr": "---------------------------------------------------------\nTimerOutput objects finalize timed values printed to the\nscreen by communicating over MPI in their destructors.\nSince an exception is currently uncaught, this\nsynchronization (and subsequent output) will be skipped\nto avoid a possible deadlock.\n---------------------------------------------------------\n\n\n----------------------------------------------------\nException 'ExcMessage(\"You need to select a Gravity model \" \"(`set Model name' in `subsection Gravity model').\")' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <79> of file </home/dealii/aspect/source/gravity_model/interface.cc> in function\n    std::unique_ptr<aspect::GravityModel::Interface<dim> > aspect::GravityModel::create_gravity_model(dealii::ParameterHandler&) [with int dim = 2]\nThe violated condition was: \n    model_name != \"unspecified\"\nAdditional information: \n    You need to select a Gravity model (`set Model name' in `subsection\n    Gravity model').\n\nStacktrace:\n-----------\n#0  aspect: std::unique_ptr<aspect::GravityModel::Interface<2>, std::default_delete<aspect::GravityModel::Interface<2> > > aspect::GravityModel::create_gravity_model<2>(dealii::ParameterHandler&)\n#1  aspect: aspect::Simulator<2>::Simulator(ompi_communicator_t*, dealii::ParameterHandler&)\n#2  aspect: \n#3  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\inclusions__rectangle_simple_shear__qwen__qwen3-32b__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\inclusions__rectangle_simple_shear__qwen__qwen3-32b.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T03:56:18+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"inclusions__rectangle_simple_shear__qwen__qwen3-32b.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n",
+    "stderr": "\n\n----------------------------------------------------\nException 'ExcInvalidEntryForPattern( current_line_n, input_filename, entry_value, entry_name, patterns[pattern_index]->description())' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <1992> of file <./source/base/parameter_handler.cc> in function\n    void dealii::ParameterHandler::scan_line(std::string, const string&, unsigned int, bool)\nThe violated condition was: \n    patterns[pattern_index]->match(entry_value)\nAdditional information: \n    Line <19> of file <input string>:\n    The entry value\n    constant\n    for the entry named\n    Model name\n    does not match the given pattern:\n    [Selection ascii data|function|radial constant|radial\n    linear|vertical|unspecified ]\n\nStacktrace:\n-----------\n#0  /lib/x86_64-linux-gnu/libdeal.ii.g.so.9.6.0: dealii::ParameterHandler::scan_line(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned int, bool)\n#1  /lib/x86_64-linux-gnu/libdeal.ii.g.so.9.6.0: \n#2  /lib/x86_64-linux-gnu/libdeal.ii.g.so.9.6.0: dealii::ParameterHandler::parse_input(std::istream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)\n#3  /lib/x86_64-linux-gnu/libdeal.ii.g.so.9.6.0: dealii::ParameterHandler::parse_input_from_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)\n#4  aspect: \n#5  aspect: \n#6  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\inclusions__rectangle_simple_shear__qwen__qwen3-32b__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\inclusions__rectangle_simple_shear__qwen__qwen3-32b.prm"
+  }
+]

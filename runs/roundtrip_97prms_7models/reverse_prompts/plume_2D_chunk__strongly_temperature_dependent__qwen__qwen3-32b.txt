@@ -1,0 +1,5 @@
+Generate a 2D ASPECT model using the **Visco Plastic** material model with the following parameters:  
+- **Prefactors for diffusion creep** set to `6.26e-23`  
+- **Activation energies for diffusion creep** set to `74829.6`  
+
+Ensure the material model subsection is explicitly named `Visco Plastic` and includes the required child parameters for diffusion creep.

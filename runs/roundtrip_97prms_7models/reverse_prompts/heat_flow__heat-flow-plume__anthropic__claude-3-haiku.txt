@@ -1,0 +1,26 @@
+This ASPECT parameter file describes a 2D model of a plume arriving at the base of a plate. Here is a concise summary of the key features:
+
+Geometry and Dimension:
+- 2D box domain, 400 km wide and 200 km deep
+
+Boundary Conditions:
+- Fixed temperature at top and bottom boundaries
+- Free slip velocity conditions on left, right, and bottom boundaries
+- Prescribed velocity at top boundary
+
+Initial Conditions:
+- Adiabatic temperature profile with a hot thermal anomaly (plume) at the base
+- Cold boundary layer at the surface, with thickness determined by the age of the top boundary layer
+
+Material Model:
+- Composition reaction material model
+- Temperature-dependent viscosity and density
+
+Mesh Refinement:
+- Initial global refinement followed by adaptive refinement focused near the surface
+- Refinement strategy uses a minimum refinement function based on depth
+
+Postprocessing:
+- Visualization outputs including material properties, heat flux, and temperature statistics
+
+This model is designed to study the dynamics of a plume interacting with an overlying plate, with a focus on capturing the thermal structure and heat flux at the surface.

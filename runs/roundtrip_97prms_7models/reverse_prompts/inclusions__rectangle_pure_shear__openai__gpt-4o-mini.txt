@@ -1,0 +1,17 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 2. Use a rectangular geometry model.
+
+2. **Material Model**: Include a material model that is appropriate for pure shear, ensuring it is defined correctly.
+
+3. **Boundary Conditions**: Define a boundary velocity model with prescribed velocity boundary indicators for the left, right, bottom, and top boundaries. Each boundary should use a function defined in a nested subsection.
+
+4. **Initial Conditions**: Ensure that any necessary initial conditions are included, particularly those relevant to the velocity fields.
+
+5. **Mesh Refinement**: Specify any mesh refinement settings that are necessary for capturing the physics accurately.
+
+6. **Postprocessing and Output Settings**: Set the output directory to "output-rectangle-pure-shear" to store the results of the simulation.
+
+7. **Function Definitions**: In the boundary velocity model, define the function for the prescribed velocities using the variable names x and y, with constants set appropriately.
+
+Ensure that all parameters follow the ASPECT syntax rules, using `set` for parameter assignments and `subsection` for nested configurations.

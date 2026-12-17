@@ -1,0 +1,15 @@
+Generate a 2D spherical shell convection model (Bunge et al., 1996) with:  
+- Geometry: spherical shell (inner radius 3480 km, outer radius 6370 km)  
+- Material model: depth-dependent viscosity from file `visc_depth_a.txt` with base simple model (reference viscosity 1e22 Pa·s, density 4500 kg/m³, thermal expansion 2.5e-5 K⁻¹)  
+- Boundary conditions:  
+  - Velocity: zero velocity on inner boundary, tangential velocity on top boundary  
+  - Temperature: fixed temperatures (inner 3450 K, outer 1060 K) on top and bottom boundaries  
+- Initial temperature: spherical function with radial gradient and sinusoidal perturbations (A=100, B=75, C=50, D=25)  
+- Gravity: radial constant (magnitude 10 m/s²)  
+- Heating: constant radiogenic heating rate 1e-12 W/kg  
+- Mesh: initial global refinement 5, strategy "temperature"  
+- Output:  
+  - Visualization (VTU, every 1e6 years) with material properties (viscosity, density, etc.), strain rate, gravity, heating  
+  - Statistics (velocity, temperature, heat flux)  
+  - Depth averages (100 zones, every 1e7 years)  
+- Simulation time: 5e9 years, CFL=1, output directory "output_bunge_et_al"

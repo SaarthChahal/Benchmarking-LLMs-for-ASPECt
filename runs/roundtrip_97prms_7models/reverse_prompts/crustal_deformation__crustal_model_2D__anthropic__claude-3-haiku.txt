@@ -1,0 +1,38 @@
+This ASPECT parameter file describes a 2D crustal deformation model with the following key features:
+
+Geometry:
+- 2D box geometry with dimensions of 80 km x 16 km
+- 5 repetitions in the x-direction
+
+Material Model:
+- Drucker-Prager plasticity model
+- Reference density of 2800 kg/m³
+- Viscosity range of 1e19 to 1e25 Pa·s
+- Angle of internal friction of 30°
+- Cohesion of 20 MPa
+
+Boundary Conditions:
+- Prescribed velocity boundary conditions on left, right, and bottom boundaries
+- Velocity function prescribes 1 cm/yr on left and -1 cm/yr on right
+- Free surface boundary condition on top
+
+Initial Conditions:
+- Initial temperature is set to 0°C
+
+Mesh Refinement:
+- Initial global refinement of 3
+- Initial adaptive refinement of 1
+- Refine 95% of cells, coarsen 5% of cells
+- Refine based on strain rate
+
+Postprocessing:
+- Visualization output of material properties, strain rate, error indicator, heating, and partition
+- Velocity statistics and basic statistics
+
+Solver Parameters:
+- Nonlinear solver tolerance of 2e-6
+- Maximum nonlinear iterations of 100
+- CFL number of 0.5
+- Stokes solver uses block AMG with tolerance of 1e-9
+
+This model is designed to study crustal deformation processes, with a focus on capturing the complex rheological behavior using the Drucker-Prager plasticity model. The prescribed velocity boundary conditions drive the deformation, and the adaptive mesh refinement allows resolving the high-strain regions.

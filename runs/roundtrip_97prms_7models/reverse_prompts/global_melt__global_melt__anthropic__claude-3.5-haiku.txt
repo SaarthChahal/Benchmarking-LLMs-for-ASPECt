@@ -1,0 +1,40 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D global-scale mantle convection model with melt migration, featuring the following key characteristics:
+
+Geometry:
+- 2D box domain
+- X extent of 8,700,000 meters
+- Y extent of 2,900,000 meters
+- Aspect ratio of 3
+
+Physics:
+- Melt transport enabled
+- Two compositional fields: porosity and peridotite
+- Operator splitting scheme
+- Nonlinear solver with iterated Advection and Stokes
+- Adiabatic heating model
+- Melt global material model with detailed melt migration parameters
+
+Initial and Boundary Conditions:
+- Adiabatic initial temperature profile
+- Small temperature perturbation at bottom left domain
+- Free-slip boundary conditions
+- Fixed temperature boundaries
+- Initial composition set to zero
+- Fluid pressure boundary condition using fluid density
+
+Numerical Setup:
+- Maximum time step of 1e6 years
+- Total simulation time of 200 million years
+- Adaptive mesh refinement
+  - Minimum 5 global refinements
+  - Refine where porosity > 1e-6
+  - Refine at top and bottom boundaries
+
+Postprocessing:
+- Visualization output
+- Composition, velocity, and temperature statistics
+- Depth averaging
+- Material property tracking
+- Checkpointing every 1,700 time units

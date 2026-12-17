@@ -1,0 +1,46 @@
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1
+    set Y extent = 1
+  end
+end
+
+subsection Material model
+  set Model name = visco plastic
+  subsection Visco Plastic
+    set Prefactors for diffusion creep = 6.26e-23
+    set Activation energies for diffusion creep = 74829.6
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Coordinate system = spherical
+    set Variable names = r, phi
+  end
+end
+
+subsection Mesh refinement
+  # Add refinement criteria and levels as necessary
+end
+
+subsection Postprocess
+  # Specify any visualization or output requirements
+end
+
+subsection Solver parameters
+  # Specify notable solver parameters or termination criteria
+end

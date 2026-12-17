@@ -1,0 +1,13 @@
+Generate an ASPECT parameter file for a 2D Rayleigh-Taylor instability problem using anisotropic viscosity terms in the Stokes equation. The model should include the following specifications:
+
+1. **Geometry**: Use a box geometry with dimensions set to X extent = 2 and Y extent = 1.
+2. **Gravity Model**: Implement a vertical gravity model with a magnitude of 10.0.
+3. **Initial Temperature Model**: Set the initial temperature to a constant function with a value of 0.
+4. **Compositional Fields**: Define 3 compositional fields named gamma, ni, and nj.
+5. **Material Model**: Use an anisotropic viscosity (AV) material model with normal and shear viscosity both set to 1.
+6. **Initial Composition Model**: Set the initial composition using a function of variable names x and z, with a complex expression involving hyperbolic tangent and conditional statements.
+7. **Boundary Conditions**: Specify tangential velocity boundary indicators as left and right, and set zero velocity boundary indicators for the bottom and top.
+8. **Mesh Refinement**: Set initial global refinement to 6, initial adaptive refinement to 2, with a strategy based on composition, and define coarsening and refinement fractions.
+9. **Postprocessing**: Include visualization, velocity statistics, composition statistics, and material statistics as postprocessors, with specific output variables and formats defined for visualization.
+
+Ensure to include the necessary parameters for time control, output directory, and any additional shared libraries required for anisotropic viscosity. The simulation should run for a duration of 30 time units with a CFL number of 0.5.

@@ -1,0 +1,12 @@
+Create a 3D spherical shell model using ASPECT with the following specifications:
+
+- Set the dimension to 3 and use years instead of seconds for time measurement. The simulation should run until an end time of 300 million years.
+- Define the geometry as a spherical shell with an inner radius of 3481 km and an outer radius of 6336 km.
+- Use a simple material model with a viscosity of \(1 \times 10^{22}\) Pa·s, a thermal viscosity exponent of 5.0, and a reference temperature of 1600 K.
+- Implement boundary velocity conditions with prescribed velocities at the top boundary using GPlates data, and tangential velocities at the bottom boundary. The GPlates model should use data from the directory `$ASPECT_SOURCE_DIR/data/boundary-velocity/gplates/`, with a velocity file named `current_day.gpml`, a data file time step of 1 million years, and a lithosphere thickness of 660 km.
+- Set fixed temperature boundary conditions with an inner temperature of 2600 K and an outer temperature of 273 K using a spherical constant model.
+- Initialize the temperature using an adiabatic model with an age of the top boundary layer set to 50 million years.
+- Apply a radial constant gravity model with a magnitude of 10 m/s².
+- Configure mesh refinement with an initial adaptive refinement level of 1, an initial global refinement level of 3, using a temperature-based strategy, and refine the mesh every 2 time steps.
+- Include postprocessing for visualization, velocity statistics, temperature statistics, heat flux statistics, and depth average. Use VTU format for visualization output, with graphical output every 1 million years and no grouped files. Depth average output should also be generated every 1 million years.
+- Set the output directory to `output-gplates-3d` and the adiabatic surface temperature to 1600 K.

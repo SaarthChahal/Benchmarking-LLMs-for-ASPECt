@@ -1,0 +1,35 @@
+Generate an ASPECT parameter file for a 2D spherical shell model simulating instantaneous mantle flow with imposed zones of weakness at plate boundaries and internal buoyancy forces. The model should include the following specifications:
+
+1. **Geometry**: 
+   - Set `Dimension = 2`.
+   - Use `spherical shell` geometry with `Inner radius = 3481000` and `Outer radius = 6371000`.
+   - Include an `Initial topography model` using `ascii data` with a specified data directory and file.
+
+2. **Material Model**: 
+   - Use `tomography based plate motions` with specific parameters for viscosity and slab behavior, including `Use cratons = false` and `Slab viscosity = 1e26`.
+
+3. **Boundary Conditions**: 
+   - Define `Tangential velocity boundary indicators = bottom, top`.
+
+4. **Initial Conditions**: 
+   - Set up an `Initial composition model` with multiple data sources including `ascii data`, `world builder`, and `slab model`.
+
+5. **Mesh Refinement**: 
+   - Implement adaptive refinement with `Initial adaptive refinement = 1` and `Initial global refinement = 4`, using a minimum refinement function based on depth.
+
+6. **Solver Parameters**: 
+   - Use a matrix-free solver with specific tolerances and parameters for the Stokes solver.
+
+7. **Postprocessing**: 
+   - Include various postprocessors such as `boundary velocity residual statistics` and `visualization`, specifying output formats and variables.
+
+8. **Compositional Fields**: 
+   - Define six fields with specific methods for each.
+
+9. **Formulation**: 
+   - Set `Mass conservation = reference density profile`.
+
+10. **Output Settings**: 
+    - Specify the output directory and file names, and set `Use years instead of seconds = true`.
+
+Ensure to include all necessary subsections and parameters as outlined, maintaining the structure and naming conventions consistent with ASPECT documentation.

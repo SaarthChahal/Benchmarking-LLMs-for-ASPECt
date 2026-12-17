@@ -1,0 +1,17 @@
+set Additional shared libraries = ./libsubduction_plate_cooling.so
+
+set Dimension = 2
+
+include $ASPECT_SOURCE_DIR/cookbooks/kinematically_driven_subduction_2d/kinematically_driven_subduction_2d_case2a.prm
+
+set Output directory = output-Case2b
+
+subsection Material model
+  set Model name = multicomponent
+
+  subsection Multicomponent
+    set Reference temperature = 473.15
+    set Densities = 3290.66, 3000.0, 3000.0, 3250.0, 3250.0, 3290.66, 3290.66, 3200.0
+    set Thermal expansivities = 2.5e-5
+  end
+end

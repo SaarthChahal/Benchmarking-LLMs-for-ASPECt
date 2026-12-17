@@ -1,0 +1,38 @@
+Generate an ASPECT parameter file for a 2D spherical shell model simulating instantaneous mantle flow with imposed plate boundaries driven by mantle forces. The model uses a world builder to define plate boundaries and cratons. Include the following specifications:
+
+1. **Geometry**: 
+   - Set `Dimension = 2`.
+   - Use `spherical shell` geometry with `Inner radius = 3481000` and `Outer radius = 6371000`.
+
+2. **Material Model**: 
+   - Set `Model name = tomography based plate motions` with specific parameters for diffusion/dislocation creep, including viscosity, activation energies, and grain growth parameters.
+
+3. **Boundary Conditions**:
+   - Set `Tangential velocity boundary indicators = bottom, top`.
+   - Set `Fixed temperature boundary indicators = top, bottom` with inner temperature `3700` and outer temperature `273`.
+
+4. **Initial Conditions**:
+   - Use `ascii data` and `adiabatic boundary` models for initial temperature, specifying data directories and file names.
+
+5. **Compositional Fields**:
+   - Set `Number of fields = 6` with names including `grain_size`, `Vp`, `Vs`, `vs_anomaly`, `faults`, and `continents`.
+
+6. **Mesh Refinement**:
+   - Set `Initial adaptive refinement = 1` and `Initial global refinement = 4`, using a minimum refinement function based on depth.
+
+7. **Solver Parameters**:
+   - Use a block GMG solver with specific tolerances and steps.
+
+8. **Postprocessing**:
+   - Include visualization outputs for variables like `adiabat`, `material properties`, and `heat flux map`.
+
+9. **Gravity Model**:
+   - Set `Model name = ascii data`.
+
+10. **Heating Model**:
+    - Include `adiabatic heating` and `shear heating`.
+
+11. **Nullspace Removal**:
+    - Set `Remove nullspace = net surface rotation`.
+
+Ensure to include the necessary subsections for each model and maintain the structure as per ASPECT requirements.

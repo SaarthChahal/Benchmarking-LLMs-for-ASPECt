@@ -1,0 +1,5 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same model:
+
+"Generate a 2D convection model in a box geometry with a linear temperature profile and a small perturbation. The temperature profile should match the boundary conditions, which are a constant temperature of 1 at the bottom and 0 at the top, with insulated sides. The velocity should be zero at all boundaries. Use the Boussinesq approximation and a simple material model with a reference density of 1, specific heat of 1, and viscosity of 1. Discretize the problem using a globally refined mesh with 5 initial global refinements. Postprocess the solution by computing velocity and temperature statistics, heat flux statistics, and generating graphical output files every 0.01 time steps. Use the ASPECT solver with a temperature solver tolerance of 1e-10."
+
+This prompt covers all the necessary aspects of the model, including geometry, formulation, material model, boundary conditions, mesh refinement, postprocessing, and solver parameters.

@@ -1,0 +1,89 @@
+set Dimension = 2
+
+set Use years instead of seconds = true
+set End time = 3.4e8
+set Surface pressure = 0
+set Pressure normalization = no
+set Use conduction timestep = true
+
+subsection Geometry model
+  set Model name = vanKeken box
+end
+
+subsection Formulation
+  set Formulation = Boussinesq approximation
+end
+
+subsection Material model
+  set Model name = simpler
+  subsection Simpler model
+    set Reference viscosity = 1e20
+    set Reference density = 3300.0
+    set Thermal expansion coefficient = 0.000035
+    set Thermal conductivity = 3.0
+    set Reference specific heat = 1250.0
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Variable names = x,y,t
+    set Function constants = H=6.0e5, Hl=5.0e4, TS=273.0, T0=1573.0, kappa=0.7272e-6, t50=1.5778463e15
+    set Function expression = if(x<=(H-y),TS+(T0-TS)*(1.0-erfc((H-y)/(2.0*sqrt(kappa*t50)))), if(x>(H-y) & y>(H-Hl), TS+(T0-TS)*(H-y)/Hl, T0))
+  end
+end
+
+subsection Boundary temperature model
+  set List of model names = initial temperature
+  set Fixed temperature boundary indicators = top, left, right
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = left: function, top: function
+  subsection Function
+    set Variable names = x,y,t
+    set Function constants = H=6.01e5, v=0.035355339
+    set Function expression = if(x<=(H-y), v, 0.0); if(x<=(H-y), -v, 0.0)
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 0.
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 5
+  set Initial adaptive refinement = 0
+  set Time steps between mesh refinement = 0
+  set Run postprocessors on initial refinement = true
+  set Refinement fraction = 1.0
+  set Coarsening fraction = 0.0
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, temperature statistics, velocity statistics
+  subsection Visualization
+    set List of output variables = material properties, strain rate, stress second invariant, heat flux map, depth
+    set Output format = vtu
+    set Interpolate output = true
+    set Time between graphical output = 1e7
+    subsection Material properties
+      set List of material properties = density, viscosity
+    end
+  end
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Stokes solver type = block AMG
+    set Maximum number of expensive Stokes solver steps = 1000
+  end
+end
+
+subsection Checkpointing
+  set Steps between checkpoint = 200
+end

@@ -1,0 +1,43 @@
+Here's a concise reverse prompt for regenerating this ASPECT model:
+
+Generate a 2D spherical shell mantle convection model with the following key characteristics:
+
+Geometry and Dimension:
+- 2D spherical shell geometry
+- Inner radius 3,480 km
+- Outer radius 6,370 km
+
+Time and Simulation Controls:
+- Use years instead of seconds
+- Total simulation time of 5 billion years
+- CFL number of 1
+
+Physics and Material Model:
+- Depth-dependent viscosity model
+- Base simple material model with:
+  * Reference density of 4500 kg/m³
+  * Thermal expansion coefficient of 2.5e-5 1/K
+  * Reference viscosity of 1e22 Pa·s
+  * Radiogenic heating rate of 1e-12 W/kg
+
+Boundary and Initial Conditions:
+- Inner boundary: zero velocity
+- Top boundary: tangential velocity
+- Fixed temperature boundaries:
+  * Bottom (inner) temperature: 3,450 K
+  * Top (outer) temperature: 1,060 K
+- Initial temperature function with radial gradient and sinusoidal perturbations
+
+Gravity and Heating:
+- Radial constant gravity model
+- Constant radiogenic heating
+
+Numerical Setup:
+- Initial global mesh refinement of 5
+- Adaptive refinement strategy based on temperature
+- Visualization outputs including material properties, strain rate, and depth averages
+
+Postprocessing:
+- Output every 1 million years
+- Depth averaging with 100 zones
+- Visualize material properties, velocity, temperature, and heat flux statistics

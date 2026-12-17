@@ -1,0 +1,34 @@
+Here's a concise prompt to regenerate this 3D crustal deformation model:
+
+Generate a 3D geodynamic model of crustal extension with the following characteristics:
+
+Geometry:
+- 3D box domain
+- Dimensions: 128 km wide, 96 km deep, 16 km thick
+- Mesh with 8 x 3 repetitions
+- Free surface deformation at top boundary
+
+Physics:
+- Drucker-Prager elasto-plastic rheology
+- Vertical gravity (9.81 m/s²)
+- Strain-rate based adaptive mesh refinement
+- Prescribed velocity boundary conditions simulating spreading center kinematics
+
+Boundary Conditions:
+- Horizontal spreading velocity varying across domain
+- Left/right boundaries: prescribed velocity function
+- Front/back boundaries: tangential velocity
+- Top boundary: free surface vertical projection
+
+Numerical Setup:
+- Time: 1 million years
+- CFL number: 0.5
+- Nonlinear solver tolerance: 1e-8
+- Initial and adaptive mesh refinement
+- Strain rate refinement strategy
+
+Postprocessing:
+- Visualization of material properties
+- Velocity and pressure statistics
+- Topography tracking
+- Output variables including density, viscosity, strain rate

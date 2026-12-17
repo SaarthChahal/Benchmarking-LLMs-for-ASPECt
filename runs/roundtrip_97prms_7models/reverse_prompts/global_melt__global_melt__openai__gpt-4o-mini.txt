@@ -1,0 +1,19 @@
+Generate an ASPECT parameter file for a global-scale 2D box mantle convection model with melt migration. The model should have a dimension of 2 and an adiabatic surface temperature of 1600 K. Set the maximum time step to 1e6 and the output directory to "output-global_melt". Use years instead of seconds for time measurement, with an end time of 200 million years.
+
+Implement a nonlinear solver scheme named "iterated Advection and Stokes" with a maximum of 20 iterations and a tolerance of 1e-5. Enable operator splitting for the advection of melt, specifying a reaction time step of 1e4 years and 10 reaction time steps per advection step. Set the Stokes solver parameters with a linear solver tolerance of 1e-8 and a maximum of 100 cheap Stokes solver steps.
+
+Apply free-slip boundary conditions on all sides using the boundary velocity model with indicators set to left, right, top, and bottom. Include melt transport in the melt settings subsection.
+
+Define two compositional fields: "porosity" and "peridotite". Set the initial temperature model to include both an adiabatic profile and a function that introduces a temperature perturbation. The initial composition model should set both fields to zero.
+
+For boundary conditions, use the initial temperature model for the top and bottom boundaries and the initial composition model for compositional fields. Set the boundary fluid pressure model to use a plugin named "density" with a fluid density formulation.
+
+The geometry model should be a box with an X extent of 8700000, a Y extent of 2900000, and X repetitions of 3. The gravity model should be vertical with a magnitude of 9.81 m/s².
+
+Utilize the "melt global" material model, specifying parameters for both solid and melt properties, including thermal conductivity, densities, viscosities, and compressibilities. 
+
+Implement adaptive mesh refinement with a minimum of 5 global refinements and refine in regions where porosity exceeds 1e-6. Set the time steps between mesh refinements to 5.
+
+Include adiabatic heating in the heating model. For postprocessing, select visualization, composition statistics, velocity statistics, temperature statistics, and depth average. Set the visualization output to include material properties and melt material properties, with graphical output every 6e5 years. 
+
+Finally, set checkpointing to occur approximately every 1700 years.

@@ -1,0 +1,13 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 2. Use a box geometry model.
+
+2. **Material Model**: Implement a composition reaction model. Set the thermal conductivity to 4.7, the thermal expansion coefficient to 1e-4, and the viscosity to 3e21.
+
+3. **Heating Model**: Include a heating model with a list of model names consisting of function and shear heating. For the function subsection, set variable names to x, y, t, and define the function expression as `if(y>93000, Hcrust, Hmantle)`, with constants Hcrust=2e-8 and Hmantle=7.38e-12.
+
+4. **Postprocessing**: Add a postprocess subsection with a visualization subsection. Specify the list of output variables to include material properties, heat flux map, vertical heat flux, and heating. Under material properties, include density and viscosity.
+
+5. **Output Settings**: Set the output directory to "output-heat-flow-terms".
+
+Ensure to follow the ASPECT syntax rules, using `set` for parameter assignments and enclosing subsections with `subsection <name>` and `end`.

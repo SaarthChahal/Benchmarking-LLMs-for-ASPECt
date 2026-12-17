@@ -1,0 +1,13 @@
+Generate an ASPECT parameter file for a 2D subduction model simulating a kinematically-driven system with distinct lithologies: mid-ocean ridge basalt (MORB), gabbro, peridotite, and sediment. The model should include an initial hydration state for these lithologies, which dehydrate as they subduct. The geometry is a Cartesian box with dimensions of 100 km by 100 km, repeated in both x and y directions. The model should simulate the upper 20 km of a slab with a 45-degree dip and a convergence rate of 5 cm/yr, with gravity applied at a 45-degree angle. 
+
+Set the adiabatic surface temperature to 1600 K and the surface pressure to 1 GPa. The maximum time step should be 1000 years, with an end time of 2 million years. Use an operator splitting method for the solver, with a maximum of 25 nonlinear iterations and a tolerance of 1e-4. 
+
+Define compositional fields for porosity, bound fluid, peridotite, gabbro, MORB, and sediment, initializing them with a function model. The boundary composition model should fix the composition at the left boundary, with a function that defines the initial hydration states. 
+
+Incorporate a reactive fluid transport material model with a visco-plastic component, setting the reference fluid density to 1000 kg/m³ and the reference fluid viscosity to 1. The maximum weight percent of water in each lithology should be limited according to the Tian et al. (2019) approximation.
+
+Set boundary conditions for temperature, fixing it at the left boundary and allowing it to evolve based on a function. The boundary velocity model should prescribe velocities on the left, bottom, top, and right boundaries, with a function that defines the velocity profile. 
+
+Implement mesh refinement with an initial global refinement of 4 and adaptive refinement based on porosity. Output settings should include visualization and statistics for material properties, with output every 50,000 years. 
+
+Ensure that the model is checkpointed every 20 steps and that the nonlinear solver parameters are set to ensure convergence.

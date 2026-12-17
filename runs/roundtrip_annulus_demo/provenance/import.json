@@ -1,0 +1,34 @@
+{
+  "imported_at_utc": "2026-12-17T16:29:19.825625+00:00",
+  "origin": "Original Latest/runs/roundtrip_annulus_demo",
+  "rows": 2,
+  "models": {
+    "deepseek/deepseek-v3.2": 1,
+    "qwen/qwen3-32b": 1
+  },
+  "original_pipeline_files": 18,
+  "original_pipeline_bytes": 374851,
+  "excluded_solver_files": 35,
+  "excluded_solver_bytes": 7894053,
+  "summary_paths": "summary.json is a run-relative projection; provenance/summary.original.json preserves the original bytes.",
+  "original_sha256": {
+    "run_manifest.json": "cf777c2c4abc4c1b6ce94681532c3ec0f0c9361e46d783c6bf25a3f2943ba45d",
+    "summary.json": "de6caaf80df4a8f1dd6e8a39f7410721ff928f774cccfdfc059578710477b091",
+    "attempt_prms/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2__attempt_1.prm": "82498be1d0595ec3eb0fd9607f8ff5093f096b5fc52a450dfc08c12d54610884",
+    "attempt_prms/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2__attempt_2.prm": "82498be1d0595ec3eb0fd9607f8ff5093f096b5fc52a450dfc08c12d54610884",
+    "attempt_prms/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2__attempt_3.prm": "82498be1d0595ec3eb0fd9607f8ff5093f096b5fc52a450dfc08c12d54610884",
+    "attempt_prms/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2__attempt_4.prm": "82498be1d0595ec3eb0fd9607f8ff5093f096b5fc52a450dfc08c12d54610884",
+    "attempt_prms/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b__attempt_1.prm": "2de8f2ebf768e5548a4c053f2249d77c0119c25f2da59ccf68877f6ddfe9a25d",
+    "attempt_prms/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b__attempt_2.prm": "2de8f2ebf768e5548a4c053f2249d77c0119c25f2da59ccf68877f6ddfe9a25d",
+    "attempt_prms/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b__attempt_3.prm": "3dcf86880e9f365e7536eea30181b594d447bda7847d0aafac516125687c9af7",
+    "attempt_prms/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b__attempt_4.prm": "55d123712e6d4f18bc9ba487554cc2a6a652cdb3998442a29917c18669620108",
+    "regenerated_prms/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.prm": "82498be1d0595ec3eb0fd9607f8ff5093f096b5fc52a450dfc08c12d54610884",
+    "regenerated_prms/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.prm": "55d123712e6d4f18bc9ba487554cc2a6a652cdb3998442a29917c18669620108",
+    "reverse_prompts/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.txt": "8438a545fedc08261c18e4dcd9d6005bcaa02e67ecc8a14e27082703aa77b201",
+    "reverse_prompts/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.txt": "b3e47b9a3b2f17f1e37cdbd981e5bd66404c3cfc4ee4da6c58cdbb615cfe0f30",
+    "logs/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2__prompts.json": "6b2075505db700d6e194cb02be9aa6f3e7942c3a6f76a9e768642bd7c2c676b0",
+    "logs/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b__prompts.json": "30180c324366b082c249b0410c827b170812773f4d696964f5393fbc6299a9d3",
+    "validation_logs/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.json": "16dc7567dc6ba434c646ce9828822b920e80106958ce27d2cf8279e3f3ec9233",
+    "validation_logs/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.json": "b2c8f6461d79b671631b2c3fa1859629653e9144e5fe9d140eb7223681b6f6fd"
+  }
+}

@@ -1,0 +1,43 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D spherical shell geodynamic model of mantle flow with the following key characteristics:
+
+Geometry and Dimension:
+- 2D spherical shell geometry
+- Inner radius 3481 km
+- Outer radius 6371 km
+- Initial topography from ASCII data file
+
+Physics and Formulation:
+- Instantaneous mantle flow model
+- Uses years as time unit
+- Mass conservation via reference density profile
+- Nonlinear solver with up to 20 iterations
+- Matrix-free solver with geometric multigrid preconditioner
+
+Compositional Fields:
+- 6 fields: grain_size, Vp, Vs, vs_anomaly, faults, slabs
+- Uses World Builder and ASCII data for initial composition
+- Prescribed field and static composition methods
+
+Material Model:
+- Tomography-based plate motions model
+- Diffusion/dislocation creep rheology
+- Harmonic viscosity averaging
+- Mid-mantle viscosity layer between 660-800 km depth
+- No cratons or asthenosphere viscosity scaling
+
+Boundary and Initial Conditions:
+- Tangential velocity boundaries at top and bottom
+- Adiabatic surface temperature of 1573°C
+- Complex plate boundary and slab structures from World Builder
+
+Mesh and Refinement:
+- Initial global refinement of 4
+- Adaptive refinement strategy
+- Refinement based on depth and composition thresholds
+
+Postprocessing:
+- Visualize material properties, heat flux, strain rate
+- Track boundary velocity, depth averages
+- Output in VTU format

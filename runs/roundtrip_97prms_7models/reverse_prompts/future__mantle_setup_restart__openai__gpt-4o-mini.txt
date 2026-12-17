@@ -1,0 +1,24 @@
+Generate an ASPECT parameter file with the following specifications:
+
+- **Geometry and Dimension**: The model is 2D.
+  
+- **End Time**: Set the end time to 3e8 seconds.
+  
+- **Resume Computation**: Enable resuming computation by setting it to true.
+  
+- **Nonlinear Solver Tolerance**: Set the nonlinear solver tolerance to 1e-4.
+
+- **Melt Settings**: Include melt transport by setting "Include melt transport" to true and set the "Melt scaling factor threshold" to 1e-8.
+
+- **Solver Parameters**: 
+  - Use operator splitting parameters with "Reaction solver type" set to "fixed step".
+  - Set "Reaction time step" to 2e2 seconds and "Reaction time steps per advection step" to 20.
+
+- **Material Model**: 
+  - Use the "Melt boukare" model.
+  - Set "Melting time scale for operator splitting" to 1e3 seconds.
+
+- **Mesh Refinement**: 
+  - Set "Initial global refinement" to 4.
+  - Set "Initial adaptive refinement" to 2.
+  - Set "Time steps between mesh refinement" to 3.

@@ -1,0 +1,16 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Generate a 2D pure shear deformation model using a box geometry with prescribed velocity boundary conditions. Set up a symmetric velocity field where:
+- Left/right x-boundaries have opposite horizontal velocities
+- Bottom/top y-boundaries have opposite vertical velocities
+- Velocity magnitude is 0.5
+- Velocity changes sign at the domain midpoint
+
+Use a function-based boundary velocity model to implement this pure shear kinematics. Configure the model to output results to an "output-ellipse-pure-shear" directory. Ensure the velocity boundary conditions create a symmetric deformation pattern across the domain.
+
+Key specifications:
+- Dimension: 2
+- Geometry: Box
+- Boundary Velocity: Prescribed, function-based
+- Velocity Field: Symmetric pure shear with ±0.5 velocity magnitude
+- Output Directory: output-ellipse-pure-shear

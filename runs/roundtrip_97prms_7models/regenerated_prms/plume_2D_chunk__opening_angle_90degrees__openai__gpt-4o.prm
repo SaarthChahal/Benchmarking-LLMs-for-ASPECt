@@ -1,0 +1,62 @@
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = chunk
+  subsection Chunk
+    set Chunk minimum longitude = 0
+    set Chunk maximum longitude = 90
+  end
+end
+
+subsection Material model
+  set Model name = visco plastic
+  subsection Visco Plastic
+    set Viscosity prefactor = 1e21
+    set Reference density = 3300
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = uniform
+  subsection Uniform
+    set Temperature = 1600
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = top, bottom
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Coordinate system = cartesian
+    set Variable names = x,y
+    set Function expression = "1600 + 100*exp(-((x-450000)^2 + (y-330000)^2)/1e10)"
+  end
+end
+
+subsection Mesh refinement
+  set Strategy = temperature
+  set Refinement fraction = 0.1
+  set Coarsening fraction = 0.01
+end
+
+subsection Solver parameters
+  set Linear solver tolerance = 1e-5
+  set Nonlinear solver tolerance = 1e-5
+end
+
+subsection Termination criteria
+  set End time = 1e7
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization
+  subsection Visualization
+    set Time between graphical output = 1e5
+    set Output format = vtu
+    set Fields = temperature, velocity, pressure
+  end
+end

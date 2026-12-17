@@ -1,0 +1,80 @@
+set Dimension = 2
+set Use years instead of seconds = true
+
+subsection Geometry model
+  set Model name = chunk
+  subsection Chunk
+    set Chunk minimum longitude = 0
+    set Chunk maximum longitude = 90
+    set Chunk inner radius = 3480000
+    set Chunk outer radius = 6371000
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Thermal conductivity = 4.7
+    set Thermal expansion coefficient = 2e-5
+    set Reference specific heat = 1250
+    set Reference temperature = 1600
+    set Viscosity = 1e21
+    set Reference density = 3300
+  end
+end
+
+subsection Gravity model
+  set Model name = radial constant
+  subsection Radial constant
+    set Magnitude = 9.81
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Bottom temperature = 2000
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, top, bottom
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Coordinate system = spherical
+    set Variable names = r,phi,theta
+    set Function constants = plume_radius=100000, plume_center_r=3480000, plume_center_phi=45, plume_amplitude=500
+    set Function expression = 273 + (2000-273)*(1 - (r-3480000)/(6371000-3480000)) + plume_amplitude * exp(-((r - plume_center_r)^2 + (phi - plume_center_phi)^2) / (2 * plume_radius^2))
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 4
+  set Strategy = temperature
+  set Refinement fraction = 0.3
+  set Coarsening fraction = 0.05
+  set Maximum refinement level = 8
+  set Minimum refinement level = 2
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, temperature statistics, velocity statistics
+  subsection Visualization
+    set Time between graphical output = 1e6
+    set List of output variables = temperature, velocity
+  end
+end
+
+subsection Solver parameters
+  set Temperature solver tolerance = 1e-12
+  set Stokes solver tolerance = 1e-12
+end
+
+subsection Termination criteria
+  set Termination time step number = 1000
+end

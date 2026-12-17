@@ -1,0 +1,33 @@
+This ASPECT parameter file describes a 3D crustal deformation model with the following key features:
+
+Geometry:
+- 3D box geometry with dimensions of 128 km x 96 km x 16 km
+- Mesh is refined with 8 repetitions in the x-direction and 3 in the y-direction
+
+Material Model:
+- Drucker-Prager rheology with depth-dependent viscosity
+- Minimum viscosity of 1e19 Pa·s, maximum of 1e25 Pa·s
+
+Boundary Conditions:
+- Free surface at the top boundary, with vertical velocity projection
+- Prescribed velocity boundary conditions on the left, right, and bottom boundaries to model a spreading center
+
+Initial Conditions:
+- Initial temperature is set to 0°C
+
+Numerical Parameters:
+- 2 levels of initial global mesh refinement
+- 2 levels of initial adaptive refinement
+- Refinement based on strain rate, with 90% of cells refined and 5% coarsened
+- Minimum refinement level of 2
+- Refine mesh every 1 time step
+
+Postprocessing:
+- Visualization output of material properties, strain rate, error indicator, and partition
+- Velocity statistics, topography, and pressure statistics
+
+Solver Parameters:
+- Linear solver tolerance of 1e-9
+- Maximum of 0 expensive Stokes solver steps
+
+This setup models crustal deformation with a free surface and a spreading center boundary condition, using a Drucker-Prager rheology and adaptive mesh refinement to capture the key features of the system.

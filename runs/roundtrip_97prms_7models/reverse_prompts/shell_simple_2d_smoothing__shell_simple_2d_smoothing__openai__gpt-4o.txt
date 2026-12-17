@@ -1,0 +1,11 @@
+The model is a 2D spherical shell simulation designed to demonstrate the benefits of artificial viscosity smoothing. The domain is defined with an inner radius of 3481000 meters and an outer radius of 6336000 meters, covering a 90-degree opening angle. The simulation runs for 1.5e16 seconds, and the output is directed to the "output-shell_simple_2d_smoothing" directory.
+
+The geometry model is a spherical shell, and the material model is "simple," with a thermal expansion coefficient of 4e-5 and a viscosity of 1e22 Pa.s. The initial composition is defined by a function that assigns a value of 1 inside a radius of 4000000 meters and 0 outside. There is one compositional field.
+
+Boundary conditions include zero velocity on the bottom boundary and tangential velocity on the top, left, and right boundaries. Fixed temperature boundaries are set at the top and bottom, with inner and outer temperatures of 4273 K and 973 K, respectively. The initial temperature model uses a spherical hexagonal perturbation.
+
+Gravity is modeled using ASCII data. The mesh refinement strategy is based on temperature, with an initial global refinement level of 6 and no adaptive refinement.
+
+Postprocessing includes visualization in VTU format, velocity statistics, temperature statistics, heat flux statistics, and depth averaging. Visualization outputs are generated every 1e6 seconds, and depth averages are output every 115 seconds. The heating model includes shear heating.
+
+The discretization uses a temperature polynomial degree of 2, and artificial viscosity smoothing is enabled.

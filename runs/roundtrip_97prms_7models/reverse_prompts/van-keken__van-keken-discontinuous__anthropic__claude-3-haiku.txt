@@ -1,0 +1,26 @@
+This ASPECT model describes a 2D box geometry with the following key features:
+
+Geometry:
+- 2D box domain with X extent of 0.9142 and Y extent of 1.0
+
+Material Model:
+- Simple material model with reference density of 1010, constant viscosity of 1e2, and thermal expansion coefficient of 0
+- Density differential of -10 for compositional field 1
+
+Boundary Conditions:
+- Tangential velocity on left and right boundaries
+- Zero velocity on bottom and top boundaries
+
+Compositional Field:
+- Single compositional field with an initial condition defined by a step function
+
+Mesh Refinement:
+- Initial global refinement of 7
+- Refinement based on composition field
+- Coarsening fraction of 0.05 and refinement fraction of 0.3
+
+Postprocessing:
+- Visualization output in VTU format every 100 time steps
+- Velocity and composition statistics
+
+This model appears to be a benchmark case focused on compositional convection, with no active thermal effects. The key physics are the material properties, boundary conditions, and the initial compositional field that drives the flow.

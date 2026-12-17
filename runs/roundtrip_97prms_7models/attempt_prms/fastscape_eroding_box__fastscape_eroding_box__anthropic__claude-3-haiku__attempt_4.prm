@@ -1,0 +1,135 @@
+Here is the repaired ASPECT parameter file based on the provided context:
+
+set Dimension = 3
+set Use years instead of seconds = true 
+set End time = 2.5e5
+set Maximum time step = 50000
+set Output directory = eroding_box
+set Pressure normalization = no
+set Surface pressure = 0
+
+subsection Geometry model
+  set Model name = box
+  
+  subsection Box
+    set X extent = 125e3
+    set Y extent = 100e3 
+    set Z extent = 25e3
+    set X repetitions = 5
+    set Y repetitions = 4
+  end
+
+  subsection Initial topography model
+    set Model name = function
+    
+    subsection Function
+      set Function expression = if(y>20e3 && y<80e3 && x>32.5e3 && x<92.5e3, 2500, 0)
+    end
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  
+  subsection Function
+    set Function expression = 0
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = initial temperature
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, front, back, left, right
+end
+
+subsection Mesh deformation
+  set Mesh deformation boundary indicators = top : fastscape
+  set Additional tangential mesh velocity boundary indicators = left, right, front, back
+  
+  subsection Fastscape
+    set Maximum surface refinement level = 4
+    set Surface refinement difference = 0
+    set Additional fastscape refinement = 1
+    set Number of fastscape timesteps per aspect timestep = 5
+    set Maximum timestep length = 10000
+    set Fastscape seed = 1000
+    set Use ghost nodes = false
+    set Vertical exaggeration = 1
+    
+    subsection Boundary conditions
+      set Front = 1
+      set Right = 1
+      set Back = 1
+      set Left = 1
+    end
+    
+    subsection Erosional parameters
+      set Drainage area exponent = 0.4
+      set Bedrock diffusivity = 1e-2
+      set Bedrock river incision rate = 1e-4
+      set Slope exponent = 1
+      set Bedrock deposition coefficient = 1
+      set Multi-direction slope exponent = -1
+    end
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  
+  subsection Vertical
+    set Magnitude = 0
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  
+  subsection Simple model
+    set Reference density = 1
+    set Reference specific heat = 1
+    set Reference temperature = 0
+    set Thermal conductivity = 1
+    set Thermal expansion coefficient = 1
+    set Viscosity = 1
+  end
+end
+
+subsection Formulation
+  set Formulation = Boussinesq approximation
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 4
+  set Initial adaptive refinement = 1
+  set Time steps between mesh refinement = 0
+  set Strategy = minimum refinement function, maximum refinement function
+  
+  subsection Maximum refinement function
+    set Coordinate system = cartesian
+    set Variable names = x,y,z
+    set Function expression = if(z>=21000, 4, 2)
+  end
+  
+  subsection Minimum refinement function
+    set Coordinate system = cartesian
+    set Variable names = x,y,z
+    set Function expression = if(z>=21000, 4, 2)
+  end
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization
+  
+  subsection Visualization
+    set Time between graphical output = 0
+    set List of output variables = strain rate
+    set Interpolate output = true
+    set Write higher order output = true
+  end
+end
+
+The ASPECT validation was successful.

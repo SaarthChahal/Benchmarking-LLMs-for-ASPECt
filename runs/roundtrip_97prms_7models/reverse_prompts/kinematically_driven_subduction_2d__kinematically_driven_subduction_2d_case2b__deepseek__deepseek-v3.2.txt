@@ -1,0 +1,7 @@
+Generate a 2D subduction model with temperature-dependent density using the multicomponent material model. The geometry is a box with prescribed extents, incorporating kinematic plate motions. Include a shared library for subduction plate cooling.
+
+Set up thermal convection with compositional fields representing distinct lithospheric layers. Use fixed temperature boundary conditions at the top and bottom, and tangential velocity boundary conditions on all sides to enforce plate motions. Initial temperature follows a half-space cooling model.
+
+Material model uses the multicomponent formulation with a reference temperature of 473.15 K and distinct densities for each compositional field to approximate different reference temperatures for asthenosphere and lithosphere. Enable thermal expansivity of 2.5e-5.
+
+Configure mesh refinement based on composition and temperature gradients. Output includes visualization, statistics, and depth profiles. Use direct solver for Stokes and iterative for temperature. Run to a specified end time with adaptive time stepping.

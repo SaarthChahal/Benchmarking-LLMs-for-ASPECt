@@ -1,0 +1,5 @@
+Generate an ASPECT model for continental extension in a 2D box geometry (200x100 km) with 20 km layering: upper crust (20 km), lower crust (20 km), and mantle (60 km). Use a visco-plastic material model with dislocation creep for dry olivine (mantle), wet quartzite (upper crust), and wet anorthite (lower crust). Include five compositional fields (plastic strain, crustal layers, mantle) advected via particles. 
+
+Set fixed temperatures at bottom (1613 K) and top (273 K) boundaries with insulating sides. Apply 0.25 cm/year outward velocity on left/right walls and vertical velocity at the base. Use adaptive mesh refinement (2.5-1.25 km spacing) focused on the upper 50 km and central 120 km region. 
+
+Implement a continental geotherm initial temperature model with heat production in crustal layers. Include plastic strain weakening (30° friction angle, 20 MPa cohesion) and a plastic damper (1e21 Pa·s). Output visualization (VTU, every 100 kyr) with material properties, heat flux, and strain rate. Use block AMG solver with Eisenstat-Walker tolerance control.

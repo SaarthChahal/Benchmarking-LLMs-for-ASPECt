@@ -1,0 +1,13 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same model:
+
+"Create a 3D lower crustal flow model around an obstacle in a box-shaped domain with dimensions 1200e3 x 600e3 x 15e3, using a Stokes solver with 3000 expensive steps and 0 cheap steps. The model should have a single compositional field and use a simple material model with a harmonic average of viscosities. The initial composition should be a function of x and y, with a constant value of 200e3. The boundary velocity should be prescribed as a function of x and y, with a constant value of 8*cm/year*(1-((z-b)/b)^2) at the left and right boundaries, and zero velocity at the top and bottom boundaries. The initial temperature should be a constant value of 0. The mesh should be refined globally by 3 levels and adaptively by 0 levels, with a refinement fraction of 0.9 and a coarsening fraction of 0. The solution should be postprocessed with visualization, velocity statistics, and pressure statistics, outputting material properties and strain rate at every time step."
+
+This prompt covers the following aspects of the original ASPECT.prm file:
+
+* Geometry and dimension
+* Formulation (Stokes solver)
+* Material model (simple with harmonic average)
+* Boundary conditions (prescribed velocity and zero velocity)
+* Initial conditions (composition and temperature)
+* Mesh refinement (global and adaptive)
+* Postprocessing (visualization, velocity statistics, and pressure statistics)

@@ -1,0 +1,42 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Generate a 3D spherical shell mantle convection model representing a global geodynamic simulation with the following key characteristics:
+
+Geometry:
+- 3D spherical shell domain
+- Inner radius: 3481 km
+- Outer radius: 6371 km
+
+Physics:
+- Global mantle convection simulation
+- Initial temperature based on S20RTS shear wave velocity model
+- Temperature perturbation scaled with density variations
+- Constant gravity field pointing radially inward
+
+Boundary Conditions:
+- Fixed temperature boundaries
+  - Bottom (inner): 2000 K
+  - Top (outer): 1000 K
+- Free-slip velocity boundaries at top and bottom
+- Zero net rotation constraint
+
+Material Properties:
+- Simple material model with constant parameters
+- Reference density: 3300 kg/m³
+- Reference viscosity: 1e21 Pa·s
+- Thermal expansion coefficient: 3e-5 1/K
+- Reference temperature: 1600 K
+
+Numerical Setup:
+- 2 global mesh refinement steps
+- No adaptive refinement
+- Linear solver tolerance: 1e-4
+
+Postprocessing:
+- Visualize geoid, dynamic topography, heat flux, material properties
+- Output velocity and heat flux statistics
+- VTU output format
+
+Simulation Control:
+- Instantaneous solution (end time = 0)
+- Use years as time unit

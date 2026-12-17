@@ -1,0 +1,7 @@
+The model simulates subduction initiation in a 2D domain, replicating the Matsumoto & Tomoda 1983 study. The geometry is not explicitly defined in the provided snippet but is likely a rectangular box based on typical subduction models. The material model used is "multicomponent," with densities specified for five materials: asthenosphere left and right, lithosphere left and right, and water. Viscosities are defined for each material, with a harmonic averaging scheme and zero thermal expansivities.
+
+The model includes four compositional fields, with initial compositions set using a function model. The function defines regions based on x and y coordinates, likely representing different lithospheric and asthenospheric regions.
+
+Postprocessing includes visualization and various statistics: velocity, composition, pressure, material, and global statistics. Visualization outputs material properties and strain rate, with density and viscosity as material properties. Graphical output is set to occur at every timestep without interpolation.
+
+Boundary and initial conditions, mesh refinement, and solver settings are not detailed in the snippet but are likely included in the referenced "subduction_initiation.prm.base" file. The output directory is specified as "output-subduction-initiation-comp."

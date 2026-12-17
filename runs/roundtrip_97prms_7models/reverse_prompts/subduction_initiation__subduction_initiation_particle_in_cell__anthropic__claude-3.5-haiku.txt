@@ -1,0 +1,23 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D subduction initiation model using a multicomponent material model with 5 compositional fields representing different lithospheric and asthenospheric regions. The model uses particle tracking for compositional initialization and includes detailed postprocessing for visualization and statistical analysis.
+
+Key model characteristics:
+- Dimension: 2D
+- Geometry: Likely a rectangular domain with a predefined lithospheric configuration
+- Material Model: Multicomponent with 6 different density and viscosity values
+- Compositional Fields:
+  - 5 fields: asth_left, asth_right, left_lith, right_lith, water
+  - All tracked using particle methods
+- Initial Composition: Function-based initialization with complex spatial distribution
+- Boundary Conditions: Not explicitly detailed in this excerpt
+- Postprocessing:
+  - Visualization of material properties and strain rate
+  - Particle tracking
+  - Multiple statistical postprocessors
+- Particles:
+  - 350,000 randomly distributed particles
+  - Tracking initial composition and velocity
+  - Cell average interpolation scheme
+
+The model appears to be a subduction initiation scenario with detailed material and compositional tracking, focusing on lithospheric and asthenospheric interactions.

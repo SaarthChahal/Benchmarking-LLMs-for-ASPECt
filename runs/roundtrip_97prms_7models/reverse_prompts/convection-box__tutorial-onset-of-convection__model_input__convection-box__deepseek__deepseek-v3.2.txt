@@ -1,0 +1,48 @@
+Generate a 2D convection model in a box geometry with the Boussinesq approximation.
+
+**Geometry:**  
+- Dimension = 2  
+- Geometry model: box  
+- Box extents: X = 1, Y = 1  
+
+**Formulation:**  
+- Boussinesq approximation  
+
+**Material model:**  
+- Model name: simple  
+- Reference density = 1  
+- Reference specific heat = 1  
+- Reference temperature = 0  
+- Thermal conductivity = 1  
+- Thermal expansion coefficient = 1  
+- Viscosity = 1  
+
+**Gravity model:**  
+- Model name: vertical  
+- Magnitude = 1e4  
+
+**Initial temperature:**  
+- Model name: function  
+- Coordinate variables: x, z  
+- Constants: p=0.01, L=1, pi=3.1415926536, k=1  
+- Expression: (1.0-z) - p*cos(k*pi*x/L)*sin(pi*z)  
+
+**Boundary conditions:**  
+- Temperature: fixed temperature on bottom and top boundaries; use model name "box" with bottom temperature = 1, left = 0, right = 0, top = 0.  
+- Velocity: tangential velocity allowed on all boundaries (left, right, bottom, top) with zero normal component.  
+
+**Mesh refinement:**  
+- Initial global refinement = 4  
+- No adaptive refinement  
+
+**Postprocessing and output:**  
+- Postprocessors: velocity statistics, temperature statistics, heat flux statistics, visualization  
+- Graphical output interval = 0.01  
+
+**Solver and run settings:**  
+- Temperature solver tolerance = 1e-10  
+- End time = 0.5  
+- Pressure normalization = surface  
+- Surface pressure = 0  
+- Use years instead of seconds = false  
+- Output directory = output-convection-box

@@ -1,0 +1,12 @@
+Here is a concise prompt that could be used to regenerate the same ASPECT model as the provided source .prm file:
+
+The model is a 2D kinematically-driven subduction setup with temperature-dependent density. It uses the multicomponent material model, with different reference densities for the mantle compositions to account for the different reference temperatures used in the benchmark. The thermal expansivity is set to 2.5e-5, allowing temperature to influence the density and Stokes equations. The model includes an asthenosphere layer, a thermal layer, and other mantle compositions. Boundary conditions are taken from the kinematically-driven subduction 2D case 2a, with the output directory set to 'output-Case2b'.
+
+The key features of this model are:
+- 2D geometry
+- Kinematically-driven subduction setup
+- Multicomponent material model with temperature-dependent density
+- Thermal expansivity of 2.5e-5
+- Layered mantle compositions with different reference densities
+- Boundary conditions from kinematically-driven subduction 2D case 2a
+- Output directory 'output-Case2b'

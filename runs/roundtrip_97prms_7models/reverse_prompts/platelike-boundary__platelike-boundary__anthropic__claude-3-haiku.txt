@@ -1,0 +1,15 @@
+Here is a concise prompt that could be used to regenerate the same ASPECT model:
+
+This model simulates convection in a 2D rectangular box domain with a size of 2x1. The bottom and top boundaries have fixed temperatures of 1 and 0, respectively, and the left, right, and bottom boundaries have free-slip velocity conditions. The top boundary has a prescribed velocity that models a spreading center moving left and right.
+
+The model uses:
+- Geometry: box
+- Boundary temperature: fixed values on top and bottom
+- Boundary velocity: prescribed function on top, free-slip on other sides
+- Gravity: vertical
+- Initial temperature: linear vertical gradient
+- Material model: simple with constant thermal conductivity, expansion, and viscosity
+
+The mesh is initially globally refined 5 times, with no adaptive refinement during the simulation. Postprocessing includes visualization output every 0.1 time units, as well as temperature and heat flux statistics.
+
+The key physics and setup of this model are focused on simulating thermal convection in a rectangular box with a prescribed time-varying velocity boundary condition on the top.

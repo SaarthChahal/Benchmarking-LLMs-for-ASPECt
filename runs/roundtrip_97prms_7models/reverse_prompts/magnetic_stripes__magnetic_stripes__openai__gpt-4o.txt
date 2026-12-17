@@ -1,0 +1,9 @@
+Create a 2D ASPECT model simulating a mid-ocean ridge to study the creation of magnetic lineations on the seafloor as the magnetic field changes orientation over time. Use a box geometry with dimensions 400 km wide and 100 km deep, with the origin at (-200 km, 0). The model should run for 83.5 million years, using years as the time unit, and output results to the directory "output-magnetic-stripes".
+
+Set up the boundary conditions with fixed temperatures at the top (293 K) and bottom (1600 K) boundaries. Allow inflow from the bottom and outflow on the left and right, while prescribing velocity along the top boundary to simulate a spreading center. Use a function-based velocity boundary model with expressions dependent on the x-coordinate to represent the spreading ridge dynamics.
+
+Implement a vertical gravity model with a magnitude of 10 m/s². Initialize the temperature as a constant 1600 K, representing a plate age of 0. Use a function-based initial composition model with a single compositional field initialized to 0.
+
+For the material model, use "magnetic stripes" with specific thermal and viscosity properties, and define a series of magnetic field reversal times. Ensure the model uses discontinuous composition discretization with stabilization parameters to limit the composition solution.
+
+Refine the mesh initially with 4 adaptive and 3 global refinements, and apply a minimum refinement function based on depth. Postprocess the results to include visualization, temperature statistics, and heat flux statistics, with graphical output every 100,000 years. Include material properties, heat flux map, and vertical heat flux in the visualization outputs.

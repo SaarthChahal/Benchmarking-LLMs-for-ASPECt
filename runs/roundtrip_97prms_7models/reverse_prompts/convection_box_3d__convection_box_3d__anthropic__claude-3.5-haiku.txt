@@ -1,0 +1,22 @@
+Here's a concise prompt to regenerate this 3D thermal convection box model:
+
+Generate an ASPECT parameter file for a 3D thermal convection problem in a cubic box domain with the following characteristics:
+
+- 3D geometry with 1x1x1 box dimensions
+- Linear temperature initial condition with small perturbation
+- Bottom heated (T=1), top and sides cooled (T=0)
+- Tangential velocity boundary conditions on all sides
+- Vertical gravity with magnitude 1e16
+- Simple material model with:
+  * Reference density = 1
+  * Thermal expansion coefficient = 1e-10
+  * Constant viscosity = 1
+- Initial global mesh refinement of 3
+- Adaptive refinement of 3 with refinement every 15 time steps
+- Simulation runs for 1.0 time units
+- Postprocessors include velocity, temperature, and heat flux statistics
+- Visualization output every 0.0001 time units
+- Checkpointing every 50 time steps
+- Temperature solver tolerance of 1e-10
+
+The model represents a classic thermal convection benchmark with heating from below and cooling from above in a cubic domain.

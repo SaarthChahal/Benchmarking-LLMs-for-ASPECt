@@ -1,0 +1,25 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D box geometry model with uniform initial conditions and a prescribed velocity boundary condition. The domain is a unit square box with a prescribed velocity field along the diagonal from the top-left to the bottom-right corners. The velocity is prescribed using an indicator function that is 1 within a narrow band along the diagonal and 0 elsewhere. The gravity model is set to a constant vertical field with zero magnitude. The material model is the simple ASPECT model. The mesh is refined globally 7 times initially. Postprocessing is set to generate visualization output.
+
+The key features of this model are:
+- 2D box geometry
+- Uniform initial temperature
+- Prescribed velocity boundary condition along diagonal
+- Constant vertical gravity field with zero magnitude
+- Simple material model
+- Global mesh refinement
+- Visualization postprocessing
+
+To regenerate this model, the ASPECT parameter file should include the following:
+
+- Set Dimension = 2
+- Configure the box geometry model
+- Set the initial temperature model to a function
+- Configure the boundary velocity model to prescribe velocities on the top boundary
+- Set the gravity model to a constant vertical field with zero magnitude
+- Select the simple material model
+- Set the initial global mesh refinement level to 7
+- Enable the visualization postprocessor
+
+The prescribed velocity field should be defined using an indicator function that is 1 within a narrow band along the diagonal from the top-left to the bottom-right corners, and 0 elsewhere. The velocity function itself should prescribe a velocity of 1 in the x-direction and -1 in the y-direction within this band.

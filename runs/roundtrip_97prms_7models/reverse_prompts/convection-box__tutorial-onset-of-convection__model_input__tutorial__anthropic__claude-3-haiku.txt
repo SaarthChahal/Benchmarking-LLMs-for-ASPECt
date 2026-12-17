@@ -1,0 +1,29 @@
+This ASPECT parameter file describes a 2D box geometry model with the following key features:
+
+Geometry:
+- 2D box geometry with extents of 4.2e6 m x 3e6 m
+
+Mesh:
+- Initial global refinement of 3 levels
+- No adaptive mesh refinement
+
+Material Model:
+- Simple material model with a viscosity of 5.099e23 Pa·s
+
+Initial Conditions:
+- Linear temperature profile from 273 K at the top to 3600 K at the bottom, with a small perturbation
+
+Boundary Conditions:
+- Tangential velocity boundary conditions on all sides
+- Fixed temperature boundary conditions of 273 K at the top and 3600 K at the bottom
+
+Gravity:
+- Vertical gravity with a magnitude of 9.81 m/s^2
+
+Postprocessing:
+- Velocity and temperature statistics
+- Heat flux statistics
+- Visualization output every 1e7 years
+- Particle tracking with data output every 1e7 years
+
+This setup models a simple 2D thermal convection problem in a box geometry, with a heated bottom and cooled top boundary condition. The model includes basic material properties, gravity, and postprocessing to analyze the resulting flow and temperature fields.

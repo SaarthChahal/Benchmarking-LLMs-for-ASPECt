@@ -1,0 +1,23 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 2. Use a geometry model named `box` with extents defined as `X extent = 1` and `Y extent = 1`.
+
+2. **Material Model**: Implement a material model named `visco plastic`. Within this subsection, specify the following parameters:
+   - `Prefactors for diffusion creep = 6.26e-23`
+   - `Activation energies for diffusion creep = 74829.6`
+
+3. **Boundary Conditions**: Define boundary conditions under the `Boundary temperature model` subsection. Use fixed temperature boundary indicators as `top` and `bottom`, and set the list of model names to `box`. Specify the temperatures:
+   - `Bottom temperature = 1600`
+   - `Top temperature = 273`
+
+4. **Initial Conditions**: Include an initial temperature model with a model name of `function`, and define the coordinate system as `spherical` with variable names `r, phi`.
+
+5. **Mesh Refinement**: Add a subsection for mesh refinement, detailing the refinement criteria and levels as necessary.
+
+6. **Postprocessing**: Include a subsection for postprocessing to specify any visualization or output requirements.
+
+7. **Output Settings**: Ensure to set the output frequency and format according to the desired specifications.
+
+8. **Solver Parameters**: Specify any notable solver parameters or termination criteria that are important for the simulation.
+
+Ensure that all sections are properly nested with `subsection <name>` and `end` syntax, and that each parameter line begins with `set `.

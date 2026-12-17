@@ -1,0 +1,29 @@
+set Output directory = output_uncoupled_two_phase_tian_parameterization_kinematic_slab
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance             = 1e-8
+    set Number of cheap Stokes solver steps = 1000
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 6
+  set Compositional field methods = darcy field, field, field, field, field, field
+end
+
+subsection Melt settings
+  set Include melt transport = false
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, composition statistics, velocity statistics
+
+  subsection Visualization
+    set List of output variables = material properties, melt fraction
+
+    subsection Material properties
+      set List of material properties = density, viscosity, thermal expansivity
+    end
+  end
+end

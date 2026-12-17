@@ -1,0 +1,13 @@
+Create a 2D box model of an oceanic plate moving away from a mid-ocean ridge, incorporating grain-size-dependent rheology with grain size evolution tracked on particles. The domain is 4000 km wide and 410 km deep. Use a nonlinear iterated Advection and Stokes solver with a high maximum iteration count and a geometric multigrid Stokes solver with increased GMRES restart length and cheap steps.
+
+Prescribe plate motion: the top boundary has a horizontal velocity of 5 cm/yr, the left boundary (ridge axis) is tangential/free-slip, the bottom boundary has zero horizontal flow, and the right boundary has a horizontally prescribed velocity that transitions from plate speed at the top to zero at the base. Apply a lithostatic traction in the vertical direction on the bottom and right boundaries to allow free in/outflow.
+
+Set initial temperature to an adiabatic profile with a cold surface boundary layer whose age increases linearly from the ridge, plus a small Gaussian thermal perturbation near the ridge axis. Fix temperatures at the top, bottom, and right boundaries using the initial temperature model.
+
+Define a single compositional field named "grain_size" advected with particles, mapped to the particle property "grain_size". Initialize grain size to 5 mm with a reduction near the ridge.
+
+Use the "grain size" material model with diffusion and dislocation creep parameters typical for the upper mantle, including activation energies and volumes, grain-size exponent, and work fraction for grain-size reduction. Limit viscosity between 1e16 and 1e23 Pa·s.
+
+Apply vertical gravity of 10 m/s². Use adaptive mesh refinement based on negative nonadiabatic temperature threshold to resolve the cold lithosphere. Include shear heating and adiabatic heating.
+
+Enable discontinuous composition discretization. Output visualization fields including material properties, nonadiabatic temperature and pressure, strain rate, and melt fraction every 1 Myr, along with particle data. Write checkpoints every 600 seconds. Use particles with linear least squares interpolation, load balancing, and a random uniform initial distribution of 500,000 particles.

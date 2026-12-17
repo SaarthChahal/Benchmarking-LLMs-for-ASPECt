@@ -1,0 +1,15 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D heat flow model with radiogenic heating and shear heating, focusing on thermal structure with variable heat production between crustal and mantle domains. Use a composition-reaction material model with constant thermal conductivity and thermal expansion. Include a function-based heating model that varies heat production with depth, specifically:
+- Crustal heat production of 2e-8 W/m³ above 93 km depth
+- Mantle heat production of 7.38e-12 W/m³ below 93 km depth
+- Viscosity of 3e21 Pa·s to enable shear heating
+- Thermal conductivity of 4.7 W/m·K
+
+Configure visualization postprocessing to output:
+- Material properties (density, viscosity)
+- Heat flux map
+- Vertical heat flux
+- Heating terms
+
+Ensure the model captures depth-dependent heat production and includes both radiogenic and shear heating mechanisms.

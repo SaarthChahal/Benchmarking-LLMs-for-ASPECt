@@ -1,0 +1,33 @@
+This ASPECT parameter file models a 2D subduction zone setup based on the van Keken et al. (2008) benchmark. The key features of this model are:
+
+Geometry and Domain:
+- 2D domain with a depth of 600 km and a width of 660 km
+- Uses a specialized "vanKeken box" geometry model
+
+Boundary Conditions:
+- Prescribed velocity boundary conditions:
+  - Left boundary: 5 cm/yr subduction velocity
+  - Top boundary: 0 velocity (overriding plate)
+- Fixed temperature boundary conditions:
+  - Left, top, and right boundaries
+
+Material Model:
+- Uses the "simpler" material model with a constant viscosity of 1e20 Pa·s
+- Density, thermal expansion, thermal conductivity, and heat capacity are specified
+
+Initial Conditions:
+- Initial temperature follows a half-space cooling model:
+  - Colder slab temperature at the left boundary
+  - Warmer overriding plate temperature
+
+Numerical Settings:
+- Uses a Q2-Q1 discretization for the Stokes problem
+- Performs 5 levels of initial global mesh refinement
+- Checkpoints the solution every 200 time steps
+- Disables gravity
+
+Postprocessing:
+- Outputs visualization data including material properties, strain rate, stress, heat flux, and depth
+- Computes temperature and velocity statistics
+
+This setup aims to replicate the corner flow style subduction benchmark described in the van Keken et al. (2008) paper using ASPECT's capabilities for prescribed velocity boundary conditions, custom mesh generation, and specialized material models.

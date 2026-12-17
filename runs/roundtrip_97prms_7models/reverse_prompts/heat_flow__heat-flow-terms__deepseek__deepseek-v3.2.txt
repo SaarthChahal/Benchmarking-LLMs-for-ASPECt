@@ -1,0 +1,19 @@
+Generate a 2D box convection model with radiogenic heat production and shear heating, focusing on visualizing heat flow terms.
+
+**Geometry:** Use a 2D box geometry with extents of 100 km in x and 100 km in y.
+
+**Formulation:** Standard incompressible Stokes with thermal convection. Include compositional fields with a reaction model.
+
+**Material Model:** Use the "composition reaction" material model. Set thermal conductivity to 4.7 W/(m·K), thermal expansion coefficient to 1e-4 1/K, and viscosity to 3e21 Pa·s.
+
+**Heating Model:** Include two heating models: "function" for radiogenic heat production and "shear heating". For the function model, define a piecewise expression in coordinates (x, y, t): if y > 93,000 m, use a crustal heat production rate (Hcrust = 2e-8 W/m³), otherwise use a mantle rate (Hmantle = 7.38e-12 W/m³).
+
+**Boundary Conditions:** Apply fixed temperature conditions on the top and bottom boundaries. Use a constant temperature model with bottom temperature = 1600 K and top temperature = 273 K. Set tangential velocity boundary conditions on all sides (top, bottom, left, right) to free-slip.
+
+**Initial Conditions:** Use a linear temperature gradient from bottom to top.
+
+**Mesh Refinement:** Use global refinement with 4 initial global refinement steps and adaptive refinement based on temperature gradient with 5 maximum refinement levels.
+
+**Postprocessing and Output:** Enable visualization postprocessor. Output variables must include: material properties (density, viscosity), heat flux map, vertical heat flux, and heating terms. Set the output directory to "output-heat-flow-terms".
+
+**Solver and Termination:** Use default direct Stokes solver. Set end time to 1e6 years.

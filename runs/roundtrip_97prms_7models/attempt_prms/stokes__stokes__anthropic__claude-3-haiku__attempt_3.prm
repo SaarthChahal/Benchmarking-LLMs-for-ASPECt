@@ -1,0 +1,69 @@
+Here is the repaired ASPECT parameter file:
+
+set Dimension = 3
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 2890000
+    set Y extent = 2890000 
+    set Z extent = 2890000
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, front, back, bottom, top
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference density = 3300
+    set Viscosity = 1e22
+    set Density differential for compositional field 1 = 100
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function expression = 0
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 1
+end
+
+subsection Initial composition model
+  set Model name = function
+  subsection Function
+    set Variable names = x,y,z
+    set Function constants = r=200000, p=1445000
+    set Function expression = if(sqrt((x-p)*(x-p)+(y-p)*(y-p)+(z-p)*(z-p)) > r, 0, 1)
+  end
+end
+
+subsection Mesh refinement
+  set Initial adaptive refinement = 4
+  set Initial global refinement = 4
+  set Refinement fraction = 0.2
+  set Strategy = velocity
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics
+  subsection Visualization
+    set List of output variables = material properties
+    subsection Material properties
+      set List of material properties = density, viscosity
+    end
+  end
+end

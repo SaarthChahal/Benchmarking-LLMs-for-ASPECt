@@ -1,0 +1,7 @@
+Create a 3D geodynamic model using ASPECT with a box geometry. The domain dimensions are 210 km x 210 km x 30 km, divided into 7 x 7 x 1 repetitions. The simulation runs for 5 million years with a nonlinear solver scheme of single Advection, iterated Stokes, and a CFL number of 0.5. The mesh refinement strategy is based on strain rate, with initial adaptive and global refinement levels set to 2. The model includes a free surface on the top boundary and additional tangential mesh velocity boundary indicators on the left and right.
+
+Boundary conditions include tangential velocity on the front, back, and bottom, and prescribed velocity on the left and right using a function. The initial composition is defined by a function with three compositional fields: noninitial_plastic_strain, plastic_strain, and lower_crust. The temperature is initially isothermal at 293 K, with fixed temperature boundaries on the bottom, top, left, and right.
+
+The gravity model is vertical with a magnitude of 9.81 m/s². The material model is visco plastic, featuring diffusion creep with specific prefactors and activation energies. The model incorporates strain weakening mechanisms for plasticity, reducing friction and cohesion by a factor of 4 between plastic strain values of 0.25 and 1.25.
+
+Postprocessing includes basic statistics, composition statistics, velocity statistics, visualization, and topography. Visualization outputs material properties, strain rate, and named additional outputs every 10,000 years.

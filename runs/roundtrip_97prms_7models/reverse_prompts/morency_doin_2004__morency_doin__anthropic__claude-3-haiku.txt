@@ -1,0 +1,30 @@
+This ASPECT parameter file describes a 2D box geometry model with the following key features:
+
+Geometry:
+- 2D box domain with dimensions of 3000 km x 750 km
+- 4 repetitions in the x-direction
+
+Compositional Fields:
+- 2 compositional fields representing upper and lower crust
+
+Initial Conditions:
+- Temperature field defined by a piecewise function, with a mantle temperature of 1350°C
+- Compositional fields defined by a function that sets the upper crust and lower crust regions
+
+Material Model:
+- Uses the Morency and Doin material model, with specified parameters for densities, activation energies, thermal expansivity, etc.
+
+Boundary Conditions:
+- Tangential velocity boundary conditions on all sides
+- Fixed temperature boundary conditions on top and bottom
+
+Numerical:
+- Initial global refinement of 5, with 3 levels of initial adaptive refinement
+- Minimum refinement function based on depth
+- Stokes solver uses block AMG
+- Terminates at end step 0
+
+Postprocessing:
+- Depth average postprocessor with 500 zones and Gnuplot output format
+
+This model appears to be a continental extension or lithosphere deformation problem, with a focus on the crustal structure and thermal state. The Morency and Doin material model is used to capture the rheological behavior of the crust and mantle.

@@ -1,0 +1,20 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 3D ASPECT simulation of crystal preferred orientation (CPO) during simple shear, using a single-cell box geometry with complex particle tracking and anisotropic viscosity. The model should:
+
+- Use a 1x1x1 box geometry
+- Set dimension to 3
+- Implement a custom CPO-induced anisotropic viscosity material model
+- Include 14 compositional fields with particle-based tracking
+- Apply simple shear boundary conditions with velocity proportional to z-coordinate
+- Set uniform initial temperature of 1600K across all boundaries
+- Use 1000 grains per particle with initially random orientations
+- Configure particle tracking with D-Rex 2004 CPO evolution algorithm
+- Include visualization and CPO postprocessors
+- Disable gravity
+- Use prescribed velocity boundary conditions on all sides
+- Set simulation end time to 0.1 time units
+- Use a single Advection, single Stokes nonlinear solver scheme
+- Output particle and visualization data at 0.1 time intervals
+
+The model focuses on demonstrating how grain orientations evolve under simple shear conditions, with emphasis on tracking crystal preferred orientation development.

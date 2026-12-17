@@ -1,0 +1,23 @@
+Generate an ASPECT parameter file for a 3D model of a mid-ocean ridge with a transform fault, based on the setup of Behn et al., 2007, specifically case 1 with constant viscosity. The model runs for 10 million years and uses a Geodynamic World Builder input file located at `$ASPECT_SOURCE_DIR/contrib/world_builder/cookbooks/3d_cartesian_transform_fault/3d_cartesian_transform_fault.wb`. 
+
+Set the end time to 1e7 and the output directory to `transform-fault-behn-2007`. The average pressure at the surface is normalized to zero, with an adiabatic surface temperature of 1573.15 K. Use the iterated Advection and Stokes nonlinear solver scheme with a tolerance of 1e-5 and a maximum of 50 iterations. 
+
+In the solver parameters subsection, configure the Stokes solver with GMRES restart length of 200 and 5000 cheap Stokes solver steps using block GMG.
+
+Define the geometry model as a box with dimensions 250 km x 100 km x 100 km, with 5 X repetitions, 2 Y repetitions, and 2 Z repetitions.
+
+Set the boundary velocity model with tangential velocity boundary indicators as `front` and `back`, and prescribe the velocity at the top using a function that defines a spreading rate of 0.03. The function expression should account for the transform fault's geometry.
+
+For the boundary traction model, set prescribed traction boundary indicators for the right, left, and bottom boundaries to the initial lithostatic pressure, with a representative point at 175 km from the ridge.
+
+The initial temperature model should use the world builder. Set fixed temperature boundary indicators at the top and bottom with temperatures of 273.15 K and 1573.15 K, respectively.
+
+In the material model, use a visco plastic model with material averaging set to project to Q1 only viscosity. Set reference temperature to 1573.15 K, with minimum viscosity of 1e18 Pa s and maximum viscosity of 1e23 Pa s. Define thermal conductivities as 3.5 and set the viscous flow law to diffusion.
+
+The gravity model should be vertical with a magnitude of 10. 
+
+For mesh refinement, set the initial global refinement to 4, with a minimum refinement level of 4 and a strategy of minimum refinement function. Define a minimum refinement function based on the coordinates to increase resolution near the transform fault.
+
+There are no heating terms in this model. 
+
+In the postprocessing section, include visualization, velocity statistics, and mass flux statistics. For visualization, output variables should include material properties, nonadiabatic temperature, strain rate, and melt fraction, with output format set to vtu and time between graphical outputs to 1e5.

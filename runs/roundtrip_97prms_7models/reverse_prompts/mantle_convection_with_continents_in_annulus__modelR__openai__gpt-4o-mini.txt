@@ -1,0 +1,31 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 2D spherical shell with an inner radius of 3,480,000 meters and an outer radius of 6,370,000 meters.
+
+2. **Formulation**: Use isentropic compression.
+
+3. **Material Model**: Implement a compositing model with a visco plastic subsection. Set reference temperature to 1600 K, minimum viscosity to 1e20 Pa·s, maximum viscosity to 6e24 Pa·s, and include various parameters for dislocation and diffusion creep, as well as phase transitions.
+
+4. **Compositional Fields**: Include two fields named "1_mantle" and "3_continent", both using particle methods.
+
+5. **Boundary Conditions**: 
+   - **Velocity Model**: Set tangential velocity boundary indicators to "inner" and "outer".
+   - **Temperature Model**: Set fixed temperature boundary indicators to "outer" and "inner", with outer temperature at 300 K and inner temperature at 3700 K.
+
+6. **Initial Conditions**: Use a world builder model for both initial composition and initial temperature.
+
+7. **Gravity Model**: Use a radial constant model with a magnitude of 9.81 m/s².
+
+8. **Heating Model**: Include latent heat, adiabatic heating, and constant heating with a radiogenic heating rate of 5.44e-12 W/m³.
+
+9. **Mesh Refinement**: Set initial global refinement to 3, initial adaptive refinement to 4, and use a minimum refinement function based on spherical coordinates.
+
+10. **Solver Parameters**: Use a block GMG Stokes solver with specific tolerances and steps.
+
+11. **Postprocessing**: Include various postprocessors such as velocity statistics, temperature statistics, and visualization, with specific output formats and intervals.
+
+12. **Output Settings**: Set the output directory to "output-mantle-convection-annulus" and configure the timing output frequency to 10.
+
+13. **End Time**: Set the simulation end time to 1e9 years and use a CFL number of 0.7.
+
+Ensure that all parameters follow the ASPECT syntax rules, using `set` for assignments and appropriate subsections for organization.

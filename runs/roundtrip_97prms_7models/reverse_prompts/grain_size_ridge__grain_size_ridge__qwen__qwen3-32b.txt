@@ -1,0 +1,15 @@
+A 2D box model of an oceanic plate moving away from a mid-ocean ridge, using grain-size-dependent rheology with particle-based evolution. Key features:
+
+**Geometry**: 4000 km wide × 410 km deep box with 10×1 mesh repetitions.  
+**Material Model**: Grain size-dependent viscosity with diffusion/dislocation creep (activation energies 3.75e5/5.3e5 J/mol), grain growth (activation energy 4e5 J/mol), and viscosity bounds (1e16–1e23 Pa·s).  
+**Boundary Conditions**:  
+- Velocity: Left boundary closed (tangential), top/bottom/right with prescribed functions (5 cm/yr plate velocity, lithostatic traction).  
+- Temperature: Fixed at top/bottom/right using initial conditions (293–1623 K).  
+**Initial Conditions**:  
+- Temperature: Adiabatic profile + cold boundary layer (age function 0.01 + x/0.05) + ridge perturbation (ΔT=300 K).  
+- Composition: Grain size (5 mm) with ridge-axis reduction (ΔC=-29e-4) via exponential function.  
+**Mesh Refinement**: Adaptive refinement (every 5 steps) for nonadiabatic temperature < -25 K, min level 5.  
+**Physics**: Shear + adiabatic heating, discontinuous composition discretization.  
+**Output**: Visualization (VTU) every 1e6 years, particles every 1e6 years, restarts every 10 minutes.  
+**Solver**: Iterated nonlinear Stokes (GMRES, 200 restart, 5000 cheap steps), CFL=1, max 50 nonlinear iterations.  
+**Particles**: 500k particles (40–640 per cell), RK2 integration, linear least squares interpolation.

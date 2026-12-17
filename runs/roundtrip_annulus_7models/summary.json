@@ -1,0 +1,72 @@
+[
+  {
+    "source_file": "../../source_prm_dataset/files/2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "anthropic/claude-3-haiku",
+    "reverse_prompt_file": "reverse_prompts/2d_annulus_visualization__2d_annulus_example__anthropic__claude-3-haiku.txt",
+    "regenerated_prm_file": "regenerated_prms/2d_annulus_visualization__2d_annulus_example__anthropic__claude-3-haiku.prm",
+    "validation_log_file": "validation_logs/2d_annulus_visualization__2d_annulus_example__anthropic__claude-3-haiku.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": 1
+  },
+  {
+    "source_file": "../../source_prm_dataset/files/2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "anthropic/claude-3.5-haiku",
+    "reverse_prompt_file": "reverse_prompts/2d_annulus_visualization__2d_annulus_example__anthropic__claude-3.5-haiku.txt",
+    "regenerated_prm_file": "regenerated_prms/2d_annulus_visualization__2d_annulus_example__anthropic__claude-3.5-haiku.prm",
+    "validation_log_file": "validation_logs/2d_annulus_visualization__2d_annulus_example__anthropic__claude-3.5-haiku.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": 1
+  },
+  {
+    "source_file": "../../source_prm_dataset/files/2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "openai/gpt-4o",
+    "reverse_prompt_file": "reverse_prompts/2d_annulus_visualization__2d_annulus_example__openai__gpt-4o.txt",
+    "regenerated_prm_file": "regenerated_prms/2d_annulus_visualization__2d_annulus_example__openai__gpt-4o.prm",
+    "validation_log_file": "validation_logs/2d_annulus_visualization__2d_annulus_example__openai__gpt-4o.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": null
+  },
+  {
+    "source_file": "../../source_prm_dataset/files/2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "openai/gpt-4o-mini",
+    "reverse_prompt_file": "reverse_prompts/2d_annulus_visualization__2d_annulus_example__openai__gpt-4o-mini.txt",
+    "regenerated_prm_file": "regenerated_prms/2d_annulus_visualization__2d_annulus_example__openai__gpt-4o-mini.prm",
+    "validation_log_file": "validation_logs/2d_annulus_visualization__2d_annulus_example__openai__gpt-4o-mini.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": null
+  },
+  {
+    "source_file": "../../source_prm_dataset/files/2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "meta-llama/llama-3.1-8b-instruct",
+    "reverse_prompt_file": "reverse_prompts/2d_annulus_visualization__2d_annulus_example__meta-llama__llama-3.1-8b-instruct.txt",
+    "regenerated_prm_file": "regenerated_prms/2d_annulus_visualization__2d_annulus_example__meta-llama__llama-3.1-8b-instruct.prm",
+    "validation_log_file": "validation_logs/2d_annulus_visualization__2d_annulus_example__meta-llama__llama-3.1-8b-instruct.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": null
+  },
+  {
+    "source_file": "../../source_prm_dataset/files/2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "deepseek/deepseek-v3.2",
+    "reverse_prompt_file": "reverse_prompts/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.txt",
+    "regenerated_prm_file": "regenerated_prms/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.prm",
+    "validation_log_file": "validation_logs/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": null
+  },
+  {
+    "source_file": "../../source_prm_dataset/files/2d_annulus_visualization__2d_annulus_example.prm",
+    "model": "qwen/qwen3-32b",
+    "reverse_prompt_file": "reverse_prompts/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.txt",
+    "regenerated_prm_file": "regenerated_prms/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.prm",
+    "validation_log_file": "validation_logs/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.json",
+    "attempts_used": 4,
+    "parse_valid": false,
+    "last_validation_returncode": null
+  }
+]

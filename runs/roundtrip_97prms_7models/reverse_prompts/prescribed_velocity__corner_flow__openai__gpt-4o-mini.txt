@@ -1,0 +1,9 @@
+Generate an ASPECT parameter file for a 2D box model with uniform properties. The model should have an end time of 0 and utilize a shared library for prescribed velocities. Prescribed velocities should be enabled. 
+
+In the geometry section, specify the model name as "box". For the initial temperature model, use a function model. In the boundary velocity model, set the zero velocity boundary indicators to "top". 
+
+For the gravity model, select "vertical" and set the magnitude to 0. In the material model section, use the "simple" model. 
+
+Set the initial global mesh refinement to 7 and the initial adaptive refinement to 0. In the postprocessing section, include a visualization postprocessor. 
+
+In the prescribed velocities subsection, define an indicator function with variable names "x, y, t" that prescribes velocities based on the conditions provided. Also, define a velocity function with variable names "x, y, t" that returns the prescribed velocities.

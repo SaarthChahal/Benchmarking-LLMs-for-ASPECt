@@ -1,0 +1,57 @@
+Here is the repaired ASPECT parameter file based on the provided context:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 300000
+    set Y extent = 180000
+  end
+end
+
+subsection Material model
+  set Model name = multicomponent
+  subsection Multicomponent
+    set Densities = 3200, 3200, 3300, 3300, 1030
+    set Viscosities = 1e21, 1e21, 1e22, 1e22, 1e18
+    set Viscosity averaging scheme = harmonic
+    set Thermal expansivities = 0
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 4
+end
+
+subsection Initial composition model
+  set Model name = function
+  subsection Function
+    set Variable names = x,y
+    set Function constants = L0=300000, H=180000
+    set Function expression = if((x>=L0 && y<H-18000),1,0) ; \
+                              if((x<=L0 && y>H-60000 && y<=H-10000),1,0) ; \
+                              if((x>=L0 && y>=H-18000 && y<=H-8000),1,0) ; \
+                              if((x<=L0 && y>H-10000) || (x>=L0 && y>H-8000),1,0)
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top, left, right
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics, composition statistics, pressure statistics, material statistics, global statistics
+  subsection Visualization
+    set List of output variables = material properties, strain rate
+    set Time between graphical output = 0
+    set Interpolate output = false
+    subsection Material properties
+      set List of material properties = density, viscosity
+    end
+  end
+end
+
+subsection Termination criteria
+  set Termination time = 1.0
+end

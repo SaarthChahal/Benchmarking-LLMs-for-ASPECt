@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-13T22:17:41+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"burnman__burnman__meta-llama__llama-3.1-8b-instruct.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n\n   Setting up GPlates boundary velocity plugin.\n\n   Input point 1 spherical coordinates: 1.571 4.870\n   Input point 1 normalized cartesian coordinates: 0.157 -0.988 -0.000\n   Input point 1 rotated model coordinates: 0.000 1.000 0.000\n   Input point 2 spherical coordinates: 1.571 5.240\n   Input point 2 normalized cartesian coordinates: 0.503 -0.864 -0.000\n   Input point 2 rotated model coordinates: -0.362 0.932 -0.000\n\n   Model will be rotated by -170.97 degrees around axis -0.00 0.00 -1.00\n   The ParaView rotation angles are: -0.00 -0.00 -170.97\n   The inverse ParaView rotation angles are: -0.00 -0.00 170.97\n\n   Loading GPlates data boundary file /home/dealii/aspect/data/boundary-velocity/gplates/current_day.gpml.\n\n\n   Loading new gplates velocity file did not succeed.\n   Assuming constant boundary conditions for rest of model run.\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&cbfheatflux=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 12,288 (on 6 levels)\nNumber of degrees of freedom: 162,432 (99,840+12,672+49,920)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\burnman__burnman__meta-llama__llama-3.1-8b-instruct__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\burnman__burnman__meta-llama__llama-3.1-8b-instruct.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-13T22:21:03+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"burnman__burnman__meta-llama__llama-3.1-8b-instruct.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n\n   Setting up GPlates boundary velocity plugin.\n\n   Input point 1 spherical coordinates: 1.571 4.870\n   Input point 1 normalized cartesian coordinates: 0.157 -0.988 -0.000\n   Input point 1 rotated model coordinates: 0.000 1.000 0.000\n   Input point 2 spherical coordinates: 1.571 5.240\n   Input point 2 normalized cartesian coordinates: 0.503 -0.864 -0.000\n   Input point 2 rotated model coordinates: -0.362 0.932 -0.000\n\n   Model will be rotated by -170.97 degrees around axis -0.00 0.00 -1.00\n   The ParaView rotation angles are: -0.00 -0.00 -170.97\n   The inverse ParaView rotation angles are: -0.00 -0.00 170.97\n\n   Loading GPlates data boundary file /home/dealii/aspect/data/boundary-velocity/gplates/current_day.gpml.\n\n\n   Loading new gplates velocity file did not succeed.\n   Assuming constant boundary conditions for rest of model run.\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&cbfheatflux=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 12,288 (on 6 levels)\nNumber of degrees of freedom: 162,432 (99,840+12,672+49,920)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\burnman__burnman__meta-llama__llama-3.1-8b-instruct__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\burnman__burnman__meta-llama__llama-3.1-8b-instruct.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-13T22:24:26+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"burnman__burnman__meta-llama__llama-3.1-8b-instruct.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n\n   Setting up GPlates boundary velocity plugin.\n\n   Input point 1 spherical coordinates: 1.571 4.870\n   Input point 1 normalized cartesian coordinates: 0.157 -0.988 -0.000\n   Input point 1 rotated model coordinates: 0.000 1.000 0.000\n   Input point 2 spherical coordinates: 1.571 5.240\n   Input point 2 normalized cartesian coordinates: 0.503 -0.864 -0.000\n   Input point 2 rotated model coordinates: -0.362 0.932 -0.000\n\n   Model will be rotated by -170.97 degrees around axis -0.00 0.00 -1.00\n   The ParaView rotation angles are: -0.00 -0.00 -170.97\n   The inverse ParaView rotation angles are: -0.00 -0.00 170.97\n\n   Loading GPlates data boundary file /home/dealii/aspect/data/boundary-velocity/gplates/current_day.gpml.\n\n\n   Loading new gplates velocity file did not succeed.\n   Assuming constant boundary conditions for rest of model run.\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&cbfheatflux=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 12,288 (on 6 levels)\nNumber of degrees of freedom: 162,432 (99,840+12,672+49,920)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\burnman__burnman__meta-llama__llama-3.1-8b-instruct__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\burnman__burnman__meta-llama__llama-3.1-8b-instruct.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-13T22:27:33+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"burnman__burnman__meta-llama__llama-3.1-8b-instruct.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n\n   Setting up GPlates boundary velocity plugin.\n\n   Input point 1 spherical coordinates: 1.571 4.870\n   Input point 1 normalized cartesian coordinates: 0.157 -0.988 -0.000\n   Input point 1 rotated model coordinates: 0.000 1.000 0.000\n   Input point 2 spherical coordinates: 1.571 5.240\n   Input point 2 normalized cartesian coordinates: 0.503 -0.864 -0.000\n   Input point 2 rotated model coordinates: -0.362 0.932 -0.000\n\n   Model will be rotated by -170.97 degrees around axis -0.00 0.00 -1.00\n   The ParaView rotation angles are: -0.00 -0.00 -170.97\n   The inverse ParaView rotation angles are: -0.00 -0.00 170.97\n\n   Loading GPlates data boundary file /home/dealii/aspect/data/boundary-velocity/gplates/current_day.gpml.\n\n\n   Loading new gplates velocity file did not succeed.\n   Assuming constant boundary conditions for rest of model run.\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&cbfheatflux=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 12,288 (on 6 levels)\nNumber of degrees of freedom: 162,432 (99,840+12,672+49,920)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\burnman__burnman__meta-llama__llama-3.1-8b-instruct__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\burnman__burnman__meta-llama__llama-3.1-8b-instruct.prm"
+  }
+]

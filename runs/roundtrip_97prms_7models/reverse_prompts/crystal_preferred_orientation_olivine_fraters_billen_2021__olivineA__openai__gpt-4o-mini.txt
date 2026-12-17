@@ -1,0 +1,23 @@
+Generate an ASPECT parameter file for a 3D model of CPO development in a unit cube under simple shear. The model should have a CFL number of 0.01, an output frequency of 1000, and an end time of 3e5 years. The pressure normalization should be set to surface with a surface pressure of 0. Use a nonlinear solver scheme of single Advection, no Stokes. The output directory should be named "out_drex_olivineA".
+
+Include a subsection for compositional fields with one field named "water" using static methods. Set the initial composition model to a function with variable names x, y, z and a function expression of 0. 
+
+For the gravity model, use a vertical model with a magnitude of 0. The geometry model should be a box with extents of 1 in all dimensions and an origin of -0.5 in all coordinates. 
+
+Set the initial temperature model to a function with a function expression of 1. For the boundary temperature model, use fixed temperature indicators for all sides of the box, setting all temperatures to 1. 
+
+The boundary velocity model should be defined by a function with variable names x, y, z, t and a function expression of z/1e5;0;0. 
+
+Include a prescribed Stokes solution as a function with the same variable names and function expression as the boundary velocity model. 
+
+For the material model, use a simple model with reference density, specific heat, temperature, thermal conductivity, and viscosity all set to 1, and a thermal expansion coefficient of 1e-10. 
+
+Set the mesh refinement with an initial global refinement of 1, no adaptive refinement, and a time step of 10000 between mesh refinements. 
+
+In the postprocessing section, include velocity statistics, visualization, particles, and crystal preferred orientation. For visualization, set the time between graphical output to 1e5 and output variables to stress, material properties, and strain rate, with material properties including viscosity. 
+
+For crystal preferred orientation, set the time between data output to 1e5, enable background writing, and specify the data output format. 
+
+In the particles section, include properties such as integrated strain and crystal preferred orientation, and set the particle generator to an ASCII file with the specified data directory and file name. 
+
+Finally, include settings for the crystal preferred orientation, including random number seed, number of grains per particle, and various parameters related to the D-Rex 2004 algorithm.

@@ -1,0 +1,19 @@
+Generate an ASPECT parameter file with the following specifications:
+
+- **Geometry**: The model is a 2D cylindrical annulus represented as a spherical shell. Set the outer radius to 6371000 and the inner radius to 3481000.
+  
+- **Formulation**: Use the Boussinesq approximation.
+
+- **Initial Conditions**: The initial temperature model is defined as a function with a spherical coordinate system. The function expression is 1600 + 10*sin(10*phi).
+
+- **Boundary Conditions**: For the boundary temperature model, set fixed temperature boundary indicators to bottom and top, with the inner temperature at 2000 and outer temperature at 0. The boundary velocity model uses tangential velocity boundary indicators for the bottom and top.
+
+- **Material Model**: Use a simple material model with a reference density of 4000, reference specific heat of 1250, reference temperature of 0, thermal conductivity of 4.0, thermal expansion coefficient of 3e-5, and viscosity of 1e23.
+
+- **Gravity Model**: Implement a radial constant gravity model with a magnitude of 10.0.
+
+- **Mesh Refinement**: Set the initial global refinement to 4, initial adaptive refinement to 0, and time steps between mesh refinement to 0.
+
+- **Postprocessing**: Include postprocessors for velocity statistics and visualization, with time steps between graphical output set to 5.
+
+- **Output Settings**: Set the output directory to "output", use years instead of seconds, and set pressure normalization to surface with a surface pressure of 0. Use conduction timestep and set the termination criteria to end step with an end step of 100.

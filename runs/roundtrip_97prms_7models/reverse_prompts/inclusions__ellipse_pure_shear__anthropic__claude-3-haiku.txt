@@ -1,0 +1,16 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D model with an ellipse geometry. The domain has prescribed velocity boundary conditions on the left, right, bottom, and top boundaries. The velocity function is a pure shear flow, with a velocity magnitude of 0.5 in the x-direction and -0.5 in the y-direction on the left and right sides, and -0.5 in the x-direction and 0.5 in the y-direction on the bottom and top sides. The output directory for the model is set to "output-ellipse-pure-shear".
+
+The key aspects of this model are:
+- 2D geometry with an ellipse shape
+- Prescribed velocity boundary conditions using a custom function
+- Pure shear flow with a velocity magnitude of 0.5
+- Output directory set to "output-ellipse-pure-shear"
+
+To regenerate this model, the model would need to:
+- Set the dimension to 2
+- Configure the geometry model to use an ellipse
+- Set the boundary velocity model to use prescribed velocities on the left, right, bottom, and top boundaries
+- Define the velocity function as a pure shear flow with the specified magnitudes
+- Set the output directory to "output-ellipse-pure-shear"

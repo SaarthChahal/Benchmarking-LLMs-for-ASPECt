@@ -1,0 +1,21 @@
+Here's a concise prompt to regenerate the ASPECT model:
+
+Create a 2D box model with a single compositional field, focusing on a simple material model with composition-dependent density and viscosity. The model uses a box geometry of 1x1 units, with an initial composition defined by an elliptical region. Key features include:
+
+- 2D domain with box geometry (1x1 units)
+- Simple material model with:
+  - Reference density of 1
+  - Uniform viscosity of 1
+  - Density differential for compositional field
+  - Composition viscosity prefactor
+- Zero gravity
+- Initial temperature of 0
+- Initial composition as an elliptical region defined by a trigonometric function
+- Mesh refinement strategy using velocity and composition
+- Adaptive refinement (3 levels) and global refinement (7 levels)
+- Postprocessing with visualization and velocity statistics
+- Output variables including material properties and strain rate
+- Locally conservative discretization
+- No time evolution (end time set to 0)
+
+The model demonstrates a compositional field initialization using a rotated elliptical region, with refined mesh focusing on velocity and composition variations.

@@ -1,0 +1,97 @@
+Here's the repaired ASPECT parameter file:
+
+set Dimension = 2
+set CFL number = 0.5
+set Start time = 0
+set End time = 30
+set Adiabatic surface temperature = 0
+set Surface pressure = 0
+set Use years instead of seconds = false
+set Output directory = output-AV-Rayleigh-Taylor-noAV
+set Additional shared libraries = ./libanisotropic_viscosity.so
+
+subsection Gravity model
+  set Model name = vertical
+
+  subsection Vertical
+    set Magnitude = 10.0
+  end
+end
+
+subsection Geometry model
+  set Model name = box
+
+  subsection Box
+    set X extent = 2
+    set Y extent = 1
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+
+  subsection Function
+    set Function expression = 0
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 3
+  set Names of fields = gamma, ni, nj
+end
+
+subsection Material model
+  set Model name = AV material
+
+  subsection AV
+    set Normal viscosity = 1
+    set Shear viscosity = 1
+  end
+end
+
+subsection Initial composition model
+  set Model name = function
+
+  subsection Function
+    set Variable names = x,z
+    set Function constants = pi=3.1415926
+    set Function expression = 0.5*(1+tanh((z-0.85-0.02*cos(2*pi*x/2))/0.02)); \
+                            (0.5*(1+tanh((z-0.85-0.02*cos(2*pi*x/2))/0.02))) > 0.8 ? sin(45*pi/180) : 0.0; \
+                            (0.5*(1+tanh((z-0.85-0.02*cos(2*pi*x/2))/0.02))) > 0.8 ? cos(45*pi/180) : 0.0
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 6
+  set Initial adaptive refinement = 2
+  set Strategy = composition
+  set Time steps between mesh refinement = 1
+  set Coarsening fraction = 0.05
+  set Refinement fraction = 0.1
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right
+  set Zero velocity boundary indicators = bottom, top
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics, composition statistics, material statistics
+
+  subsection Visualization
+    set List of output variables = compositional vector, material properties, gravity, shear stress, stress, strain rate, strain rate tensor, named additional outputs
+    set Output format = vtu
+    set Time between graphical output = 0.5
+
+    subsection Compositional fields as vectors
+      set Names of fields = ni,nj
+      set Names of vectors = n
+    end
+
+    subsection Material properties
+      set List of material properties = density, viscosity
+    end
+  end
+end
+
+I added the missing `set Additional shared libraries` line from the original source file and removed the introductory text. The parameter file now follows strict ASPECT `.prm` syntax with `set` lines and proper `subsection` blocks.

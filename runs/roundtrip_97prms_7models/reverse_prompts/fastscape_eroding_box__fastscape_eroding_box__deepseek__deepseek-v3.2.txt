@@ -1,0 +1,11 @@
+Create a 3D box geometry model for a surface process simulation with FastScape erosion coupled to ASPECT. Use a box domain 125 km x 100 km x 25 km with 5 and 4 repetitions in x and y directions. Include an initial topography model defined by a function that creates a 60x60 km central mountain block 2.5 km high. Set the dimension to 3 and use years instead of seconds. The end time is 250,000 years with a maximum time step of 50,000 years. Use the Boussinesq approximation formulation.
+
+For material properties, use a simple material model with dimensionless reference density, specific heat, thermal conductivity, thermal expansion coefficient, and viscosity set to 1. Reference temperature is 0. Disable gravity by setting a vertical gravity model with magnitude 0.
+
+Set initial temperature to a constant 0 via a function model. For boundary temperature, fix temperature at bottom and top boundaries using an initial temperature model. For boundary velocity, set tangential velocity (free slip) on bottom, front, back, left, and right boundaries.
+
+Configure mesh deformation with FastScape on the top boundary. Set additional tangential mesh velocity on left, right, front, and back boundaries. Within the FastScape subsection, set maximum surface refinement level to 4, surface refinement difference to 0, additional FastScape refinement to 1, and number of FastScape timesteps per ASPECT timestep to 5. Maximum FastScape timestep length is 10,000 years. Use seed 1000, no ghost nodes, and vertical exaggeration 1. Fix all FastScape boundaries (front, right, back, left) to type 1. For erosional parameters, use drainage area exponent 0.4, bedrock diffusivity 0.01, bedrock river incision rate 0.0001, slope exponent 1, bedrock deposition coefficient 1, and multi-direction slope exponent -1.
+
+Set mesh refinement with initial global refinement 4 and initial adaptive refinement 1. Use a strategy of minimum and maximum refinement functions based on a Cartesian coordinate system (x,y,z) with function expression: if z >= 21,000, refinement level 4, else level 2. Time steps between mesh refinement is 0.
+
+For postprocessing, include a visualization postprocessor with output every 0 time steps, interpolated higher-order output, and output variable strain rate. Set output directory to "eroding_box". Use pressure normalization "no" and surface pressure 0.

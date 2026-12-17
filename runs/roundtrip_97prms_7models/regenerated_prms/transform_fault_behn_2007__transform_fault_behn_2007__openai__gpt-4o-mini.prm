@@ -1,0 +1,122 @@
+set World builder file = $ASPECT_SOURCE_DIR/contrib/world_builder/cookbooks/3d_cartesian_transform_fault/3d_cartesian_transform_fault.wb
+set End time = 1e7
+set Output directory = transform-fault-behn-2007
+set Dimension = 3
+set Pressure normalization = surface
+set Surface pressure = 0
+set Adiabatic surface temperature = 1573.15
+set Nonlinear solver scheme = iterated Advection and Stokes
+set Nonlinear solver tolerance = 1e-5
+set Max nonlinear iterations = 50
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set GMRES solver restart length = 200
+    set Number of cheap Stokes solver steps = 5000
+    set Stokes solver type = block GMG
+  end
+end
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 250000
+    set Y extent = 100000
+    set Z extent = 100000
+    set X repetitions = 5
+    set Y repetitions = 2
+    set Z repetitions = 2
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = front, back
+  set Prescribed velocity boundary indicators = top: function
+  subsection Function
+    set Function constants = spreading_rate=0.03
+    set Variable names = x,y,z
+    set Function expression = if(x<50000 || (x<200000 && y<50000), -spreading_rate, spreading_rate); 0; 0
+  end
+end
+
+subsection Boundary traction model
+  set Prescribed traction boundary indicators = right: initial lithostatic pressure, left: initial lithostatic pressure, bottom: initial lithostatic pressure
+  subsection Initial lithostatic pressure
+    set Number of integration points = 1000
+    set Representative point = 175000,0,0
+  end
+end
+
+subsection Initial temperature model
+  set List of model names = world builder
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = box
+  subsection Box
+    set Top temperature = 273.15
+    set Bottom temperature = 1573.15
+  end
+end
+
+subsection Material model
+  set Material averaging = project to Q1 only viscosity
+  set Model name = visco plastic
+  subsection Visco Plastic
+    set Reference temperature = 1573.15
+    set Minimum viscosity = 1e18
+    set Maximum viscosity = 1e23
+    set Heat capacities = 1000
+    set Densities = 3300
+    set Thermal expansivities = 0
+    set Define thermal conductivities = true
+    set Thermal conductivities = 3.5
+    set Viscous flow law = diffusion
+    set Activation volumes for diffusion creep = 0
+    set Grain size = 1
+    set Prefactors for diffusion creep = 5e-20
+    set Activation energies for diffusion creep = 0
+    set Cohesions = 1e15
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 10.0
+  end
+end
+
+subsection Mesh refinement
+  set Time steps between mesh refinement = 0
+  set Initial global refinement = 4
+  set Initial adaptive refinement = 0
+  set Strategy = minimum refinement function
+  set Skip solvers on initial refinement = true
+  set Minimum refinement level = 4
+  subsection Minimum refinement function
+    set Coordinate system = cartesian
+    set Function expression = if((x<60000 && x>40000 && y>45000 && z>70000) || (x<210000 && x>190000 && y<=55000 && z>70000) || ((x>40000 && x<210000 && y>40000 && y<60000 && z>70000)), 6, 4)
+    set Variable names = x,y,z
+  end
+end
+
+subsection Heating model
+  set List of model names =
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics, mass flux statistics
+  subsection Visualization
+    set List of output variables = material properties, nonadiabatic temperature, strain rate, melt fraction
+    set Point-wise stress and strain = true
+    set Number of grouped files = 0
+    set Interpolate output = false
+    set Output format = vtu
+    set Time between graphical output = 1e5
+    subsection Material properties
+      set List of material properties = density, viscosity, thermal expansivity, thermal conductivity
+    end
+  end
+end

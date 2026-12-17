@@ -1,0 +1,15 @@
+Generate a 2D ASPECT model of a 500 km x 200 km box domain with free surface topography and a two-layer crust material model. Key features:  
+
+- **Geometry**: 2D box with X=500 km, Y=200 km, 5x2 mesh repetitions.  
+- **Physics**: Vertical gravity (10.0 m/s²), free surface on top boundary (stabilization θ=0.5), tangential velocity on left/right/bottom.  
+- **Material Model**: External plugin "simpler with crust" (library: `./plugin/libsimpler_with_crust.so`) with:  
+  - Upper crust viscosity 1e23 Pa·s, lower mantle viscosity 1e20 Pa·s.  
+  - 170 km depth transition between layers.  
+  - Reference density 3300 kg/m³, thermal expansion 4e-5 1/K.  
+- **Initial Conditions**: Circular hot blob (25 km radius) at (250 km, 100 km) with 200.0 K temperature.  
+- **Boundary Conditions**: Fixed 0.0 K on all boundaries.  
+- **Mesh**: Initial global refinement 5, no adaptive refinement.  
+- **Output**: Visualization of density/viscosity every 1e6 years, velocity statistics, and topography.  
+- **Time**: 2e7 years (CFL=1.0, max time step 1e3 years).  
+
+Preserve exact boundary indicators (`top: free surface`, `left, right, bottom` for velocity/tangential boundaries) and plugin dependency.

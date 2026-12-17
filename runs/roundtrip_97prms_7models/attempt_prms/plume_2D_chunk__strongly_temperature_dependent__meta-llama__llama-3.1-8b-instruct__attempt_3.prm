@@ -1,0 +1,51 @@
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1000000
+    set Y extent = 660000
+  end
+end
+
+subsection Material model
+  set Model name = visco plastic
+  subsection Visco Plastic
+    set Prefactors for diffusion creep = 6.26e-23
+    set Activation energies for diffusion creep = 74829.6
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top
+  subsection Prescribed velocity
+    set Tangential velocity = 0
+  end
+end
+
+subsection Geometry
+  set Model name = spherical shell
+  subsection Spherical shell
+    set Radius = 1000000
+    set Height = 660000
+  end
+end
+
+subsection Mesh refinement
+  set Mesh refinement = 10
+end
+
+subsection Postprocess
+  subsection Visualization
+    # ... other visualization settings ...
+  end
+end

@@ -1,0 +1,19 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D Rayleigh-Taylor instability simulation with anisotropic viscosity, using a custom material model and plugin. The model should have:
+
+- 2D box geometry (2x1 domain)
+- Vertical gravity (10.0 magnitude)
+- 3 compositional fields: gamma, ni, nj
+- Initial composition with a perturbed interface and anisotropic viscosity normals
+- Zero initial temperature
+- Mesh refinement strategy focused on composition
+- Boundary conditions:
+  - Tangential velocity on left and right
+  - Zero velocity on top and bottom
+- Postprocessing with visualization of compositional vectors, material properties, and stress-related outputs
+- Custom shared library for anisotropic viscosity material model
+- Simulation runtime of 30 time units
+- Initial global refinement of 6 with 2 adaptive refinement steps
+
+Key physics: Rayleigh-Taylor instability with anisotropic viscosity effects, following approaches by Lev and Hager (2008) and Perry-Houts and Karlstrom (2019).

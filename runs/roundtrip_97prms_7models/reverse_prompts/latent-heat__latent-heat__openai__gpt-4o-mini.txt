@@ -1,0 +1,28 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: Use a 2D box geometry. Set the X and Y extents to 1,000,000 meters.
+
+2. **Gravity Model**: Implement a vertical gravity model with a magnitude of 10.0 m/s².
+
+3. **Heating Model**: Include a latent heat heating model, disabling all other heating terms.
+
+4. **Boundary Conditions**:
+   - For temperature, fix the temperature at the top boundary and use the box model with a top temperature of 1000 K.
+   - For velocity, set prescribed velocity boundary indicators at the bottom and top using a function expression of `0;-2.1422e-11` and tangential velocity boundary indicators at the left and right sides.
+
+5. **Initial Conditions**: Set the initial temperature model to a function with a constant value of 1000 K.
+
+6. **Material Model**: Use a latent heat material model with specific parameters:
+   - Phase transition density jumps of 115.6 kg/m³, corresponding phase for density jump as 0, phase transition depths of 500,000 meters, and temperatures of 1000 K.
+   - Clapeyron slopes of 1e7, phase transition widths of 5000 meters, reference density of 3400 kg/m³, specific heat of 1000 J/(kg·K), and thermal conductivity of 2.38 W/(m·K).
+   - Set thermal expansion coefficient and compressibility to 0.0, with a constant viscosity of 8.44e21 Pa·s.
+
+7. **Mesh Refinement**: Set initial adaptive refinement to 0 and initial global refinement to 7.
+
+8. **Discretization**: Include stabilization parameters with alpha set to 2, beta to 0.078, and cR to 0.5.
+
+9. **Postprocessing**: Use visualization as the postprocessor, outputting in VTU format, with a time between graphical outputs set to 5e17 seconds and including material properties such as density.
+
+10. **Global Parameters**: Set the start time to 0, end time to 5e17 seconds, and output directory to "output-latent-heat". 
+
+Ensure all sections are properly nested with `subsection` and `end` syntax, and each parameter line begins with `set `.

@@ -1,0 +1,37 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D thermal convection model in a rectangular box with the following characteristics:
+
+Geometry:
+- 2D Cartesian domain
+- Box dimensions: 2 units wide by 1 unit tall
+- Rectangular box geometry
+
+Thermal Conditions:
+- Bottom boundary temperature: 1
+- Top boundary temperature: 0
+- Fixed temperature at bottom and top boundaries
+- Initial temperature with vertical gradient (1 - z)
+
+Velocity Boundary Conditions:
+- Free slip on left, right, and bottom boundaries
+- Top boundary has time-dependent velocity function
+- Velocity oscillates horizontally with sinusoidal time dependence
+- Velocity switches between +1 and -1 based on horizontal position and time
+
+Physics:
+- Vertical gravity model
+- Simple material model with:
+  * Thermal conductivity: 1e-6
+  * Thermal expansion coefficient: 1e-4
+  * Viscosity: 1
+
+Numerical Setup:
+- Global mesh refinement: 5 levels
+- No adaptive refinement
+- Simulation time: 0 to 20 (in seconds)
+
+Postprocessing:
+- Visualization output every 0.1 time units
+- Temperature statistics
+- Heat flux statistics

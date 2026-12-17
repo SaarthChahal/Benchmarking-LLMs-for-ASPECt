@@ -1,0 +1,7 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D box geometry model with compositional fields tracked using active particles. The domain has a fixed temperature of 1 at the bottom and 0 at the top, with a prescribed velocity boundary condition on the top that oscillates between 1 and -1. Gravity is acting in the vertical direction.
+
+The initial temperature varies linearly from 1 at the bottom to 0 at the top. The material model is a simple model with a density that depends linearly on the first compositional field. There are two compositional fields, "lower" and "upper", which are initialized using a step function - the lower field is 1 in the bottom 20% of the domain and 0 elsewhere, while the upper field is 1 in the top 20% and 0 elsewhere.
+
+The model is run for 20 time units, with 5 levels of initial global mesh refinement and particle tracking enabled for visualization and composition statistics. Postprocessing includes temperature statistics, composition statistics, and particle data output.

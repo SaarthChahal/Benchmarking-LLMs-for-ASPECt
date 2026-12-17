@@ -1,0 +1,27 @@
+This ASPECT parameter file describes a 2D box geometry model for the van Keken et al. thermochemical composition benchmark.
+
+The key features of this model are:
+
+Geometry:
+- 2D box domain with extents of 0.9142 x 1.0
+
+Material Model:
+- Simple material model with reference density of 1010, viscosity of 100, and a density differential of -10 for the compositional field.
+
+Boundary Conditions:
+- Tangential velocity on left and right boundaries
+- Zero velocity on bottom and top boundaries
+
+Compositional Field:
+- Single compositional field using the volume of fluid method
+- Initial composition defined by a function with a cosine variation in the x-direction and a linear decrease in the z-direction.
+
+Discretization:
+- Uses discontinuous composition discretization
+- Initial global refinement of 6, with adaptive refinement based on the volume of fluid interface
+
+Postprocessing:
+- Writes visualization output in VTU format every 100 time steps, including the volume of fluid interface reconstruction.
+- Computes velocity and composition statistics.
+
+This model is designed to study thermochemical convection driven by the compositional field, without significant thermal effects. The volume of fluid method is used to track the evolution of the compositional interface.

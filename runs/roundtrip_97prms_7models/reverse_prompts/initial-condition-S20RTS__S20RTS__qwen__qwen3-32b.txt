@@ -1,0 +1,15 @@
+Generate a 3D spherical shell convection model using ASPECT with the following specifications:  
+
+- **Geometry**: Spherical shell domain with inner radius 3481 km and outer radius 6371 km.  
+- **Formulation**: Thermal convection with free slip boundary conditions at inner and outer boundaries (tangential velocity indicators: `top`, `bottom`).  
+- **Material Model**: Simple material model with reference density 3300 kg/m³, viscosity 1e21 Pa·s, thermal expansion coefficient 3e-5 1/K, reference temperature 1600 K, thermal conductivity 4.125 W/m/K, and reference specific heat 1250 J/kg/K.  
+- **Boundary Temperature**: Fixed temperatures at `top` (1000 K) and `bottom` (2000 K) boundaries using the "spherical constant" model.  
+- **Initial Temperature**: Based on the S20RTS shear wave velocity model (Ritsema et al., 2000), scaled to density perturbations with a Vs-to-density scaling of 0.15 and thermal expansion coefficient 3e-5. Add perturbations to a reference temperature of 1600 K. Use the file `S20RTS.sph` (保留 degree 0).  
+- **Gravity**: Radial constant gravity field with magnitude 10 m/s².  
+- **Mesh Refinement**: Initial global refinement of 2 steps; no adaptive or time-step-based refinement.  
+- **Postprocessing**: Include geoid (with gravity anomaly), velocity statistics, heat flux map (output point-wise heat flux), heat flux statistics, dynamic topography, visualization (VTU format, output variables: geoid, dynamic topography, heat flux map, material properties [density, viscosity], gravity).  
+- **Output**: Write one grouped output file at time step 0.  
+- **Solver**: Stokes solver with linear tolerance 1e-4.  
+- **Pressure Normalization**: Zero average pressure at the surface (surface pressure = 0 Pa, adiabatic surface temperature = 1600 K).  
+
+Preserve exact boundary indicators (`top`, `bottom`) and model names (e.g., `Spherical constant`, `Simple model`). Use spherical coordinate system for initial temperature function with variables `r, phi`. Ensure nullspace removal is set to "net rotation".

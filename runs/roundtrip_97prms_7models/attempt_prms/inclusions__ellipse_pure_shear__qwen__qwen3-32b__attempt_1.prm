@@ -1,0 +1,23 @@
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = ellipse
+  subsection Ellipse
+    set X center = 0.5
+    set Y center = 0.5
+    set X radius = 0.5
+    set Y radius = 0.5
+  end
+end
+
+set Output directory = output-ellipse-pure-shear
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = left x: function, right x: function, bottom y: function, top y: function
+
+  subsection Function
+    set Variable names = x,y
+    set Function constants = v=0.5
+    set Function expression = if (x<0.5,v,-v) ; if (y<0.5,-v,v)
+  end
+end

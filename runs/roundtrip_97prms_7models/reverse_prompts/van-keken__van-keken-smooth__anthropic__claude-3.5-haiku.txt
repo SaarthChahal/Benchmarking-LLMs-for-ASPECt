@@ -1,0 +1,36 @@
+Here's a concise prompt to regenerate the van Keken et al. benchmark model:
+
+Generate a 2D geodynamic model of a smooth compositional field advection benchmark using the following specifications:
+
+Geometry:
+- Box geometry with dimensions 0.9142 x 1.0000
+- 2D domain
+
+Physics:
+- Compositional field driving flow
+- Single compositional field with smooth initial distribution
+- Vertical gravity model with magnitude 10
+- Simple material model with reference density 1010 and viscosity 100
+
+Boundary Conditions:
+- Tangential velocity on left and right boundaries
+- Zero velocity on top and bottom boundaries
+- No temperature effects (zero initial temperature)
+
+Initial Composition:
+- Smooth tanh-based distribution with parameters:
+  - Amplitude controlled by 0.5*(1+tanh(...))
+  - Periodic cosine variation with period π
+  - Centered at z = 0.2 with narrow transition width
+
+Numerical Setup:
+- Initial global mesh refinement level 7
+- Refinement strategy based on composition
+- No adaptive refinement
+- Time integration from 0 to 2000 seconds
+- CFL number 1.0
+
+Postprocessing:
+- Visualization output in VTU format
+- Velocity and composition statistics
+- Output every 100 time steps

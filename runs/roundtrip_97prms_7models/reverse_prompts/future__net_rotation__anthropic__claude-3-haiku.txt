@@ -1,0 +1,34 @@
+This ASPECT parameter file describes a 2D spherical shell model with the following key features:
+
+Geometry:
+- 2D spherical shell domain
+- Inner radius of 3481 km, outer radius of 6336 km
+- Full 360-degree opening angle
+
+Material Model:
+- Simple material model with constant viscosity of 1e20 Pa·s and thermal expansion coefficient of 4e-5 1/K
+
+Boundary Conditions:
+- Free-slip (tangential velocity) boundary conditions at the top and bottom
+- Fixed temperature boundary conditions with 4273 K at the inner boundary and 973 K at the outer boundary
+
+Initial Conditions:
+- Spherical hexagonal temperature perturbation as the initial temperature field
+
+Gravity:
+- Gravity model loaded from an ASCII data file
+
+Mesh Refinement:
+- Initial global refinement of 4 levels
+- Adaptive refinement based on temperature field
+- Mesh refinement every 5 time steps
+
+Postprocessing:
+- Visualization output in VTU format every 1 time step
+- Depth-averaged output every 1 Myr
+- Velocity, temperature, heat flux statistics
+
+Heating:
+- Includes shear heating as a heating model
+
+This setup appears to be a standard spherical shell convection model with free-slip boundaries and a radial temperature gradient, designed to study the effects of net rotation removal.

@@ -1,0 +1,39 @@
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1
+    set Y extent = 1
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference viscosity = 1e21
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Mesh refinement
+  set Maximum refinement level = 5
+  set Minimum refinement level = 3
+end
+
+subsection Output
+  set Output directory = output-rectangle-simple-shear
+end
+
+subsection Solver parameters
+  set Time step size = 1e-6
+  set Number of time steps = 1e6
+end

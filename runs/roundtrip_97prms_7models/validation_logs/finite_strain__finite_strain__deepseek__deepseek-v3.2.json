@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-15T06:56:40+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"finite_strain__finite_strain__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\nLoading shared library <./libfinite_strain_cookbook.debug.so>\n",
+    "stderr": "\n\n----------------------------------------------------\nException 'ExcMessage (std::string(\"Could not successfully load shared library <\") + filename + \">. The operating system reports \" + \"that the error is this: <\" + dlerror() + \">. Did you call 'cmake' and then compile \" \"the plugin library you are trying to load, and did \" \"you check the spelling of the library's name? \" \"Are you running ASPECT in a directory so that the path \" \"to the library in question is as specified in the \" \".prm file?\")' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <305> of file </home/dealii/aspect/source/main.cc> in function\n    void {anonymous}::possibly_load_shared_libs(const string&)\nThe violated condition was: \n    handle != nullptr\nAdditional information: \n    Could not successfully load shared library\n    <./libfinite_strain_cookbook.debug.so>. The operating system reports\n    that the error is this: <./libfinite_strain_cookbook.debug.so: cannot\n    open shared object file: No such file or directory>. Did you call\n    'cmake' and then compile the plugin library you are trying to load,\n    and did you check the spelling of the library's name? Are you running\n    ASPECT in a directory so that the path to the library in question is\n    as specified in the .prm file?\n\nStacktrace:\n-----------\n#0  aspect: \n#1  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\finite_strain__finite_strain__deepseek__deepseek-v3.2__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\finite_strain__finite_strain__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T06:57:08+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"finite_strain__finite_strain__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\nLoading shared library <./libfinite_strain_cookbook.debug.so>\n",
+    "stderr": "\n\n----------------------------------------------------\nException 'ExcMessage (std::string(\"Could not successfully load shared library <\") + filename + \">. The operating system reports \" + \"that the error is this: <\" + dlerror() + \">. Did you call 'cmake' and then compile \" \"the plugin library you are trying to load, and did \" \"you check the spelling of the library's name? \" \"Are you running ASPECT in a directory so that the path \" \"to the library in question is as specified in the \" \".prm file?\")' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <305> of file </home/dealii/aspect/source/main.cc> in function\n    void {anonymous}::possibly_load_shared_libs(const string&)\nThe violated condition was: \n    handle != nullptr\nAdditional information: \n    Could not successfully load shared library\n    <./libfinite_strain_cookbook.debug.so>. The operating system reports\n    that the error is this: <./libfinite_strain_cookbook.debug.so: cannot\n    open shared object file: No such file or directory>. Did you call\n    'cmake' and then compile the plugin library you are trying to load,\n    and did you check the spelling of the library's name? Are you running\n    ASPECT in a directory so that the path to the library in question is\n    as specified in the .prm file?\n\nStacktrace:\n-----------\n#0  aspect: \n#1  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\finite_strain__finite_strain__deepseek__deepseek-v3.2__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\finite_strain__finite_strain__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T06:57:37+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"finite_strain__finite_strain__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\nLoading shared library <./libfinite_strain_cookbook.debug.so>\n",
+    "stderr": "\n\n----------------------------------------------------\nException 'ExcMessage (std::string(\"Could not successfully load shared library <\") + filename + \">. The operating system reports \" + \"that the error is this: <\" + dlerror() + \">. Did you call 'cmake' and then compile \" \"the plugin library you are trying to load, and did \" \"you check the spelling of the library's name? \" \"Are you running ASPECT in a directory so that the path \" \"to the library in question is as specified in the \" \".prm file?\")' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <305> of file </home/dealii/aspect/source/main.cc> in function\n    void {anonymous}::possibly_load_shared_libs(const string&)\nThe violated condition was: \n    handle != nullptr\nAdditional information: \n    Could not successfully load shared library\n    <./libfinite_strain_cookbook.debug.so>. The operating system reports\n    that the error is this: <./libfinite_strain_cookbook.debug.so: cannot\n    open shared object file: No such file or directory>. Did you call\n    'cmake' and then compile the plugin library you are trying to load,\n    and did you check the spelling of the library's name? Are you running\n    ASPECT in a directory so that the path to the library in question is\n    as specified in the .prm file?\n\nStacktrace:\n-----------\n#0  aspect: \n#1  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\finite_strain__finite_strain__deepseek__deepseek-v3.2__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\finite_strain__finite_strain__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-15T06:58:04+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": 1,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"finite_strain__finite_strain__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\nLoading shared library <./libfinite_strain_cookbook.debug.so>\n",
+    "stderr": "\n\n----------------------------------------------------\nException 'ExcMessage (std::string(\"Could not successfully load shared library <\") + filename + \">. The operating system reports \" + \"that the error is this: <\" + dlerror() + \">. Did you call 'cmake' and then compile \" \"the plugin library you are trying to load, and did \" \"you check the spelling of the library's name? \" \"Are you running ASPECT in a directory so that the path \" \"to the library in question is as specified in the \" \".prm file?\")' on rank 0 on processing: \n\n--------------------------------------------------------\nAn error occurred in line <305> of file </home/dealii/aspect/source/main.cc> in function\n    void {anonymous}::possibly_load_shared_libs(const string&)\nThe violated condition was: \n    handle != nullptr\nAdditional information: \n    Could not successfully load shared library\n    <./libfinite_strain_cookbook.debug.so>. The operating system reports\n    that the error is this: <./libfinite_strain_cookbook.debug.so: cannot\n    open shared object file: No such file or directory>. Did you call\n    'cmake' and then compile the plugin library you are trying to load,\n    and did you check the spelling of the library's name? Are you running\n    ASPECT in a directory so that the path to the library in question is\n    as specified in the .prm file?\n\nStacktrace:\n-----------\n#0  aspect: \n#1  aspect: main\n--------------------------------------------------------\n\nAborting!\n----------------------------------------------------\n--------------------------------------------------------------------------\nMPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD\nwith errorcode 1.\n\nNOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.\nYou may or may not see output from other processes, depending on\nexactly when Open MPI kills them.\n--------------------------------------------------------------------------\n",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\finite_strain__finite_strain__deepseek__deepseek-v3.2__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\finite_strain__finite_strain__deepseek__deepseek-v3.2.prm"
+  }
+]

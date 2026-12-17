@@ -1,0 +1,17 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided `.prm` file:
+
+The model represents a 2D chunk geometry with the following key features:
+
+- Dimension: 2D
+- Geometry model: chunk, with a longitude range of 0 to 90 degrees
+
+The model likely represents some kind of thermal or mantle convection problem, though the specific physics are not detailed in this prompt. 
+
+The user should retrieve the following to generate a valid `.prm` file from this prompt:
+
+- Syntax guide for ASPECT parameter files
+- Documentation on the "chunk" geometry model and its required parameters
+- One or more example ASPECT models using the chunk geometry
+- Documentation on common physics formulations and material models used in ASPECT
+
+With this information, the model should be able to construct a complete ASPECT `.prm` file matching the original source.

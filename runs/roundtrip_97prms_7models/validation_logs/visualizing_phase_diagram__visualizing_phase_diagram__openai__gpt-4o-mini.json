@@ -1,0 +1,24 @@
+[
+  {
+    "timestamp_utc": "2026-04-17T09:30:38+00:00",
+    "attempt_number": 1,
+    "success": true,
+    "returncode": 0,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"visualizing_phase_diagram__visualizing_phase_diagram__openai__gpt-4o-mini.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 2,500 (on 1 levels)\nNumber of degrees of freedom: 43,405 (20,402+2,601+10,201+10,201)\n\n*** Timestep 0:  t=0 years, dt=0 years\n\n   Postprocessing:\n     Writing graphical output: output/solution/solution-00000\n\nTermination requested by criterion: end time\n\n\n+---------------------------------------------+------------+------------+\n| Total wallclock time elapsed since start    |      7.66s |            |\n|                                             |            |            |\n| Section                         | no. calls |  wall time | % of total |\n+---------------------------------+-----------+------------+------------+\n| Initialization                  |         1 |         2s |        26% |\n| Postprocessing                  |         1 |      1.22s |        16% |\n| Setup dof systems               |         1 |      1.15s |        15% |\n| Setup initial conditions        |         1 |      1.95s |        25% |\n| Setup matrices                  |         1 |     0.494s |       6.4% |\n+---------------------------------+-----------+------------+------------+\n\n-- Total wallclock time elapsed including restarts: 8s\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\n",
+    "stderr": "",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\visualizing_phase_diagram__visualizing_phase_diagram__openai__gpt-4o-mini__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\visualizing_phase_diagram__visualizing_phase_diagram__openai__gpt-4o-mini.prm"
+  }
+]

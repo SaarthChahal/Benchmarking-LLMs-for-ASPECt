@@ -1,0 +1,12 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: Set the dimension to 2 and use a box geometry model with extents of X = 0.9142 and Y = 1.0.
+2. **Boundary Conditions**: Implement a boundary velocity model with tangential velocity boundary indicators set to "left" and "right", and zero velocity boundary indicators set to "bottom" and "top".
+3. **Material Model**: Use a simple material model with a reference density of 1010, viscosity of 1e2, thermal expansion coefficient of 0, and a density differential for compositional field 1 set to -10.
+4. **Gravity Model**: Set the gravity model to vertical with a magnitude of 10.
+5. **Initial Temperature**: Use a function model for the initial temperature with a function expression of 0.
+6. **Compositional Fields**: Specify that there is 1 compositional field.
+7. **Initial Composition Model**: Use a function model for the initial composition with variable names "x" and "z", function constants defined as pi = 3.1415926, and a function expression of `if( (z>0.2+0.02*cos(pi*x/0.9142)) , 0 , 1 )`.
+8. **Mesh Refinement**: Set initial adaptive refinement to 0, strategy to "composition", initial global refinement to 7, time steps between mesh refinement to 0, coarsening fraction to 0.05, and refinement fraction to 0.3.
+9. **Postprocessing**: Include postprocessing with a list of postprocessors that includes "visualization", "velocity statistics", and "composition statistics". For visualization, set the output format to "vtu" and the time between graphical output to 100.
+10. **Run Control**: Set the start time to 0, end time to 2000, use years instead of seconds to false, and set the CFL number to 1.0. Specify the output directory as "output-van-keken-discontinuous".

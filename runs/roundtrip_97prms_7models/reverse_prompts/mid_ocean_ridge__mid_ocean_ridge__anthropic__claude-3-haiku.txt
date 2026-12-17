@@ -1,0 +1,9 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided `.prm` file:
+
+This is a 2D model for melting and melt transport at a mid-ocean ridge. The model geometry is a box of 105 km x 70 km, with the ridge axis at the left boundary. The model uses a prescribed velocity boundary condition at the top, with a velocity profile that increases from zero at the ridge axis to a constant plate velocity away from the ridge. The bottom and right boundaries use a prescribed traction boundary condition to allow material to flow in and out.
+
+The initial temperature is an adiabatic profile with boundary layers, and the top and bottom boundaries have fixed temperatures of 293 K and 1570 K, respectively. The model includes melting and freezing of melt using the melt simple material model, with a melting and freezing time scale of 200 years.
+
+The model has two compositional fields: porosity to track melt transport, and peridotite to track depletion. Adaptive mesh refinement is used to increase resolution in regions with melt. The model includes latent heat effects from melting and freezing, but no other heat sources.
+
+The main outputs are visualization of material properties, melt properties, and melt fraction, as well as statistics on velocity and composition. The model is run until steady state, which is approximately 8 million years.

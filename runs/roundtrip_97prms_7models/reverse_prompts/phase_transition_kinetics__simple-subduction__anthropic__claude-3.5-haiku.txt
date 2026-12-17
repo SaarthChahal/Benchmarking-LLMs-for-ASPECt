@@ -1,0 +1,38 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D subduction-like model with phase transition dynamics, featuring:
+
+Geometry:
+- 2D box domain
+- 300 km wide, 200 km tall
+- 3 x 2 grid repetitions
+
+Physics:
+- Thermodynamic olivine-to-wadsleyite phase transition
+- Prescribed velocity boundary conditions simulating subduction
+- Adiabatic heating and shear heating
+- Nonlinear solver with operator splitting
+- Mass conservation using projected density field
+
+Boundary Conditions:
+- Top boundary: prescribed velocity downward at 1.5 cm/year
+- Temperature initialized with cooling anomaly near top boundary
+- Compositional field representing material type
+- Lithostatic pressure boundary tractions
+
+Material Model:
+- Phase transition kinetics model
+- Viscosity range: 10^19 to 10^24 Pa·s
+- Transition depth at 110 km
+- Temperature and composition dependent rheology
+
+Numerical Setup:
+- Initial global mesh refinement of level 6
+- Time stepping with CFL number 0.7
+- Total simulation time of 75 million years
+
+Postprocessing:
+- Visualization output every 1 million years
+- Depth averaging
+- Material property tracking
+- Stress and strain rate diagnostics

@@ -1,0 +1,27 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Generate a 2D thermal convection model with a phase transition, based on the Christensen & Yuen 1985 setup. Create a square box domain with dimensions 1,350 km x 1,350 km. Use the Boussinesq approximation with incompressible flow and no internal heating. Implement a phase transition in the model center at 675 km depth with a 67.5 km transition width, characterized by:
+- Density jump from 1000 to 1200 kg/m³
+- Clapeyron slope of -2.7 MPa/K
+- Constant viscosity of 1e20 Pa·s
+
+Set boundary conditions with:
+- Top boundary temperature at 0°C
+- Bottom boundary temperature at 1000°C
+- Reference temperature of 500°C
+- Tangential velocity boundaries
+- Vertical gravity of 10 m/s²
+
+Use an initial temperature condition with:
+- Conductive boundary layers
+- Sinusoidal temperature perturbations
+- Reference adiabatic profile
+
+Configure the simulation to:
+- Run for 200 million years
+- Use nonlinear Stokes solver
+- Perform initial global mesh refinement of 6
+- Stop at steady-state heat flux or end time
+- Output visualization data every 100,000 years
+
+Include postprocessors for velocity, temperature, heat flux, and visualization of material properties.

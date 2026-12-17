@@ -1,0 +1,18 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D box model with a single compositional field that drives flow through a density-driven sinker mechanism. Use a simple material model with composition-dependent density and high viscosity contrast. Set up an initial composition field as a circular region at the domain center. Configure adaptive mesh refinement, zero velocity boundaries, and postprocessing to track visualization and composition/velocity statistics.
+
+Key details:
+- Dimension: 2D
+- Domain: 1x1 unit box
+- Geometry: Simple box
+- Compositional fields: 1 field
+- Initial composition: Circular region at (0.5, 0.5) with radius 0.22
+- Material model: Simple, with density differential of 10
+- Viscosity: Composition viscosity prefactor of 1e6
+- Gravity: Vertical, magnitude 1
+- Mesh: Initial global refinement of 6
+- Boundary conditions: Zero velocity on all boundaries
+- Postprocessing: Visualization, velocity and composition statistics
+- Output: VTU format, immediate output at each time step
+- Simulation time: 0 to 0 (effectively a steady-state setup)

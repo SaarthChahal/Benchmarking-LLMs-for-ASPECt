@@ -1,0 +1,29 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: The model is a 3D box with dimensions defined by X repetitions = 7, Y repetitions = 7, Z repetitions = 1, X extent = 210e3, Y extent = 210e3, and Z extent = 30e3.
+
+2. **Global Parameters**: Set the start time to 0, end time to 5e6, use years instead of seconds, and set the CFL number to 0.5. The nonlinear solver scheme is "single Advection, iterated Stokes" with a tolerance of 1e-4 and a maximum of 25 iterations. The output directory is "output-allken_etal_2012" and pressure normalization is set to "no".
+
+3. **Solver Settings**: Use a block AMG Stokes solver with 0 cheap Stokes solver steps.
+
+4. **Mesh Refinement**: Initial adaptive refinement and global refinement are both set to 2, with a refinement fraction of 0.5 and a coarsening fraction of 0. The strategy for refinement is based on strain rate.
+
+5. **Mesh Deformation**: The top boundary is a free surface, and additional tangential mesh velocity boundary indicators are set to left and right.
+
+6. **Boundary Velocity Model**: Tangential velocity boundary indicators are set to front, back, and bottom, with prescribed velocity boundary indicators for left and right in the x-direction defined by a function.
+
+7. **Compositional Fields**: There are 3 fields named noninitial_plastic_strain, plastic_strain, and lower_crust.
+
+8. **Initial Composition Model**: The model is defined as a function with specific expressions based on x, y, and z coordinates.
+
+9. **Boundary Temperature Model**: Fixed temperature boundary indicators are set to bottom, top, left, and right, with a list of model names for initial temperature.
+
+10. **Initial Temperature Model**: The model is defined as a function with a constant value of 293.
+
+11. **Gravity Model**: The model is vertical with a magnitude of 9.81.
+
+12. **Material Model**: The model is visco plastic with specific parameters for densities, reference strain rate, maximum and minimum viscosity, and various other parameters related to flow law and plasticity.
+
+13. **Postprocessing**: Include basic statistics, composition statistics, velocity statistics, visualization, and topography. The visualization subsection specifies output variables and interpolation settings.
+
+Ensure all parameters are correctly nested under their respective subsections and follow the ASPECT syntax rules.

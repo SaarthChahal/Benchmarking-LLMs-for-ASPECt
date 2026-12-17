@@ -1,0 +1,11 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D global-scale mantle convection model with melt migration. The domain is a box geometry extending 8700 km horizontally and 2900 km vertically. The initial temperature profile includes an adiabatic gradient with conductive boundary layers at the top and bottom. A small temperature perturbation is added at the bottom.
+
+The model uses two compositional fields: porosity to track the melt fraction, and peridotite to track depletion. Melt transport is enabled, with the melt flowing according to Darcy's law. The material model is the "melt global" model, which specifies properties like melt density, permeability, and melt viscosity.
+
+Boundary conditions include free-slip velocities on all sides, fixed temperatures at the top and bottom, and a fluid pressure gradient that allows melt to flow in and out. Adaptive mesh refinement is used, with a minimum of 5 global refinements and additional refinement in regions with significant melt fraction.
+
+The model is run for 200 million years using an operator splitting scheme to decouple the fast melting/freezing processes from the slower melt advection. Postprocessing includes visualization of material properties, temperature, strain rate, and depth-averaged quantities.
+
+This setup is designed to study the long-term evolution of mantle convection and melt migration on a global scale.

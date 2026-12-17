@@ -1,0 +1,42 @@
+set Dimension = 2
+set Output directory = output-Case2b
+set Additional shared libraries = ./libsubduction_plate_cooling.debug.so
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1000000
+    set Y extent = 660000
+  end
+end
+
+subsection Material model
+  set Model name = multicomponent
+  subsection Multicomponent
+    set Reference temperature = 473.15
+    set Densities = 3290.66,3000.0,3000.0,3250.0,3250.0,3290.66,3290.66,3200.0
+    set Thermal expansivities = 2.5e-5
+  end
+end
+
+subsection Boundary velocity model
+  set Model name = prescribed velocity
+  subsection Prescribed velocity
+    set Velocity boundary indicators = top,bottom,left,right
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function = "T = 473.15 + (1355-473.15)*(y/660000)"
+  end
+end
+
+subsection Boundary temperature model
+  set Model name = fixed values
+  subsection Fixed values
+    set Fixed temperature boundary indicators = top,bottom
+    set Temperatures = 273,1355
+  end
+end

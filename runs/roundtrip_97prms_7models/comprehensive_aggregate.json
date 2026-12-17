@@ -1,0 +1,11 @@
+{
+  "rows": 679,
+  "avg_parse_valid": 0.0398,
+  "avg_attempts_used": 3.891,
+  "avg_param_omission": 0.06,
+  "avg_hallucination": 0.1129,
+  "avg_category_alignment_loss": 0.1739,
+  "avg_structural_retention": 0.8547,
+  "avg_physics_retention": 0.9644,
+  "avg_pps_delta": 0.01
+}

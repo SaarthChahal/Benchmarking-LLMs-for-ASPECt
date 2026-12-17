@@ -1,0 +1,52 @@
+Here is the repaired .prm content:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1
+    set Y extent = 1
+  end
+end
+
+subsection Material model
+  set Model name = multicomponent
+  subsection Multicomponent
+    set Reference temperature = 473.15
+    set Densities = 3290.66,3000.0,3000.0,3250.0,3250.0,3290.66,3290.66,3200.0
+    set Thermal expansivities = 2.5e-5
+  end
+end
+
+subsection Kinematically driven subduction model
+  set Model name = kinematically_driven_subduction
+  subsection Kinematically driven subduction
+    include $ASPECT_SOURCE_DIR/cookbooks/kinematically_driven_subduction_2d/kinematically_driven_subduction_2d_case2a.prm
+  end
+end
+
+subsection Temperature-dependent density model
+  set Model name = temperature-dependent_density
+  subsection Temperature-dependent density
+    set Reference temperature = 473.15
+    set Densities = 3290.66,3000.0,3000.0,3250.0,3250.0,3290.66,3290.66,3200.0
+    set Thermal expansivities = 2.5e-5
+  end
+end
+
+subsection Output
+  set Output directory = output-Case2b
+end
+
+subsection Solver parameters
+  set Solver type = newton
+  set Termination criterion = residual
+end
+
+subsection Postprocess
+  set Postprocess = yes
+  subsection Visualization
+    set Visualization = yes
+  end
+end

@@ -1,0 +1,31 @@
+Generate an ASPECT model with the following specifications:
+
+1. **Geometry and Dimension**: The model is 2D with a box geometry. The extents are set to X = 4.2e6 and Y = 3e6.
+
+2. **Formulation**: Use the Boussinesq approximation for the formulation.
+
+3. **Material Model**: Implement a simple material model with the following properties:
+   - Viscosity = 3e24
+   - Reference density = 3000
+   - Thermal conductivity = 4.86
+   - Thermal expansion coefficient = 2e-5
+   - Reference specific heat = 1000
+   - Reference temperature = 0
+
+4. **Boundary Conditions**:
+   - **Temperature**: Fixed temperature boundary indicators are set to bottom and top, with bottom temperature = 3300 and top temperature = 300.
+   - **Velocity**: Tangential velocity boundary indicators are set to left, right, bottom, and top, allowing unrestricted tangential flow.
+
+5. **Initial Conditions**: Use a function model for initial temperature with variable names x and y, and a function expression that defines a linear temperature profile with a small perturbation.
+
+6. **Gravity Model**: A vertical gravity model with a magnitude of 10.0.
+
+7. **Mesh Refinement**: Set initial global refinement to 3, with no adaptive refinement.
+
+8. **Postprocessing**: Include postprocessors for velocity statistics, temperature statistics, heat flux statistics, visualization, particles, and basic statistics. Set the time between graphical output to 1e7 years and the output format to vtu.
+
+9. **Solver Parameters**: Set the temperature solver tolerance to 1e-10.
+
+10. **Output Settings**: Use years instead of seconds for the time system, with an end time of 3e10 years and an output directory named "output-tutorial".
+
+Ensure all parameters are correctly nested under their respective subsections, following ASPECT syntax rules.

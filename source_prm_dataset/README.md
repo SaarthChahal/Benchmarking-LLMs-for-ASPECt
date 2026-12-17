@@ -9,12 +9,14 @@ roundtrip workflow: source `.prm` -> reverse prompt -> regenerated `.prm`.
 | --- | --- |
 | `files/` | 97 cookbook-derived source parameter files used by the supplied configs |
 | `catalog.csv` | 97 metadata rows corresponding to those bundled files |
-| `catalog_full.csv` | Historical metadata for a broader 1,700-input source pool; the full pool is not bundled |
+| `all_files/` | 1,700 cookbook, benchmark, and test parameter files from the broader source pool |
+| `catalog_full.csv` | 1,700 metadata rows corresponding to the broader pool |
 | Top-level `.prm` files | 12 convenience copies of inputs also present under `files/` |
 
-There is no `all_files/` directory in this repository. References to it in
-`catalog_full.csv` describe the original study workspace, not available local
-inputs. The broader catalog is retained as historical metadata.
+Both source pools are now bundled. The 97-input pool is used by the supplied
+generation configs; `all_files/` provides the broader source collection. Catalog
+paths retain their original workspace locations, but each basename maps to its
+respective local pool. The redundant `Source.zip` archive is not included.
 
 `catalog.csv` contains `prompt_id`, `category`, `source_hint`, `file_path`, and
 `original_source`. The broader catalog additionally includes `source_type` and
@@ -22,12 +24,12 @@ inputs. The broader catalog is retained as historical metadata.
 matching filename under `files/` for the bundled inputs. The current evaluator
 matches that catalog metadata by filename across platforms.
 
-## Source corpus versus runnable cases
+## Source corpora versus runnable cases
 
-The 97 files are a source corpus for generation experiments, not a guaranteed
-standalone runnable benchmark suite. Some depend on other cookbook files,
+Both pools are source corpora for generation experiments, not guaranteed
+standalone runnable benchmark suites. Some depend on other cookbook files,
 external data, restart files, or compiled ASPECT plugins that are not bundled.
-There are 20 `include` directives across the corpus. For example:
+There are 20 `include` directives across the 97-input pool. For example:
 
 - `inclusions__ellipse_pure_shear.prm` includes `ellipse_ref.prm`; the copied
   reference has the flattened name `inclusions__ellipse_ref.prm`.

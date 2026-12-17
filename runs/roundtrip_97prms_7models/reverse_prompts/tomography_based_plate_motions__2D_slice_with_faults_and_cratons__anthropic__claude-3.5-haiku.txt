@@ -1,0 +1,38 @@
+Here's a concise prompt to regenerate this complex ASPECT model:
+
+Create a 2D spherical shell mantle flow model using tomography-based plate motion techniques, with the following key characteristics:
+
+Geometry and Dimension:
+- 2D spherical shell geometry
+- Inner radius 3481 km
+- Outer radius 6371 km
+- Use years instead of seconds
+
+Physics and Composition:
+- 6 compositional fields: grain_size, Vp, Vs, vs_anomaly, faults, continents
+- Prescribed temperature field
+- Adiabatic heating and shear heating
+- Tomography-based material model with complex rheological parameters
+- Diffusion and dislocation creep mechanisms
+- Depth-dependent viscosity scaling
+- Phase transitions at 410, 520, and 660 km depths
+
+Boundary and Initial Conditions:
+- Fixed temperatures at top (273K) and bottom (3700K)
+- Tangential velocity boundaries
+- Initial temperatures from ASCII data
+- Plate boundaries and cratons defined using WorldBuilder
+- Net surface rotation set to zero
+
+Numerical Setup:
+- Adaptive mesh refinement
+- Initial global refinement of 4
+- Matrix-free solver with geometric multigrid
+- Nonlinear solver scheme: iterated Advection and Stokes
+
+Postprocessing:
+- Visualize material properties, heat flux, strain rate
+- Output boundary velocity and depth-averaged statistics
+- VTU output format
+
+Use WorldBuilder and additional input data files to define complex lithospheric structure and tomography-based constraints.

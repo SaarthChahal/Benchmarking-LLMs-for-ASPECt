@@ -1,0 +1,11 @@
+Generate an ASPECT parameter file for a 2D kinematically driven subduction model that incorporates temperature-dependent density. The model should include the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 2.
+2. **Material Model**: Use a multicomponent material model. 
+   - In the multicomponent subsection, set the reference temperature to 473.15 K and define the densities as 3290.66, 3000.0, 3000.0, 3250.0, 3250.0, 3290.66, 3290.66, and 3200.0. 
+   - Set the thermal expansivity to 2.5e-5.
+3. **Output Settings**: Specify the output directory as "output-Case2b".
+4. **Include Statement**: Reuse parts of the existing case by including the file located at `$ASPECT_SOURCE_DIR/cookbooks/kinematically_driven_subduction_2d/kinematically_driven_subduction_2d_case2a.prm`.
+5. **Additional Libraries**: Set the additional shared libraries to `./libsubduction_plate_cooling.so`.
+
+Ensure that the parameter file adheres to the ASPECT syntax rules, using `set` for parameter assignments and `subsection` for nested configurations.

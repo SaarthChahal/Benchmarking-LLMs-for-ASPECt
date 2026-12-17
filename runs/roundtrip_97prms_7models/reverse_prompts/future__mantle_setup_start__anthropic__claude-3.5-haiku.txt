@@ -1,0 +1,18 @@
+Here's a concise prompt to regenerate this ASPECT model for melt transport in the lowermost mantle:
+
+Create a 2D geodynamic model of melt transport in a lower mantle domain, focusing on compositional and thermal evolution with melt migration. Use a box geometry 600 km wide and 200 km tall, with periodic X boundaries. Include three compositional fields: porosity, molar Fe in solid, and molar Fe in melt. Configure the model with:
+
+- Melt transport enabled with a high initial scaling factor threshold
+- Operator splitting and adaptive time stepping
+- Adiabatic initial temperature with a thermal perturbation
+- Tangential velocity boundary conditions on bottom, left, and right
+- Fixed temperature boundaries at top and bottom
+- Vertical gravity model
+- Melt boukare material model with complex melting and viscosity parameters
+- Adaptive mesh refinement targeting compositional thresholds
+- Visualization of material properties, melt fraction, and additional outputs
+- Heating models including adiabatic, shear, and latent heat from melting
+- Maximum simulation time of 1.5e8 years
+- Nonlinear solver with maximum 20 iterations
+
+The model explores melt migration dynamics in a simplified lower mantle setting, with particular attention to compositional evolution and thermal structure.

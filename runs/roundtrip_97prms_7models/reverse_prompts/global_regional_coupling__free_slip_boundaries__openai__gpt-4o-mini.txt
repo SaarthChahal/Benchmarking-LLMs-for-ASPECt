@@ -1,0 +1,11 @@
+Generate an ASPECT parameter file for a 3D regional model using the S20RTS temperature model. The geometry is defined as a spherical chunk with an inner radius of 4770 km and an outer radius of 6370 km, spanning from -20 to -55 degrees latitude and from 152 to 210 degrees longitude. Set the output directory to "output-chunk-free-slip-S20RTS". 
+
+Include the S20RTS model from the initial condition cookbook and specify the following mesh refinement: 5 global refinement steps. 
+
+For boundary conditions, apply free slip conditions on all sides, with tangential velocity boundary indicators set to outer, east, west, south, north, and inner. 
+
+Define the boundary temperature model with fixed temperature boundary indicators at the top and bottom, using the initial temperature model. 
+
+In the postprocessing section, include velocity statistics and visualization, with output format set to vtu, output variables as material properties and depth, time between graphical outputs as 0, and number of grouped files as 1. 
+
+Finally, note that the model does not remove the nullspace since it is a chunk model.

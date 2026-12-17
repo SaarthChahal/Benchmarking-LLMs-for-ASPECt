@@ -1,0 +1,7 @@
+Create a 2D geodynamic model using ASPECT with a box geometry of dimensions 4.2e6 meters in the x-direction and 3e6 meters in the y-direction. The simulation runs for 1e10 years with outputs stored in the directory "output-tutorial". The mesh is initially refined globally three times without adaptive refinement, and no further refinement occurs during the simulation.
+
+Gravity is modeled as a vertical force with a magnitude of 9.81 m/s². The material model is simple, with a viscosity of 5.099e23 Pa·s. The initial temperature is defined by a function with a linear profile and a perturbation, using constants for top and bottom temperatures, domain dimensions, and other parameters.
+
+Boundary conditions include tangential velocity constraints on all sides (left, right, bottom, top) and fixed temperature boundaries at the bottom (3600 K) and top (273 K) of the domain. The left and right boundaries are insulated.
+
+Postprocessing includes velocity and temperature statistics, heat flux statistics, visualization, and particle tracking. Graphical outputs are generated every 1e7 years in VTU format. Particle data is also output every 1e7 years, with 1000 particles generated uniformly across the domain.

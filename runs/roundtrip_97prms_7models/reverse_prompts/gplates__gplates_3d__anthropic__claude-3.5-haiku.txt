@@ -1,0 +1,47 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 3D spherical shell geodynamics model using the GPlates plate motion interface, configured for long-term mantle convection simulation. Use the following key specifications:
+
+Simulation Parameters:
+- 3D spherical shell geometry
+- Simulation duration: 300 million years
+- Time units in years
+- Output directory for results
+
+Geometry:
+- Inner radius: 3,481 km
+- Outer radius: 6,336 km
+- Spherical shell domain
+
+Physics and Boundary Conditions:
+- Simple material model with temperature-dependent viscosity
+- Reference viscosity: 1e22 Pa·s
+- Thermal viscosity exponent: 5.0
+- Adiabatic surface temperature: 1600 K
+
+Boundary Conditions:
+- Top boundary: GPlates-prescribed velocity
+- Bottom boundary: Tangential velocity
+- Top and bottom boundaries have fixed temperatures
+  - Inner (bottom) temperature: 2600 K
+  - Outer (top) temperature: 273 K
+
+Initial Conditions:
+- Adiabatic temperature profile
+- Top boundary layer age: 50 million years
+
+Additional Physics:
+- Radial constant gravity model
+- Gravity magnitude: 10 m/s²
+
+Numerical Methods:
+- Initial global mesh refinement: 3 levels
+- Initial adaptive refinement: 1 level
+- Refinement strategy based on temperature
+- Mesh refinement every 2 time steps
+
+Postprocessing:
+- Visualization output in VTU format
+- Graphical output every 1 million years
+- Depth averaging
+- Velocity, temperature, and heat flux statistics

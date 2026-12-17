@@ -1,0 +1,63 @@
+Here is a complete ASPECT .prm file generated from the user prompt:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = spherical shell
+  subsection Spherical shell
+    # No additional parameters required
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top
+  # No additional parameters required
+end
+
+subsection Initial temperature model
+  set List of model names = function
+  subsection Function
+    set Coordinate system = spherical
+    set Variable names = r,phi
+    set Function expression = 1600 - 1327 * (1 - erf((r - 6371000)/100000))
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference viscosity = 1e21
+  end
+end
+
+subsection Gravity model
+  set Model name = radial constant
+  subsection Radial constant
+    set Magnitude = 9.81
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 2
+  set Initial adaptive refinement = 2
+  set Strategy = temperature
+  set Refinement fraction = 0.3
+  set Coarsening fraction = 0.05
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics, temperature statistics
+  subsection Visualization
+    set Output format = vtu
+    set List of output variables = density, viscosity, velocity, strain rate
+  end
+end

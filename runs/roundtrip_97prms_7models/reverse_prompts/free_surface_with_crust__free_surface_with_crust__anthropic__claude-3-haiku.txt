@@ -1,0 +1,27 @@
+This ASPECT parameter file describes a 2D free surface model with a viscous crust. The key features are:
+
+Geometry:
+- 2D box geometry with dimensions of 500 km x 200 km.
+
+Material Model:
+- Uses an external plugin library to define a "simpler with crust" material model.
+- This model has a lower viscosity lower layer and a higher viscosity upper layer, with a transition depth of 170 km.
+- Reference density, specific heat, thermal conductivity, and thermal expansion are also specified.
+
+Boundary Conditions:
+- Fixed temperature boundary conditions on all sides.
+- Free slip boundary conditions on the left, right, and bottom boundaries.
+- Free surface boundary condition on the top.
+
+Initial Conditions:
+- Initial temperature is a hot blob in the center of the domain.
+
+Numerical:
+- Uses a CFL number of 1.0 and limits the maximum time step increase.
+- Disables adaptive mesh refinement, using a fixed global refinement of 5.
+
+Postprocessing:
+- Outputs visualization data, velocity statistics, and topography.
+- Writes output every 1 Myr of simulation time.
+
+The key aspects of this model are the use of an external material model plugin, the free surface deformation, and the influence of the viscous crust on the surface topography.

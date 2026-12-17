@@ -1,0 +1,7 @@
+Generate a 2D spherical shell mantle convection model using the GPlates boundary velocity interface. The geometry is a spherical shell with inner radius 3481000 m and outer radius 6336000 m. Use the simple material model with a viscosity of 1e22 Pa·s, thermal viscosity exponent of 5.0, and reference temperature of 1600 K. Apply a radial constant gravity model with magnitude 10 m/s².
+
+Set fixed temperature boundary conditions on both the top and bottom boundaries using the spherical constant model: inner temperature 2600 K, outer temperature 273 K. Use an adiabatic initial temperature model with a top boundary layer age of 50 Myr.
+
+For boundary velocities, prescribe tangential velocity on the bottom boundary and use the GPlates model on the top boundary. Configure the GPlates model with data directory pointing to boundary-velocity/gplates/, velocity file 'current_day.gpml', data file time step 1e6 years, lithosphere thickness 660000 m, and two reference points in spherical coordinates (1.5708,4.87) and (1.5708,5.24).
+
+Set the simulation to run for 300 million years using years as the time unit. Use adaptive mesh refinement with initial global refinement level 5, initial adaptive refinement 1, temperature-based refinement strategy, and mesh refinement every 2 time steps. Configure postprocessing to include visualization (VTU format, output every 1e6 years), velocity statistics, temperature statistics, heat flux statistics, and depth average outputs. Set the adiabatic surface temperature to 1600 K and output directory to 'output-gplates-2d'.

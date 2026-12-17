@@ -1,0 +1,2 @@
+# Preserve the imported upstream parameter files verbatim.
+*.prm -text -whitespace

@@ -1,0 +1,28 @@
+Generate an ASPECT parameter file for a 2D continental extension model with the following specifications:
+
+1. **Geometry**: Use a box model with dimensions of 200 km in the x-direction and 100 km in the y-direction, with 10 repetitions in the x-direction and 5 in the y-direction.
+
+2. **Formulation**: Implement the Boussinesq approximation.
+
+3. **Material Model**: Use a visco plastic model with specific parameters for background material and compositional fields, including reference temperature, minimum and maximum viscosity, and dislocation creep parameters.
+
+4. **Boundary Conditions**:
+   - **Velocity**: Prescribed velocity on the left and right boundaries as a function, with a vertical velocity at the base.
+   - **Temperature**: Fixed temperatures at the top (273 K) and bottom (1613 K) boundaries.
+   - **Composition**: Fixed composition at the bottom boundary, with a function defining initial composition values.
+
+5. **Initial Conditions**: Define initial temperature and composition using functions that specify values based on coordinates.
+
+6. **Mesh Refinement**: Set initial global refinement to 3 and adaptive refinement to ensure high resolution in areas undergoing brittle deformation.
+
+7. **Gravity Model**: Use a vertical gravity model with a magnitude of 9.81 m/s².
+
+8. **Postprocessing**: Include various postprocessors such as basic statistics, composition statistics, heat flux densities, and visualization outputs.
+
+9. **Solver Parameters**: Use the block AMG solver type with specified tolerances and steps.
+
+10. **Mesh Deformation**: Implement a free surface with normal projection and diffusion applied to the free surface.
+
+11. **Output Settings**: Set the output directory to "output-continental_extension" and configure the output format for visualization.
+
+Ensure to include all necessary subsections and parameters as specified in the original ASPECT parameter file.

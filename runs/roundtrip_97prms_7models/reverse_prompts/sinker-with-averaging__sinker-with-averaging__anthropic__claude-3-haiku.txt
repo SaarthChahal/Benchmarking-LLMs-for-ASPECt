@@ -1,0 +1,25 @@
+This ASPECT parameter file sets up a 2D box geometry model with the following key features:
+
+Geometry:
+- 2D box domain with unit extents in both x and y directions
+
+Material Model:
+- Simple material model with constant reference density, viscosity, thermal expansion, and composition-dependent density
+
+Boundary Conditions:
+- Zero velocity boundary conditions on all sides
+
+Gravity:
+- Constant vertical gravity with magnitude of 1
+
+Compositional Fields:
+- 1 compositional field with an initial step-function distribution, where the composition is 1 in the center and 0 outside a circular region
+
+Mesh Refinement:
+- Initial global refinement of 6 levels, no adaptive refinement
+
+Postprocessing:
+- Visualization output in VTU format, including density and viscosity fields
+- Velocity and composition statistics
+
+This model appears to be a simple sinker-type problem, where the compositional field drives the flow due to the density difference. The temperature field is not active in this case.

@@ -1,0 +1,129 @@
+```plaintext
+set Dimension = 2
+set Adiabatic surface temperature = 1600
+set Maximum time step = 1e6
+set Output directory = output-global_no_melt
+set Use years instead of seconds = true
+set End time = 2e8
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance = 1e-8
+    set Number of cheap Stokes solver steps = 100
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = left, right, top, bottom
+end
+
+subsection Discretization
+  subsection Stabilization parameters
+    set beta = 0.5
+    set cR = 1
+  end
+end
+
+subsection Initial temperature model
+  set List of model names = adiabatic, function
+
+  subsection Adiabatic
+    set Age bottom boundary layer = 7e8
+    set Age top boundary layer = 7e7
+
+    subsection Function
+      set Function expression = 0;0
+    end
+  end
+
+  subsection Function
+    set Function constants = r=350000, amplitude=50
+    set Function expression = if((x-2900000)*(x-2900000)+y*y<r,amplitude,0)
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, bottom
+  set List of model names = initial temperature
+
+  subsection Initial temperature
+    set Minimal temperature = 293
+    set Maximal temperature = 3900
+  end
+end
+
+subsection Geometry model
+  set Model name = box
+
+  subsection Box
+    set X extent = 8700000
+    set Y extent = 2900000
+    set X repetitions = 3
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Material model
+  set Model name = melt global
+
+  subsection Melt global
+    set Thermal conductivity = 4.7
+    set Reference solid density = 3400
+    set Thermal expansion coefficient = 2e-5
+    set Reference shear viscosity = 5e21
+    set Thermal viscosity exponent = 7
+    set Reference temperature = 1600
+    set Solid compressibility = 4.2e-12
+  end
+end
+
+subsection Mesh refinement
+  set Initial adaptive refinement = 2
+  set Initial global refinement = 5
+  set Strategy = minimum refinement function, boundary
+  set Time steps between mesh refinement = 0
+
+  subsection Minimum refinement function
+    set Function expression = 5
+  end
+
+  subsection Boundary
+    set Boundary refinement indicators = top, bottom
+  end
+end
+
+subsection Heating model
+  set List of model names = adiabatic heating
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, composition statistics, velocity statistics, temperature statistics, melt statistics, depth average
+
+  subsection Visualization
+    set List of output variables = material properties, nonadiabatic temperature
+    set Number of grouped files = 0
+    set Output format = vtu
+    set Time between graphical output = 6e5
+
+    subsection Material properties
+      set List of material properties = density, viscosity, melt fraction
+    end
+  end
+
+  subsection Depth average
+    set Number of zones = 12
+    set Time between graphical output = 6e5
+  end
+end
+
+subsection Checkpointing
+  set Time between checkpoint = 1700
+end
+```

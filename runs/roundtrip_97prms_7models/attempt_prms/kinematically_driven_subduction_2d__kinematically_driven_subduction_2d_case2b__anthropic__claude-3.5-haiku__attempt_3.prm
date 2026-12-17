@@ -1,0 +1,51 @@
+Based on the context and validation feedback, here's a repaired ASPECT .prm file:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1
+    set Y extent = 1
+  end
+end
+
+subsection Material model
+  set Model name = multicomponent
+  subsection Multicomponent
+    set Reference temperature = 473.15
+    set Densities = 3290.66, 3000.0, 3000.0, 3250.0, 3250.0, 3290.66, 3290.66, 3200.0
+    set Thermal expansivities = 2.5e-5
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function expression = 1573.15
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = box
+  subsection Box
+    set Bottom temperature = 1573.15
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top
+end
+
+subsection Postprocess
+  subsection Visualization
+    set Output format = vtu
+    set Time between graphical output = 1e5
+  end
+end

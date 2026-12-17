@@ -1,0 +1,7 @@
+Generate an ASPECT parameter file for a 2D convection model in a quadratic box with a phase transition at a depth of 675 km. The model uses the Boussinesq approximation and includes a nonlinear solver with a maximum of 500 iterations. Set the end time to 2e8 and the output directory to "christensen_yuen". The geometry model is defined as a box with extents of 1350000 in both X and Y directions. 
+
+For the initial temperature model, use a function that creates a temperature profile with conductive boundary layers and sinusoidal perturbations. The boundary temperature model should fix temperatures at the top (0 K) and bottom (1000 K) boundaries, while the boundary velocity model should apply tangential velocity conditions at the top, bottom, left, and right boundaries. 
+
+Include a gravity model with a vertical magnitude of 10. The material model should be a latent heat model with specific parameters for reference temperature, density, and thermal conductivity, along with a defined phase transition at the specified depth. 
+
+Set the mesh refinement with an initial global refinement of 6 and no adaptive refinement. The termination criteria should include both end time and steady state heat flux, with specific settings for the steady state condition. Finally, postprocess the results with various statistics and visualization outputs, specifying the time between graphical outputs and the list of output variables.

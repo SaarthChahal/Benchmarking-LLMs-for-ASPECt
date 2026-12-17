@@ -1,0 +1,38 @@
+Here's a concise reverse-engineering prompt for this ASPECT model:
+
+Generate a 2D box domain convection model with the following key characteristics:
+
+Geometry:
+- 2D rectangular box
+- Dimensions: 2 units wide by 1 unit tall
+- Vertical gravity
+
+Physics:
+- Thermal convection with compositional fields
+- Two compositional fields
+- Temperature boundary conditions: 1 at bottom, 0 at top
+- Initial temperature with vertical gradient
+- Initial composition: first field fills bottom half, second field empty
+
+Boundary Conditions:
+- Top boundary: prescribed time-varying velocity (sinusoidal spreading center motion)
+- Horizontal boundaries (left, right, bottom): free slip
+- Temperature fixed at top and bottom
+
+Material Model:
+- Composition reaction model
+- Thermal conductivity: 1e-6
+- Thermal expansion coefficient: 1e-4
+- Base viscosity: 1
+- Density differentials for compositional fields: ±5
+- Reaction depth: 0.2
+
+Numerical Setup:
+- Global mesh refinement: 5 levels
+- No adaptive refinement
+- Simulation time: 0 to 20 (non-dimensional time units)
+
+Postprocessing:
+- Visualization output every 0.1 time units
+- Output material properties (density)
+- Temperature and heat flux statistics tracking

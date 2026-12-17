@@ -1,0 +1,42 @@
+Here's a concise reverse-engineering prompt for this ASPECT model:
+
+Generate a 2D spherical shell mantle convection model with the following key characteristics:
+
+Geometry and Dimension:
+- 2D spherical shell geometry
+- Inner radius: 3,481 km
+- Outer radius: 6,336 km
+
+Physics and Formulation:
+- Anelastic liquid approximation
+- Uses Birch-Murnaghan equation of state
+- Adiabatic heating and shear heating included
+- Plate velocity boundary conditions using GPlates data
+
+Boundary and Initial Conditions:
+- Top and bottom boundaries have fixed temperatures
+- Top boundary temperature: 273 K
+- Bottom boundary temperature: 3,500 K
+- Initial temperature follows adiabatic profile with thermal boundary layers
+- Top boundary has plate velocities from current-day GPlates data
+- Bottom boundary is tangential velocity
+
+Material and Thermal Properties:
+- Material model uses ASCII reference profile
+- Thermal viscosity exponent: 10.0
+- Viscosity prefactors: [1.0, 0.1, 1.0, 10.0]
+- Thermal properties loaded from external ASCII data files
+
+Numerical Setup:
+- Time units in years
+- Total simulation time: 263 million years
+- Adaptive mesh refinement based on temperature
+- Initial global refinement: 5 levels
+- Refinement fraction: 0.4
+- Coarsening fraction: 0.05
+
+Postprocessing:
+- Visualization output
+- Velocity, temperature, and heat flux statistics
+- Depth averaging
+- Material properties and adiabatic state tracking

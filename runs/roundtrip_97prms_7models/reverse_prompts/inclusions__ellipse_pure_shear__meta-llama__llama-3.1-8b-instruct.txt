@@ -1,0 +1,3 @@
+Here is the natural-language prompt that another model could use to regenerate the same model:
+
+"Generate a 2D ASPECT model with an elliptical domain, using the 'pure shear' boundary velocity model, where the velocity is prescribed on the left and right boundaries as a function of x, and on the bottom and top boundaries as a function of y. The function is defined as if (x<0.5, v, -v) and if (y<0.5, -v, v), where v is a constant value of 0.5. The output directory should be 'output-ellipse-pure-shear'."

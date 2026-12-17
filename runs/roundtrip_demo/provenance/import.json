@@ -1,0 +1,30 @@
+{
+  "imported_at_utc": "2026-12-17T16:29:19.841868+00:00",
+  "origin": "Original Latest/runs/roundtrip_demo",
+  "rows": 4,
+  "models": {
+    "deepseek/deepseek-v3.2": 2,
+    "qwen/qwen3-32b": 2
+  },
+  "original_pipeline_files": 14,
+  "original_pipeline_bytes": 210379,
+  "excluded_solver_files": 0,
+  "excluded_solver_bytes": 0,
+  "summary_paths": "summary.json is a run-relative projection; provenance/summary.original.json preserves the original bytes.",
+  "original_sha256": {
+    "run_manifest.json": "5551b826276aabf3d530e430280987a3e9fd57b02e225352c1a42edfc50a44a2",
+    "summary.json": "33f4f5fba4c15d0c89a7dcff1dd752b108376bf65fd723e6109e0cc11b8bfdab",
+    "regenerated_prms/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.prm": "a6ca5cf37f4aa126158318b34caa34a0cde75e1a426a7cfe21d00497ea4aa66e",
+    "regenerated_prms/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.prm": "75d53232a88fb760cbab7da4b1fc9a751f55106f770251fe9a9ae11617aea6c0",
+    "regenerated_prms/allken_et_al_2012_rift_interaction__allken__deepseek__deepseek-v3.2.prm": "248ea955b7a3e330d07b951889d2e166b96b434ac824a888f10b3ce765822b47",
+    "regenerated_prms/allken_et_al_2012_rift_interaction__allken__qwen__qwen3-32b.prm": "8b70bead188206162706461c6efa807a79b182b96424b67da2694beb02011a22",
+    "reverse_prompts/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2.txt": "153ee584998dff5e1939fe528720db3ee2ac0d7b41aab54f7517b95e8c2e5bfd",
+    "reverse_prompts/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b.txt": "9f2f66abf2344b21c78033287321027f4627ecf1c2a45af0e4111893d4fbe6cd",
+    "reverse_prompts/allken_et_al_2012_rift_interaction__allken__deepseek__deepseek-v3.2.txt": "6e041357e7f75145376743eb67576837b0512f89550171ecc1cb609c482c7563",
+    "reverse_prompts/allken_et_al_2012_rift_interaction__allken__qwen__qwen3-32b.txt": "6a584827fa92af826baec5f05066bef493c5d24591ebd4cf9886019a8d93c296",
+    "logs/2d_annulus_visualization__2d_annulus_example__deepseek__deepseek-v3.2__prompts.json": "322a93c0b0fea9247ec42a8762866aefe5155b019d610a897c734b590c0d84be",
+    "logs/2d_annulus_visualization__2d_annulus_example__qwen__qwen3-32b__prompts.json": "ff6dd0e096246af79fa1ed979581a986a0a5c1514dc360f7ac89693eadc0bd21",
+    "logs/allken_et_al_2012_rift_interaction__allken__deepseek__deepseek-v3.2__prompts.json": "da6021e0dfbcd6061310fcc006d82b4273ffc7413d725d18717f9c450dad1704",
+    "logs/allken_et_al_2012_rift_interaction__allken__qwen__qwen3-32b__prompts.json": "ef33e18f9c725911b0f11a07aaf71aaa2c309d80dc1440731be3c414ff9cace5"
+  }
+}

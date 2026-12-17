@@ -1,0 +1,21 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 2 and use a box geometry model with extents of 1 in both the X and Y directions.
+
+2. **Solver Settings**: Use a nonlinear solver scheme of "iterated Advection and Stokes" and set the output directory to "output-ellipse-pure-shear-NL". In the solver parameters, specify that the number of cheap Stokes solver steps is 0.
+
+3. **Gravity Model**: Implement a vertical gravity model with a magnitude of 0.
+
+4. **Initial Temperature Model**: Use a function model for the initial temperature, with a function expression set to 1.
+
+5. **Compositional Fields**: Define one compositional field and use a function model for the initial composition. Set variable names to x, y, z, and specify function constants a=0.2, b=0.1, phi=0.52359877559. The function expression should be defined as a conditional expression based on the ellipse equation.
+
+6. **Mesh Refinement**: Set initial adaptive refinement to 3, initial global refinement to 7, a refinement fraction of 0.75, and use a strategy based on velocity and composition.
+
+7. **Postprocessing**: Include visualization and velocity statistics as postprocessors. For visualization, output material properties and strain rate, with material properties including density and viscosity.
+
+8. **Boundary Conditions**: For the boundary velocity model, specify prescribed velocity boundary indicators for the left, right, bottom, and top boundaries, using a function model. Set variable names to x and y, with function constants v=0.5, and define the function expression based on the conditions for x and y.
+
+9. **Material Model**: Use a visco plastic material model. Set the reference temperature to 273, minimum strain rate to 1.e-2, reference strain rate to 1, minimum viscosity to 1e-3, maximum viscosity to 1e3, and specify densities and thermal expansivities. Use a harmonic viscosity averaging scheme and a dislocation viscous flow law. Set prefactors, stress exponents, activation energies, and activation volumes for dislocation creep, and define cohesions.
+
+Ensure that all parameters are correctly nested within their respective subsections, using the appropriate ASPECT syntax.

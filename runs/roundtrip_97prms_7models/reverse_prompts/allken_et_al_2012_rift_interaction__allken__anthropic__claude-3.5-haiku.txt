@@ -1,0 +1,37 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 3D geodynamic model of lithospheric deformation with the following key characteristics:
+
+Geometry:
+- 3D Cartesian box domain
+- 210 km x 210 km x 30 km
+- 7 repetitions in X and Y, 1 in Z direction
+
+Physics:
+- Free surface deformation
+- Visco-plastic material rheology
+- Strain weakening mechanism
+- Background strain rate of ~1.51e-15
+- Imposed velocity boundary conditions
+
+Compositional Fields:
+- 3 fields: non-initial plastic strain, plastic strain, lower crust
+- Initial composition defined by spatial function
+- Strain weakening between 0.25-1.25 plastic strain
+
+Boundary Conditions:
+- Prescribed horizontal velocity on left and right boundaries
+- Tangential velocity on front, back, bottom
+- Free surface top boundary
+- Isothermal initial condition at 293K
+- Fixed temperature on all boundaries
+
+Numerical Setup:
+- 5 million year simulation
+- Adaptive mesh refinement
+- Strain rate refinement strategy
+- Nonlinear solver with tolerance 1e-4
+
+Postprocessing:
+- Visualize material properties, strain rate
+- Track composition, velocity, and topography statistics

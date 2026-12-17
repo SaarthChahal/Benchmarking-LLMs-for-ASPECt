@@ -1,0 +1,24 @@
+Generate an ASPECT parameter file for a 3D Stokes benchmark model with the following specifications:
+
+1. **Geometry**: The model is a box with dimensions of 2890000 meters in each direction (X, Y, Z). Use the `box` geometry model.
+
+2. **Boundary Conditions**: Implement free slip boundary conditions on all six sides of the box. Use the `Boundary velocity model` with `Tangential velocity boundary indicators` set to `left, right, front, back, bottom, top`.
+
+3. **Material Model**: Use the `simple` material model with the following parameters:
+   - Reference density: 3300 kg/m³
+   - Viscosity: 1e22 Pa·s
+   - Density differential for compositional field 1: 100 kg/m³.
+
+4. **Gravity Model**: Use the `vertical` gravity model with a magnitude of 9.81 m/s².
+
+5. **Initial Temperature Model**: Set the initial temperature model to a constant value of 0 using the `function` model.
+
+6. **Compositional Fields**: Define a single compositional field with an initial value of 1 inside a sphere of radius 200000 meters centered at (1445000, 1445000, 1445000) and 0 outside. Use the `Initial composition model` with the `function` model.
+
+7. **Mesh Refinement**: Set the initial adaptive refinement and global refinement to 4, with a refinement fraction of 0.2 and a strategy based on velocity.
+
+8. **Postprocessing**: Include visualization and velocity statistics as postprocessors. For visualization, output the material properties, specifically density and viscosity.
+
+9. **Global Parameters**: Set the start and end time to 0 to enforce a single time step, and specify the output directory as `output-stokes`. 
+
+Ensure to follow the ASPECT parameter file syntax, using `set` for parameters and `subsection` for structured sections.

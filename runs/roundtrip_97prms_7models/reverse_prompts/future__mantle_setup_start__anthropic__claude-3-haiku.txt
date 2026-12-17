@@ -1,0 +1,31 @@
+This ASPECT parameter file sets up a 2D model for melt transport within the lowermost mantle.
+
+Geometry and Dimension:
+- The model has a 2D box geometry with dimensions of 600,000 x 200,000 meters.
+
+Formulation and Major Physics:
+- The model includes melt transport, with a melt scaling factor threshold of 1e20 to initially disable melt transport.
+- The model includes adiabatic heating, shear heating, and latent heat of melting.
+- The material model is the "melt boukare" model, which includes melting and freezing.
+
+Material Model:
+- The material model is the "melt boukare" model, with specified reference viscosities, permeability, and melting temperatures.
+
+Boundary Conditions:
+- The bottom, left, and right boundaries have tangential velocity boundary conditions.
+- The top and bottom boundaries have fixed temperature boundary conditions.
+- The top boundary has a fixed composition boundary condition.
+
+Initial Conditions:
+- The initial temperature is an adiabatic profile with a function-based perturbation.
+- The initial composition includes 3 compositional fields: porosity, molar Fe in solid, and molar Fe in melt.
+
+Mesh Refinement:
+- The initial global refinement is 4, with 2 levels of initial adaptive refinement.
+- Refinement is based on composition thresholds and a minimum refinement function.
+
+Postprocessing:
+- The model outputs velocity, temperature, heat flux, and composition statistics.
+- Visualization output includes material properties, non-adiabatic temperature, melt fraction, and melt material properties.
+
+This model is set up to run until 1.5e8 years, at which point it can be restarted with the melt scaling factor threshold reduced to enable melt transport.

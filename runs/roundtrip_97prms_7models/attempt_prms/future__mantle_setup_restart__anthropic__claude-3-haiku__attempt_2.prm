@@ -1,0 +1,58 @@
+Here is the repaired ASPECT parameter file using the provided context:
+
+set Dimension = 2
+
+subsection Geometry model
+  set Model name = spherical shell
+  subsection Spherical shell
+    # no additional parameters
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = bottom, top
+  set List of model names = spherical constant
+  subsection Spherical constant
+    set Bottom temperature = 1600
+    set Top temperature = 273
+  end
+end
+
+subsection Boundary velocity model
+  set Tangential velocity boundary indicators = bottom, top
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Coordinate system = spherical
+    set Variable names = r,phi
+    # temperature function goes here
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Reference viscosity = 1e21
+  end
+end
+
+subsection Gravity model
+  set Model name = radial constant
+  subsection Radial constant
+    set Magnitude = 9.81
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 2
+  set Initial adaptive refinement = 0
+end
+
+subsection Postprocess
+  subsection Visualization
+    set List of output variables = temperature, velocity
+    set Output format = vtu
+  end
+end

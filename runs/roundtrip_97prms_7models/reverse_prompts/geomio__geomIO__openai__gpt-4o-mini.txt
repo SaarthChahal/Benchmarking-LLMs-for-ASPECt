@@ -1,0 +1,31 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: The model is a 2D box with dimensions set to X extent = 7350 m and Y extent = 10500 m. Use the geometry model named "box".
+
+2. **Initial Conditions**:
+   - **Temperature**: Use an adiabatic model with amplitude = 300 and radius = 250000.
+   - **Composition**: Include one compositional field that reads values from an ASCII data file. The model name is "ascii data" with data directory set to `$ASPECT_SOURCE_DIR/data/initial-composition/ascii-data/test/` and data file name as "jelly.txt".
+
+3. **Boundary Conditions**:
+   - **Temperature**: Fixed temperature boundary indicators are set to "top" and "bottom".
+   - **Velocity**: Prescribed velocity boundary indicators are set to "bottom:function", "left:function", "right:function", and "top:function", with the function expression defined as "1;0".
+
+4. **Gravity**: Use a vertical gravity model with magnitude = 10.
+
+5. **Material Model**: The model is "simple" with viscosity set to 1e21.
+
+6. **Mesh Refinement**: 
+   - Refinement fraction = 0.99
+   - Coarsening fraction = 0
+   - Initial global refinement = 5
+   - Initial adaptive refinement = 4
+   - Time steps between mesh refinement = 0
+   - Strategy = "composition".
+
+7. **Postprocessing**: Include postprocessors for velocity statistics, temperature statistics, heat flux statistics, and visualization. Set the time between graphical output to 0.01.
+
+8. **Output Settings**: Set the output directory to "output-geomIO".
+
+9. **Time Settings**: Use years instead of seconds and set the end time to 0. The adiabatic surface temperature is set to 1613.0. 
+
+Ensure that all parameters are correctly nested under their respective subsections and follow the ASPECT syntax rules.

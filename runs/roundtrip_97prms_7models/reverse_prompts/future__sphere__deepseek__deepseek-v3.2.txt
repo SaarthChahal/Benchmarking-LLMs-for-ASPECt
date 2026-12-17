@@ -1,0 +1,17 @@
+Generate a 2D spherical convection model in ASPECT with the following specifications:
+
+- **Geometry**: Use a 2D sphere geometry with a radius of 1,250,000 meters.
+- **Formulation**: Solve for thermal convection with a simple material model.
+- **Material Model**: Use the "simple" material model with a constant viscosity of 1e20 Pa·s and a thermal expansion coefficient of 4e-5 1/K.
+- **Boundary Conditions**:
+  - Temperature: Fixed temperature of 0.0 on the top boundary (boundary indicator "top").
+  - Velocity: Tangential velocity allowed on the top boundary; all other boundaries are free-slip.
+- **Initial Conditions**: Initial temperature defined by a radial function: 100 K everywhere except within a circular region of radius 100,000 meters centered at (500,000, 500,000), where it is 0 K.
+- **Gravity Model**: Use a radial linear gravity model with magnitude 0.0 at the bottom (center) and 4.5 m/s² at the surface.
+- **Nullspace Removal**: Remove net rotation nullspace.
+- **Mesh Refinement**: Start with 5 levels of global refinement and 2 levels of adaptive refinement based on temperature; refine every 15 time steps.
+- **Postprocessing and Output**:
+  - Output directory: "output-sphere".
+  - Use years as the time unit (End time = 5.0e8 years).
+  - Postprocessors: visualization (VTU format, output every 1e6 years), velocity statistics, temperature statistics, and heat flux statistics.
+- **Solver and Termination**: Default solver settings; run until the end time.

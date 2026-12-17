@@ -1,0 +1,32 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Generate a 2D thermal convection model with active compositional fields in a rectangular box domain. Use the following key specifications:
+
+- Dimensions: 2D box, 2 units wide by 1 unit tall
+- Time: Run for 20 time units (not using years)
+- Boundary Conditions:
+  * Temperature: Fixed bottom at 1, top at 0
+  * Velocity: Tangential on bottom/sides, prescribed top velocity with sinusoidal time variation
+  * Gravity: Vertical
+
+- Material Model: Simple model with:
+  * Thermal conductivity: 1e-6
+  * Thermal expansion: 0.01
+  * Viscosity: 1
+  * Density depends linearly on compositional field
+
+- Compositional Fields:
+  * 2 fields
+  * First field active in bottom 20% of domain
+  * Second field active in top 20% of domain
+
+- Mesh: 
+  * Global refinement level 5
+  * No adaptive refinement
+
+- Postprocessing:
+  * Visualization output
+  * Temperature and composition statistics
+  * Output material properties (density)
+
+Capture the active compositional density dependence and the time-varying prescribed top boundary velocity.

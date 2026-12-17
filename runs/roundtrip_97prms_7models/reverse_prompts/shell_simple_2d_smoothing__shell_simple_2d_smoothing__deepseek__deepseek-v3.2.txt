@@ -1,0 +1,27 @@
+Generate a 2D spherical shell convection model with artificial viscosity smoothing, a compositional field, and shear heating.
+
+**Geometry:** Use a spherical shell geometry with inner radius 3481000 m, outer radius 6336000 m, and opening angle 90 degrees.
+
+**Formulation:** Set dimension to 2. Use a temperature polynomial degree of 2. Enable artificial viscosity smoothing in the stabilization parameters.
+
+**Material Model:** Use the simple material model with thermal expansion coefficient 4e-5 and viscosity 1e22.
+
+**Boundary Conditions:**  
+- Velocity: Zero velocity at the bottom boundary; tangential velocity at top, left, and right boundaries.  
+- Temperature: Fixed temperatures at top and bottom boundaries using the spherical constant model with inner temperature 4273 K and outer temperature 973 K.
+
+**Initial Conditions:**  
+- Temperature: Use the spherical hexagonal perturbation initial temperature model.  
+- Composition: Use a function initial composition model with one compositional field, defined as a radial step function: if sqrt(x*x+y*y) < 4000000, set to 1, else 0.
+
+**Compositional Fields:** Set number of compositional fields to 1.
+
+**Mesh Refinement:** Initial global refinement level 6, initial adaptive refinement 0, refinement strategy based on temperature.
+
+**Gravity Model:** Use the ascii data gravity model.
+
+**Heating Model:** Include shear heating.
+
+**Postprocessing:** Include visualization (vtu format, output every 1e6 seconds), velocity statistics, temperature statistics, heat flux statistics, and depth average (output every 115 seconds).
+
+**Output:** Set output directory to "output-shell_simple_2d_smoothing". End time is 1.5e16 seconds. Do not use years instead of seconds.

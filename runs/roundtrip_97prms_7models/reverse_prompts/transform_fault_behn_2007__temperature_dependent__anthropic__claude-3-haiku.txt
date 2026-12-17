@@ -1,0 +1,10 @@
+Here is a concise prompt that could be used to regenerate the same ASPECT model:
+
+The model represents a 3D mid-ocean ridge with a transform fault, specifically reproducing the setup of Behn et al., 2007. It uses a 3D Cartesian geometry with a temperature-dependent viscosity material model. The key features are:
+
+- Dimension: 3D
+- Geometry: Cartesian transform fault, using a World Builder file
+- Material Model: Visco-plastic with temperature-dependent diffusion creep parameters (activation energy 250 kJ/mol, scaled prefactor)
+- Output Directory: "transform-fault-behn-2007-temperature-dependent"
+
+The model is designed to capture the thermal structure of oceanic transform faults as described in the Behn et al., 2007 publication.

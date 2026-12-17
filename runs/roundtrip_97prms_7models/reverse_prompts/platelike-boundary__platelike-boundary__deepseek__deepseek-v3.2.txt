@@ -1,0 +1,23 @@
+Generate a 2D convection model in a rectangular box domain with prescribed temporally variable velocity boundary conditions along the top boundary.
+
+**Geometry:** Use a 2D box geometry with extents 2.0 in x-direction and 1.0 in y-direction.
+
+**Formulation:** Solve for thermal convection with incompressible Stokes flow.
+
+**Material Model:** Use the "simple" material model with constant viscosity (1.0), thermal conductivity (1e-6), and thermal expansion coefficient (1e-4).
+
+**Boundary Conditions:**
+- Temperature: Fixed temperatures at bottom (1.0) and top (0.0) boundaries.
+- Velocity: Free-slip (tangential velocity) on left, right, and bottom boundaries. Prescribed velocity on the top boundary using a function that models a moving spreading center: `if(x > 1 + sin(0.5*pi*t), 1, -1)` in x-direction, zero in y-direction, with variable names `x,z,t`.
+
+**Initial Conditions:** Initial temperature varies linearly with depth: `(1-z)`.
+
+**Gravity Model:** Use vertical gravity with default strength.
+
+**Mesh Refinement:** Initial global refinement level 5, no adaptive refinement.
+
+**Postprocessing and Output:**
+- Output directory: `output-platelike-boundary`.
+- Postprocessors: visualization, temperature statistics, heat flux statistics.
+- Visualization output every 0.1 time units.
+- Simulation runs from time 0 to 20 (in seconds, not years).

@@ -1,0 +1,29 @@
+Generate an ASPECT parameter file for a thermochemical plume model using the multicomponent Steinberger material model, based on the setup described in Dannberg and Sobolev (2015). The model should have the following specifications:
+
+1. **Geometry**: Use a spherical shell geometry with an inner radius of 3481000 m, an outer radius of 6371000 m, and an opening angle of 90 degrees.
+
+2. **Dimension**: Set the dimension to 3.
+
+3. **Output Settings**: Set the output directory to "output-multicomponent-steinberger", with a CFL number of 1.0, an end time of 3e8 years, an adiabatic surface temperature of 1600.0 K, and enable the use of years instead of seconds.
+
+4. **Compositional Fields**: Define one compositional field named "basalt_fraction" of type "chemical composition".
+
+5. **Initial Composition Model**: Use a function model with a Cartesian coordinate system. Define the function constants (a, size, k, c) and the function expression to prescribe the initial composition.
+
+6. **Material Model**: Set the model name to "Steinberger" and include the necessary data directory and material file names. Specify the lateral and radial viscosity file names, enable bilinear interpolation, and set the thermal conductivity formulation to pressure-temperature dependent.
+
+7. **Initial Temperature Model**: Use a combination of adiabatic and function models to define the initial temperature. Set the model operators to "add" and specify the necessary parameters and expressions for both models.
+
+8. **Boundary Temperature Model**: Use a spherical constant model with fixed temperature boundary indicators set to 0 and 1, with inner and outer temperatures of 3550 K and 288 K, respectively.
+
+9. **Boundary Velocity Model**: Set tangential velocity boundary indicators to "top", "bottom", "left", and "right" for free slip conditions.
+
+10. **Gravity Model**: Use a radial constant model with a magnitude of 9.81 m/s².
+
+11. **Heating Model**: Include adiabatic heating.
+
+12. **Mesh Refinement**: Set initial adaptive refinement to 1, initial global refinement to 7, and define refinement and coarsening fractions, along with the strategy based on temperature.
+
+13. **Postprocessing**: Include various postprocessors such as visualization and statistics, specifying output formats and variables.
+
+Ensure all parameters are correctly nested within their respective subsections and follow ASPECT's strict syntax rules.

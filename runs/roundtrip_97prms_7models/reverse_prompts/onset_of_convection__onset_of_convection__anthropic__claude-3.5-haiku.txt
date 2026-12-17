@@ -1,0 +1,37 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D thermal convection benchmark model in a rectangular box domain representing onset of convection. Use the Boussinesq approximation with the following key characteristics:
+
+Geometry:
+- 2D rectangular box
+- X extent: 9.424777e6 (π * 3e6)
+- Y extent: 3e6
+- X repetitions: 3
+- Y repetitions: 1
+
+Physics:
+- Thermal convection with temperature-dependent density
+- Vertical gravity (10.0 m/s²)
+- Simple material model with temperature-dependent viscosity
+- Boussinesq formulation
+- Initial temperature with sinusoidal perturbation
+
+Boundary Conditions:
+- Bottom boundary temperature: 2500 K
+- Top and side boundaries: 0 K
+- All boundaries have tangential velocity
+- Fixed temperature at bottom and top
+
+Numerical Setup:
+- Initial global mesh refinement: 4
+- Termination: 100 time steps
+- Use years instead of seconds
+- Surface pressure normalization
+- Postprocess with velocity statistics and visualization
+
+Material Properties:
+- Reference density: 4000 kg/m³
+- Specific heat: 1250 J/kg/K
+- Thermal conductivity: 4.0 W/m/K
+- Thermal expansion: 3e-5 1/K
+- Reference viscosity: 1e23 Pa·s

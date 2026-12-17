@@ -1,0 +1,24 @@
+Here is the repaired ASPECT .prm file based on the provided context:
+
+set Dimension = 3
+
+subsection Geometry model
+  set Model name = box
+  subsection Box
+    set X extent = 1
+    set Y extent = 1 
+    set Z extent = 1
+  end
+end
+
+subsection Material model
+  set Model name = CPO-induced anisotropic viscosity
+  subsection CPO-induced Anisotropic Viscosity
+    set Reference viscosity = 1e9
+  end
+end
+
+subsection Initial temperature model
+  set Model name = function
+  subsection Function
+    set Function expression = 1600

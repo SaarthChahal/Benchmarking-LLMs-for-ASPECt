@@ -1,0 +1,16 @@
+Generate an ASPECT parameter file for a 2D simulation of convection in a quarter of a spherical shell. The model should have the following specifications:
+
+1. **Geometry**: Use a spherical shell geometry with an inner radius of 3481000 m, an outer radius of 6336000 m, and an opening angle of 90 degrees.
+2. **Dimension**: Set the dimension to 2.
+3. **Material Model**: Implement a simple material model with a thermal expansion coefficient of 4e-5 and a viscosity of 1e22. Use harmonic average only for viscosity.
+4. **Boundary Conditions**:
+   - **Velocity**: Set zero velocity boundary indicators at the bottom and tangential velocity boundary indicators at the top, left, and right.
+   - **Temperature**: Fix the temperature at the top and bottom boundaries, with an inner temperature of 4273 K and an outer temperature of 973 K using a spherical constant model.
+5. **Initial Conditions**: Use a spherical hexagonal perturbation model for the initial temperature.
+6. **Gravity Model**: Utilize an ASCII data model for gravity.
+7. **Heating Model**: Include shear heating as the heating model.
+8. **Mesh Refinement**: Set initial global refinement to 5, initial adaptive refinement to 4, with a strategy based on temperature and time steps between mesh refinement set to 15.
+9. **Postprocessing**: Include postprocessors for visualization, velocity statistics, temperature statistics, heat flux statistics, and depth average. For visualization, set the output format to VTU, with a time between graphical outputs of 1e6 seconds and no grouping of files. For depth average, also set the time between graphical outputs to 1e6 seconds.
+10. **Solver Parameters**: Use a block GMG type for the Stokes solver.
+
+Additionally, set the end time for the simulation to 1.5e9 years and specify the output directory as `output-shell_simple_2d`. Ensure that the simulation uses years instead of seconds for time measurement.

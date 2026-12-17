@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-16T08:45:33+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&cbfheatflux=1&mf=1&particles=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 768 (on 4 levels)\nNumber of degrees of freedom: 17,184 (6,528+864+3,264+3,264+3,264)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 90+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 1: 0.07359\n\n   Solving Stokes system (GMG)... 83+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 2: 0.019629\n\n   Solving Stokes system (GMG)... 77+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 3: 0.0167545\n\n   Solving Stokes system (GMG)... 66+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 4: 0.00331023\n\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T08:49:09+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&cbfheatflux=1&mf=1&particles=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 768 (on 4 levels)\nNumber of degrees of freedom: 17,184 (6,528+864+3,264+3,264+3,264)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 90+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 1: 0.07359\n\n   Solving Stokes system (GMG)... 83+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 2: 0.019629\n\n   Solving Stokes system (GMG)... 77+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 3: 0.0167545\n\n   Solving Stokes system (GMG)... 66+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 4: 0.00331023\n\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T08:52:53+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&cbfheatflux=1&mf=1&particles=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 768 (on 4 levels)\nNumber of degrees of freedom: 17,184 (6,528+864+3,264+3,264+3,264)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 90+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 1: 0.07359\n\n   Solving Stokes system (GMG)... 83+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 2: 0.019629\n\n   Solving Stokes system (GMG)... 77+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 3: 0.0167545\n\n   Solving Stokes system (GMG)... 66+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 4: 0.00331023\n\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-16T08:56:41+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&GWB=1&cbfheatflux=1&mf=1&particles=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 768 (on 4 levels)\nNumber of degrees of freedom: 17,184 (6,528+864+3,264+3,264+3,264)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 90+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 1: 0.07359\n\n   Solving Stokes system (GMG)... 83+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 2: 0.019629\n\n   Solving Stokes system (GMG)... 77+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 3: 0.0167545\n\n   Solving Stokes system (GMG)... 66+0 iterations.\n      Relative nonlinear residual (Stokes system) after nonlinear iteration 4: 0.00331023\n\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\mantle_convection_with_continents_in_annulus__modelR__deepseek__deepseek-v3.2.prm"
+  }
+]

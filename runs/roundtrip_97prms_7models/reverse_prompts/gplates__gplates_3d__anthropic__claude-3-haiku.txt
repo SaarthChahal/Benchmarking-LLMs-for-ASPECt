@@ -1,0 +1,16 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 3D spherical shell model with the following key features:
+
+- Dimension: 3D
+- Geometry: Spherical shell with inner radius 3481000 m and outer radius 6336000 m
+- Material Model: Simple model with reference viscosity 1e22 Pa·s and thermal viscosity exponent 5.0
+- Boundary Conditions:
+  - Velocity: Prescribed velocity on top using GPlates data, tangential velocity on bottom
+  - Temperature: Fixed temperature of 2600 K on inner boundary, 273 K on outer boundary
+- Initial Conditions: Adiabatic temperature profile with 50 Myr old top boundary layer
+- Gravity: Radial constant with magnitude 10 m/s^2
+- Mesh Refinement: Initial adaptive refinement of 1, initial global refinement of 3, refined every 2 time steps based on temperature
+- Postprocessing: Visualization, velocity/temperature/heat flux statistics, depth averaging
+
+The model is run for 300 Myr using years as the time unit. Output is written to the "output-gplates-3d" directory.

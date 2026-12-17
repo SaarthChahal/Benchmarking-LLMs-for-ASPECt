@@ -1,0 +1,9 @@
+Generate an ASPECT parameter file for a 2D convection model in a box geometry. The model should have a dimension set to 2. The simulation runs for a total time of 0.5 years, with output directed to the "output-convection-box" directory. Normalize pressure at the surface, setting the surface pressure to 0.
+
+Define the geometry using the box model, with extents of 1 in both the X and Y directions. For the initial temperature model, use a function model with a linear temperature profile defined by the variables x and z, incorporating constants p, L, and k.
+
+Set boundary conditions for temperature using the box model, fixing temperatures at the bottom (1) and top (0), while the left and right boundaries are also set to 0. For velocity, allow tangential flow on all sides of the box with zero normal component.
+
+Incorporate a vertical gravity model with a magnitude of 1e4. Use a simple material model with reference density, specific heat, temperature, thermal conductivity, thermal expansion coefficient, and viscosity all set to 1.
+
+Specify the formulation as the Boussinesq approximation. For mesh refinement, set the initial global refinement to 4 and disable adaptive refinement. Finally, configure postprocessing to include velocity statistics, temperature statistics, heat flux statistics, and visualization, with graphical output generated every 0.01 time units. Set the solver parameters with a temperature solver tolerance of 1e-10.

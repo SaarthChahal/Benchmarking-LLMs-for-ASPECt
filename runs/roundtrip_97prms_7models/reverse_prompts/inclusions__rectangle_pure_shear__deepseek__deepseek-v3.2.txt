@@ -1,0 +1,25 @@
+Generate a 2D pure shear deformation model in a rectangular domain.
+
+**Geometry:** Use a box geometry with X extent = 1 and Y extent = 1.
+
+**Formulation:** Standard incompressible Stokes with thermal effects disabled (set "Include adiabatic heating" = false and "Include shear heating" = false). Use a direct solver for the Stokes system.
+
+**Material Model:** Use the "simple" material model with a reference viscosity = 1e21, reference density = 3000, and thermal parameters set to zero (thermal conductivity = 0, thermal expansion coefficient = 0, reference temperature = 0, specific heat = 0). Disable temperature dependence.
+
+**Boundary Conditions:**
+- **Velocity:** Apply prescribed tangential velocities on all boundaries (left, right, bottom, top). Use a function-based model with variable names x,y and a constant v=0.5. The function expression defines pure shear: for the left and right boundaries (x-direction), use `if(x<0.5, v, -v)`; for the bottom and top boundaries (y-direction), use `if(y<0.5, -v, v)`.
+- **Temperature:** No fixed temperature boundaries.
+
+**Initial Conditions:** Uniform initial temperature = 0.
+
+**Mesh Refinement:** Use global refinement with 5 initial global refinement steps.
+
+**Postprocessing & Output:**
+- Enable visualization output every 10 time steps.
+- Set the output directory to "output-rectangle-pure-shear".
+- Include standard postprocessors (temperature statistics, velocity statistics).
+
+**Solver & Termination:**
+- Use a direct Stokes solver.
+- Set the end time = 1e6.
+- Disable adaptive time stepping; use a fixed time step size = 5e4.

@@ -1,0 +1,15 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Generate a 2D geodynamic model of radiogenic heating in a square continental lithosphere domain. Use a box geometry with 1000 km x 1000 km dimensions. Set up a vertical downward flow with prescribed velocities at top and bottom boundaries. Implement constant radiogenic heating at a rate of 1 unit. Use a simple material model with a reference density of 3400 kg/m³ and viscosity of 1e21 Pa·s. Set initial and top boundary temperature to 1000°C. Configure global mesh refinement to level 6. Use vertical gravity at 10 m/s². Output visualization data in VTU format, focusing on material properties like density. Simulate for 2 million years without using seconds-based time.
+
+Key physics:
+- Radiogenic heating
+- Vertical downward flow
+- Thermal boundary condition
+- Simple material rheology
+- Prescribed velocity boundaries
+
+Numerical setup:
+- 2D Cartesian domain
+- Global mesh refinement
+- Visualization postprocessing

@@ -1,0 +1,43 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D geodynamic model of a thermal plume arriving at the base of a lithospheric plate, with the following key characteristics:
+
+Geometry:
+- 2D Cartesian box domain
+- 400 km wide, 200 km deep
+- 2 horizontal repetitions
+
+Thermal Conditions:
+- Fixed bottom and top boundary temperatures
+- Bottom temperature near 1600 K
+- Top temperature near 293 K
+- Initial temperature field with adiabatic background and a Gaussian plume anomaly at the bottom center
+
+Velocity and Boundary Conditions:
+- Free slip on side boundaries
+- Prescribed velocity conditions
+- Traction boundary conditions using initial lithostatic pressure
+- Vertical gravity model
+
+Material Model:
+- Composition reaction material model
+- Temperature-dependent viscosity
+- Thermal expansion coefficient of 1e-4
+- Reference viscosity of 2e19 Pa·s
+- Thermal viscosity exponent of 10.0
+
+Mesh and Refinement:
+- Initial global refinement of 2
+- 4 adaptive refinement steps
+- Refinement strategy focusing on surface and near-surface regions
+
+Simulation Parameters:
+- Total simulation time of 10 million years
+- Time step maximum of 1 million years
+- Output directory for visualization
+
+Postprocessing:
+- Visualization output
+- Temperature statistics
+- Heat flux density calculations
+- Material property tracking

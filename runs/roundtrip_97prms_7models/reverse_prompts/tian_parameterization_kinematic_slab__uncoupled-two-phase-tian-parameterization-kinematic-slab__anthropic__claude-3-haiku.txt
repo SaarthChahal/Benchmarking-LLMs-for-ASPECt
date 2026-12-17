@@ -1,0 +1,14 @@
+Here is a concise prompt that could be used to regenerate the same ASPECT model:
+
+This model simulates a 2D coupled two-phase flow problem with a kinematic slab. The geometry is a box with a prescribed velocity boundary condition on the left side to drive the slab subduction. The model includes the following key features:
+
+- 2D Cartesian geometry
+- Coupled two-phase flow with solid and fluid phases
+- Tian parameterization for melt transport and solid-fluid reactions
+- Kinematic slab with prescribed velocity on the left boundary
+- Compositional fields for solid, fluid, and reaction-related variables
+- Simplified solver settings compared to the fully coupled version
+
+The material model, boundary conditions, initial conditions, and postprocessing are all configured to match the physics of this problem. Mesh refinement is used to resolve the slab and melt transport.
+
+This is a variant of the "coupled-two-phase-tian-parameterization-kinematic-slab" example, with the key difference being that the solid-fluid reactions are not fully coupled - the fluid is only advected with the Darcy velocity.

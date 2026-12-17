@@ -1,0 +1,15 @@
+Generate an ASPECT parameter file for a 2D global mantle convection model that tracks the finite strain tensor. The model should include the following specifications:
+
+- **Geometry**: Use a box model with dimensions of X extent = 8700000, Y extent = 2900000, X repetitions = 3, and X periodic = true.
+- **Material Model**: Implement a finite strain model with no material averaging. The simple model should have thermal conductivity = 4.7, reference density = 3400, thermal expansion coefficient = 2e-5, viscosity = 5e21, thermal viscosity exponent = 7, and reference temperature = 1600.
+- **Boundary Conditions**: Set fixed temperature boundary indicators at the top and bottom with an initial temperature model that ranges from a minimal temperature of 293 to a maximal temperature of 2780. The initial temperature model should be adiabatic with specific parameters for the bottom and top boundary layers.
+- **Compositional Fields**: Include 4 fields named strain_xx, strain_xy, strain_yx, and strain_yy.
+- **Gravity Model**: Use a vertical gravity model with a magnitude of 9.81.
+- **Initial Composition Model**: Define a function model with the expression 1.0;0.0;0.0;1.0 and variable names x,y.
+- **Boundary Velocity Model**: Set tangential velocity boundary indicators at the top and bottom.
+- **Mesh Refinement**: Start with an initial adaptive refinement of 0 and a global refinement of 6.
+- **Postprocessing**: Include visualization, composition statistics, velocity statistics, and temperature statistics, with specific settings for graphical output.
+- **Checkpointing**: Set the time between checkpoints to 1800 seconds.
+- **Run Control**: Set the end time to 6e8, maximum time step to 1e6, and use years instead of seconds for time measurement. The output directory should be specified as output-finite_strain.
+
+Ensure to include all necessary subsections and parameters in the correct ASPECT syntax.

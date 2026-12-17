@@ -1,0 +1,33 @@
+{
+  "started_at_utc": "2026-04-13T14:58:51+00:00",
+  "config_path": "Latest\\config.one_file_annulus.json",
+  "models": [
+    "deepseek/deepseek-v3.2",
+    "qwen/qwen3-32b"
+  ],
+  "max_files": 1,
+  "selected_source_files": [
+    "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\source_prm_dataset\\files\\2d_annulus_visualization__2d_annulus_example.prm"
+  ],
+  "context_files": [
+    "llms.txt",
+    "syntax-guide.md",
+    "structure-guide.md",
+    "README.md",
+    "tasks\\generation.md",
+    "tasks\\reverse.md",
+    "tasks\\repair.md",
+    "docs\\parameter-file-structure.md",
+    "docs\\parameter-documentation-index.md",
+    "docs\\feature-areas.md",
+    "docs\\common-validation-traps.md",
+    "docs\\annulus-shell-notes.md",
+    "examples\\cookbooks-index.md",
+    "examples\\benchmarks-index.md",
+    "examples\\tests-index.md",
+    "examples\\roundtrip-index.md",
+    "comprehensive_metrics\\README.md"
+  ],
+  "max_validation_retries": 3,
+  "validation_image": "geodynamics/aspect:latest"
+}

@@ -1,0 +1,15 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This model simulates instantaneous mantle flow in a 2D spherical shell geometry, using observed geophysical constraints to drive the flow. It includes imposed zones of weakness at plate boundaries and internal buoyancy forces from mantle heterogeneity. The model has the following key features:
+
+- 2D spherical shell geometry with real Earth radii
+- Imposed initial topography from data
+- Compositional fields for grain size, seismic velocities, fault zones, and slab structures
+- Plate boundary locations and craton geometries defined using the Geodynamic World Builder
+- Slab structures and trench weak zones included
+- Diffusion/dislocation creep material model with mid-mantle viscosity layer
+- Adaptive mesh refinement to resolve upper mantle and slab structures
+- Matrix-free solver with geometric multigrid preconditioner
+- Postprocessing for boundary velocities, heat flux, and visualization
+
+The model is based on the '2D_slice_with_faults_and_cratons.prm' example, with additional details on slab structures and initial topography. It is designed to compare the generated mantle flow field at the surface with observed plate motions and deformation.

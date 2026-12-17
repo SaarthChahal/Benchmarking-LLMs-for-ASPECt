@@ -1,0 +1,22 @@
+Generate a 2D convection box model in ASPECT with the following specifications:
+
+- **Geometry**: Use a 2D box geometry with extents 4.2e6 m in x-direction and 3e6 m in y-direction.
+- **Formulation**: Use the Boussinesq approximation.
+- **Material Model**: Use the "simple" material model with constant viscosity (3e24 Pa·s), reference density (3000 kg/m³), thermal conductivity (4.86 W/(m·K)), thermal expansion coefficient (2e-5 1/K), reference specific heat (1000 J/(kg·K)), and reference temperature (0 K).
+- **Gravity Model**: Use a vertical gravity model with magnitude 10.0 m/s².
+- **Initial Temperature**: Use a function-based initial temperature with a linear profile plus a small perturbation. The function uses variables x and y, with constants: p=-0.01, L=4.2e6, D=3e6, pi=3.1415926536, k=1, T_top=273, T_bottom=3600. Expression: T_top + (T_bottom - T_top) * (1 - (y/D) - p * cos(k * pi * x / L) * sin(pi * y / D)).
+- **Boundary Conditions**:
+  - Temperature: Fixed temperatures on top (300 K) and bottom (3300 K) boundaries using the "box" model; left and right boundaries are insulated.
+  - Velocity: Tangential velocity allowed on all boundaries (left, right, bottom, top) with zero normal component.
+- **Mesh Refinement**: Use initial global refinement level 3, no adaptive mesh refinement.
+- **Postprocessing and Output**:
+  - Postprocessors: velocity statistics, temperature statistics, heat flux statistics, visualization, particles, basic statistics.
+  - Visualization output every 1e7 years in VTU format, including material properties.
+  - Particle output every 1e7 years in VTU format, with 1000 particles generated using a random uniform distribution.
+- **Solver Parameters**: Temperature solver tolerance set to 1e-10.
+- **Global Settings**:
+  - Use years instead of seconds.
+  - End time: 3e10 years.
+  - Output directory: "output-tutorial".
+  - Pressure normalization: surface pressure set to 0.
+- **Particles**: Include a particle generator with random uniform distribution for 1000 particles.

@@ -1,0 +1,10 @@
+{
+  "rows": 7,
+  "avg_parse_valid": 0.0,
+  "avg_attempts_used": 4.0,
+  "avg_baseline_to_reverse_f1": 0.9042,
+  "avg_baseline_to_regenerated_f1": 0.9445,
+  "avg_structural_retention_scs": 0.9803,
+  "avg_physics_retention_ratio": 0.9993,
+  "avg_regenerated_category_expectation_score": 1.0
+}

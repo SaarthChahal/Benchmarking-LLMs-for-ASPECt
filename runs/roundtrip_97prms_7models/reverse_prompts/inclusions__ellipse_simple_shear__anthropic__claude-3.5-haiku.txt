@@ -1,0 +1,11 @@
+Here's a concise reverse-engineering prompt for this ASPECT model:
+
+Generate a 2D model of simple shear deformation using a prescribed velocity boundary condition. Set up a rectangular domain where the velocity varies linearly across the vertical midline, with opposite velocities applied to the top and bottom boundaries. Use a function-based boundary velocity model that prescribes horizontal velocities of +0.5 and -0.5 depending on the vertical position. The output directory should be set to "output-ellipse-simple-shear". Ensure the velocity is applied symmetrically across the domain's vertical midpoint, creating a simple shear deformation pattern.
+
+Key details:
+- Dimension: 2D
+- Geometry: Rectangular box
+- Boundary Velocity: Prescribed function-based
+- Velocity Pattern: Linear variation across vertical midline
+- Velocity Magnitude: ±0.5
+- Output Directory: "output-ellipse-simple-shear"

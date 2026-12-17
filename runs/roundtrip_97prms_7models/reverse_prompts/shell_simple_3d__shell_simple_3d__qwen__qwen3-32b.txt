@@ -1,0 +1,15 @@
+Generate a 3D spherical shell convection model with the following specifications:  
+- **Geometry**: Spherical shell with inner radius 3481 km and outer radius 6336 km.  
+- **Material Model**: Simple model with thermal expansion coefficient $4 \times 10^{-5}$ and viscosity $1 \times 10^{22}$ Pa·s.  
+- **Boundary Conditions**:  
+  - **Velocity**: Zero velocity on the bottom boundary; tangential velocity on the top boundary.  
+  - **Temperature**: Fixed temperatures of 1973 K (inner boundary) and 973 K (outer boundary).  
+- **Initial Conditions**: Uniform temperature of 1473 K using a constant function.  
+- **Gravity**: ASCII data-based gravity model.  
+- **Mesh Refinement**: Initial global refinement level 2, adaptive refinement level 3; refine based on temperature every 15 time steps.  
+- **Output**:  
+  - Visualization (VTU format) every $10^6$ years.  
+  - Depth-averaged output every $1.5 \times 10^6$ years.  
+  - Postprocessors: velocity statistics, temperature statistics, heat flux statistics, and depth averaging.  
+- **Time**: Simulation duration $1.5 \times 10^9$ years; use years as the time unit.  
+- **Checkpointing**: Save checkpoints every 50 steps.

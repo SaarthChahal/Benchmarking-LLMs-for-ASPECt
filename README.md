@@ -18,10 +18,13 @@ the supplied files. The example README gives Docker commands and reference value
 | --- | --- |
 | `latest/Pipe.py` | OpenRouter roundtrip generation, ASPECT validation, and repair loop |
 | `latest/` | Retrieval context, task prompts, configuration, and evaluation code |
-| `source_prm_dataset/` | Source ASPECT inputs and provenance catalogs |
+| `source_prm_dataset/` | 97-input and 1,700-input source pools, with provenance catalogs |
 | `examples/annulus/` | Small runnable example and recorded expected output |
-| `runs/` | Recorded run status, runtime, and residual comparison tables |
+| `runs/` | Four recorded pipeline snapshots (692 source/model pairs), plus simulation-analysis tables |
 | `sent/Sent.zip` | Archived VTU comparison tools and analysis results |
+
+See [recorded run coverage and exclusions](runs/README.md) for the imported
+prompts, regenerated inputs, logs, metrics, and original provenance.
 
 The [context-bundle README](latest/README.md) describes the retrieval material;
 it is also used as model context.

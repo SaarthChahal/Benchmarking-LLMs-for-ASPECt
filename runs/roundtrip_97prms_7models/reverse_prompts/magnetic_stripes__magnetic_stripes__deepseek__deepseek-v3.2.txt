@@ -1,0 +1,15 @@
+Generate a 2D mid-ocean ridge model in ASPECT that simulates the creation of magnetic lineations on the seafloor due to geomagnetic field reversals over time. Use a box geometry 400 km wide and 100 km deep, with the origin at x=-200 km. The model runs for 83.5 million years, using years as the time unit.
+
+Load an additional shared library: `./libmagnetic_stripes.so`.
+
+Set up thermal boundary conditions: fixed temperatures at the top (293 K) and bottom (1600 K). For velocity, prescribe a spreading center at the top boundary: left and right sides have outflow/inflow with a function defining symmetric spreading at 1 cm/year, and the top boundary also uses this function. Apply prescribed traction on the left and right vertical boundaries using an initial lithostatic pressure model.
+
+Use a vertical gravity model with magnitude 10 m/s². Initial temperature is constant at 1600 K. Include one compositional field, initialized to zero, with fixed composition at the bottom boundary.
+
+The core physics uses a custom "magnetic stripes" material model. Within this, set a composition reaction model with thermal conductivity 4.7, thermal expansion coefficient 1e-4, and viscosity 1e23. Provide a long list of geomagnetic reversal times (from 83.5 Myr to 0.5 Myr) in the Magnetic stripes model subsection.
+
+For discretization, use discontinuous composition discretization with a limiter, setting global composition bounds between -1 and 1.
+
+Refine the mesh initially with 3 global and 4 adaptive refinements. Use a minimum refinement function strategy based on depth, with refinement levels from 7 (shallow) to 3 (deep). Do not refine over time.
+
+For postprocessing, output visualization every 100,000 years, including material properties (density), heat flux map, and vertical heat flux. Also compute temperature and heat flux statistics. Write all output to the directory `output-magnetic-stripes`.

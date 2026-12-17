@@ -1,0 +1,10 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided .prm file:
+
+The model is a 2D chunk geometry with the following key features:
+
+- Dimension: 2
+- Geometry model: chunk, with a longitude range of 45 to 90 degrees
+
+This is likely a regional or continental-scale model, potentially focused on a plume or other localized feature. The chunk geometry allows for a more focused domain compared to a full global or spherical shell model.
+
+The specific physics, boundary conditions, material model, and other details are not provided in this prompt, as the source .prm file would be needed to fully reverse-engineer those aspects of the model setup. However, this prompt captures the core geometric definition that serves as the foundation for the ASPECT simulation.

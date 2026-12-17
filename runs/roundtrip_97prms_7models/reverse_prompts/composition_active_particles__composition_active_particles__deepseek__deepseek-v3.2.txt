@@ -1,0 +1,23 @@
+Generate an ASPECT model for 2D compositional convection with particle-based tracking of compositional fields in a rectangular domain.
+
+**Geometry:** 2D box with X extent = 2, Y extent = 1.
+
+**Formulation:** Stokes flow with thermal convection and composition-dependent density.
+
+**Material model:** Simple model with thermal conductivity = 1e-6, thermal expansion coefficient = 0.01, viscosity = 1, reference density = 1, reference temperature = 0. Density differential for compositional field 1 = 100, making density linearly dependent on the first compositional field.
+
+**Boundary conditions:** Fixed temperature boundaries at bottom (temperature = 1) and top (temperature = 0). Tangential velocity boundaries at left, right, and bottom. Prescribed velocity boundary at top using a function: if(x > 1 + sin(0.5*pi*t), 1, -1) for x-component, 0 for z-component.
+
+**Initial conditions:** Initial temperature linearly decreasing with depth: (1 - z). Initial composition defined by functions: lower field = 1 if y < 0.2, else 0; upper field = 1 if y > 0.8, else 0.
+
+**Compositional fields:** Two fields named "lower" and "upper", both tracked using particles. Particle properties mapped: lower field maps to "initial lower", upper field maps to "initial upper".
+
+**Particles:** Random uniform generator with 100,000 particles. Interpolation scheme = cell average. Particle properties include velocity and initial composition.
+
+**Mesh refinement:** Initial global refinement = 5, no adaptive refinement.
+
+**Postprocessing:** Visualization output includes material properties (density) every 0.1 time units. Temperature and composition statistics. Particles output in vtu format at every time step.
+
+**Output directory:** output-composition-active-particles.
+
+**Run parameters:** Dimension = 2, start time = 0, end time = 20, use years instead of seconds = false.

@@ -1,0 +1,17 @@
+Generate an ASPECT parameter file for a 2D plume model based on Kellogg & King, EPSL 148 (1997). The model should have a dimension of 2 and use years instead of seconds, with an end time of 200 billion years. Set the output directory to "output_plume2D" and the maximum time step to 50 million years. Use an iterated Advection and Stokes nonlinear solver scheme.
+
+For the material model, use "visco plastic" with the following parameters: reference temperature of 273 K, minimum viscosity of 1.25e23, maximum viscosity of 1.25e26, thermal diffusivity of 5.5e-7, heat capacity of 1250, density of 3250, thermal expansivity of 3e-5, viscous flow law as diffusion, activation volumes for diffusion creep as 0, grain size of 1, prefactors for diffusion creep as 4e-24, and activation energies for diffusion creep as 0. Set cohesions to a very high value of 1e15 to make them irrelevant.
+
+For the geometry model, use "chunk" with an inner radius of 3480000 m, outer radius of 6371000 m, minimum longitude of 67.5 degrees, and maximum longitude of 90 degrees.
+
+For the boundary velocity model, set tangential velocity boundary indicators to 0, 1, 2, 3.
+
+For the boundary temperature model, set fixed temperature boundary indicators to "top" and "bottom", and use a function model with spherical coordinates. The function should define temperature as 273 K for r > 4e6, 3273 K for 7π/16 < φ < π/2, and 2773 K otherwise.
+
+For the initial temperature model, use a function with a constant value of 1023 K.
+
+For the gravity model, use "radial constant" with a vertical magnitude of 9.81 m/s².
+
+For mesh refinement, set initial global refinement to 5, initial adaptive refinement to 0, and time steps between mesh refinement to 0.
+
+For postprocessing, include visualization, velocity statistics, and temperature statistics. In the visualization subsection, output material properties and vertical heat flux in VTU format, with graphical output every 10 million years and no grouped files.

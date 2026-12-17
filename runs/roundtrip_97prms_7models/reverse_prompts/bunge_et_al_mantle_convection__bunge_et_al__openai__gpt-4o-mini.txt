@@ -1,0 +1,19 @@
+Generate an ASPECT parameter file for a 2D spherical shell convection model based on Bunge et al., 1996. The model should have a dimension of 2 and use years instead of seconds, with an end time of 5e9 years. Set the output directory to "output_bunge_et_al" and the CFL number to 1.
+
+For the material model, use a depth-dependent model with a base model of "simple." The depth dependence method should be "File," with the data directory set to "$ASPECT_SOURCE_DIR/cookbooks/bunge_et_al_mantle_convection/" and the viscosity depth file as "visc_depth_a.txt." The reference viscosity should be 1e22. Additionally, include a simple model with a reference density of 4500, a thermal expansion coefficient of 2.5e-5, a viscosity of 1e22, and a reference specific heat of 1000, along with a thermal conductivity of 4.
+
+For the geometry model, set the model name to "spherical shell" with an inner radius of 3480000 and an outer radius of 6370000.
+
+In the boundary velocity model, set the zero velocity boundary indicators to "inner" and the tangential velocity boundary indicators to "top."
+
+For the heating model, include a constant heating model with a radiogenic heating rate of 1e-12.
+
+In the boundary temperature model, set the fixed temperature boundary indicators to "top, bottom" and the list of model names to "spherical constant." The inner temperature should be 3450 and the outer temperature 1060.
+
+For the initial temperature model, use a function model with a spherical coordinate system. Define variable names as "r, phi" and set function constants A=100, B=75, C=50, D=25, pi=3.1415926536, Ri=3480e3, Ro=6370e3, Ti=3450, To=1060. The function expression should be "(r-Ri)/(Ro-Ri)*(To-Ti)+Ti + A*sin(7*phi) + B*sin(13*phi) + C*cos(0.123*phi+pi/3) + D*cos(0.456*phi+pi/6)."
+
+For the gravity model, set the model name to "radial constant" with a magnitude of 10.
+
+In the mesh refinement section, set the initial global refinement to 5, initial adaptive refinement to 0, strategy to "temperature," and time steps between mesh refinements to 0.
+
+Finally, in the postprocessing section, include a list of postprocessors: "visualization, velocity statistics, temperature statistics, heat flux statistics, depth average." For visualization, set the output variables to "material properties, strain rate, gravity, heating," the output format to "vtu," the time between graphical output to 1e6, and the number of grouped files to 0. For depth average, set the time between graphical output to 1e7 and the number of zones to 100.

@@ -1,0 +1,5 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same model:
+
+"Create a 2D model of spreading at a mid-ocean ridge with a box domain (400 km wide and 100 km in depth) where the temperature is fixed at the bottom and top, and the velocity is prescribed along the top using a function description. The model should use a vertical gravity model with a magnitude of 10 and an initial temperature that cools over time. The material model should be a composition reaction model with constant properties except for density, which depends on temperature. The mesh should be refined globally twice and adaptively four times in the first time step, with a minimum refinement function that increases the resolution towards the model surface in a piece-wise fashion at depths of 7, 30, and 45 kilometers. The postprocessing should include visualization, temperature statistics, and heat flux statistics."
+
+Note that I've tried to preserve the exact ASPECT concepts, valid model names, and important boundary-indicator conventions from the source file.

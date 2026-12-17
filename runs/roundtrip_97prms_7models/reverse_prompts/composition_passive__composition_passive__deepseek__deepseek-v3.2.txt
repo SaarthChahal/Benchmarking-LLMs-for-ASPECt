@@ -1,0 +1,52 @@
+Generate a 2D convection model in a rectangular box domain with passive compositional tracers.
+
+**Geometry:**  
+- Dimension: 2  
+- Geometry model: `box`  
+- Extents: X = 2, Y = 1  
+
+**Formulation:**  
+- Incompressible Stokes flow with Boussinesq approximation  
+- Passive compositional fields advected with the flow  
+
+**Material model:**  
+- Model name: `simple`  
+- Thermal conductivity: 1e-6  
+- Thermal expansion coefficient: 1e-4  
+- Viscosity: 1  
+
+**Boundary conditions:**  
+- Temperature: Fixed temperatures on `bottom` (T=1) and `top` (T=0) using `box` model  
+- Velocity: Tangential velocity on `left`, `right`, and `bottom` boundaries  
+- Prescribed velocity on `top` boundary using a time-dependent function:  
+  Function expression: `if(x>1+sin(0.5*pi*t), 1, -1); 0`  
+  Variable names: `x,z,t`  
+  Constants: `pi=3.1415926`  
+
+**Initial conditions:**  
+- Temperature: Linear gradient from bottom (1) to top (0) via `function` model  
+- Composition: Two passive fields initialized with `function` model:  
+  Field 1: 1 for y < 0.2, else 0  
+  Field 2: 1 for y > 0.8, else 0  
+
+**Gravity model:**  
+- Model name: `vertical`  
+
+**Mesh refinement:**  
+- Initial global refinement: 5  
+- No adaptive refinement  
+
+**Postprocessing:**  
+- Postprocessors: `visualization`, `temperature statistics`, `composition statistics`  
+- Graphical output interval: 0.1 time units  
+
+**Output settings:**  
+- Output directory: `output-composition-passive`  
+- End time: 20  
+- Time units: seconds (not years)  
+
+**Key features:**  
+- Passive compositional advection with two fields  
+- Time-dependent prescribed velocity on top boundary  
+- Simple constant viscosity and conductivity  
+- No internal heating or phase transitions

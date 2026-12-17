@@ -1,0 +1,26 @@
+Generate an ASPECT parameter file for a 2D subduction model based on the corner flow style outlined in van Keken et al., 2008. The model features a slab with a thermal age of 50 Myr subducting beneath a 50 km thick overriding plate at a constant dip of 45 degrees. The prescribed velocity is 5 cm/yr for the subducting plate and 0 for the overriding plate. Use a custom mesh to avoid pressure issues at the triple point intersection. Include the following specifications:
+
+- Set `Additional shared libraries` to `./plugin/libvankeken_subduction.so`.
+- Set `Output directory` to `vankeken-output`.
+- Use years instead of seconds for time.
+- Set `End time` to `3.4e8` years.
+- Set `Adiabatic surface temperature` to `1600`.
+- Enable `Prescribe internal velocities`.
+
+In the `Solver parameters` subsection, use `block AMG` for the `Stokes solver type` and allow a maximum of 1000 solver steps. For the `Discretization`, set the `Stokes velocity polynomial degree` to 2 and disable locally conservative discretization.
+
+In the `Formulation` subsection, use the `Boussinesq approximation`. For the `Geometry model`, set the `Model name` to `vanKeken box`.
+
+In the `Initial temperature model`, use a function with variable names `x,y,t` and define constants for the model dimensions and temperature parameters. The `Function expression` should implement a half-space cooling model.
+
+Set the `Boundary traction model` to have zero traction on the bottom boundary. In the `Boundary temperature model`, fix temperatures on the top, left, and right boundaries, referencing the initial temperature model.
+
+For the `Boundary velocity model`, prescribe velocities using functions for the left and top boundaries. The left boundary should have a velocity of 5 cm/yr, while the top boundary should have a velocity of 0.
+
+In the `Gravity model`, set the `Model name` to `vertical` with a magnitude of 0. 
+
+For the `Material model`, use the `simpler` model with specified properties such as density, thermal expansion coefficient, thermal conductivity, viscosity, and specific heat.
+
+In the `Mesh refinement` subsection, set the initial global refinement to 5 and enable postprocessing on the initial refinement.
+
+Finally, in the `Postprocess` subsection, include visualization and statistics for temperature and velocity, specifying the output format as `vtu` and enabling interpolation for graphical output.

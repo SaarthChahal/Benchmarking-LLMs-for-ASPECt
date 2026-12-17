@@ -1,0 +1,17 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the same ASPECT model as the provided .prm file:
+
+This is a 2D box convection model with the following key features:
+
+- Dimension: 2D
+- Geometry: Box with X and Y extents of 1
+- Initial temperature: Linear profile from 1 at bottom to 0 at top, plus a small cosine perturbation
+- Boundary conditions:
+  - Temperature: Fixed at 1 on bottom, 0 on top, insulated on left and right
+  - Velocity: Tangential flow allowed on all boundaries
+- Gravity: Constant vertical downward force with magnitude 10,000 (Rayleigh number)
+- Material model: Simple with reference density 1, specific heat 1, thermal conductivity 1, thermal expansion 1, and viscosity 1
+- Formulation: Boussinesq approximation
+- Mesh: 5 levels of global refinement, no adaptive refinement
+- Postprocessing: Velocity/temperature statistics, heat flux statistics, visualization output every 0.01 time units
+
+The goal is to model thermal convection in a 2D box domain.

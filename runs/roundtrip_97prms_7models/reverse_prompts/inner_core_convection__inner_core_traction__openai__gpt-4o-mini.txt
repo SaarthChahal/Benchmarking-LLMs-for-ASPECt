@@ -1,0 +1,7 @@
+Generate an ASPECT parameter file for a 3D model of inner core convection. The model uses a sphere geometry with a radius of 1. The material model is defined as "inner core material" with a simple model that includes reference density, specific heat, temperature, thermal conductivity, thermal expansion coefficient, and viscosity, all set to specific values. Additionally, there is a phase change resistance function that incorporates a variable expression for phase change number P.
+
+The boundary conditions include a prescribed traction model at the surface with zero traction, and a boundary temperature model with fixed temperature indicators at the surface, using a spherical constant model where the inner temperature is set to 0.1 and the outer temperature to 0. The heating model is a constant core heating model with a radiogenic heating rate of 6.
+
+The gravity model is defined as "radial linear," with a magnitude at the surface set to 2 and at the bottom to 0. The mesh refinement strategy is set to a minimum refinement function with an initial global refinement of 3. The postprocessing includes visualization and statistics for velocity, temperature, and heat flux, with specific output formats and variables defined.
+
+Set the end time to 1.5e9 years, and specify the output directory as "output-inner_core_traction." Include additional shared libraries for the model.

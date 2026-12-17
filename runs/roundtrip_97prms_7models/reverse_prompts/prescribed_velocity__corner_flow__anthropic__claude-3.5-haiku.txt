@@ -1,0 +1,21 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 2D box geometry model with prescribed velocities along a corner flow pattern. Set up a minimal configuration with:
+
+- Dimension: 2
+- Geometry: Box model
+- Boundary conditions: Zero velocity at top boundary
+- Prescribed velocity region: Narrow diagonal band from (0.1, 0.9) with specific velocity pattern
+- Prescribed velocity: (1, -1) in the defined region
+- Mesh: Global refinement of 7 levels
+- Postprocessing: Visualization output
+- Additional libraries: Load prescribed velocity shared library
+- Minimal material and initial temperature models using default settings
+- Gravity model set to vertical with zero magnitude
+
+Key physics features:
+- Prescribed internal velocity using an indicator and velocity function
+- Specific velocity prescription along a narrow diagonal band
+- Minimal computational setup focusing on velocity prescription mechanism
+
+Ensure the model uses the prescribed velocities library and sets up the corner flow velocity pattern exactly as specified in the original file.

@@ -1,0 +1,7 @@
+Generate an ASPECT parameter file for a 2D oceanic subduction model in a box domain measuring 3000 km by 670 km. The simulation runs for 15 million years with a CFL number of 0.5. Use a nonlinear solver scheme of single Advection and single Stokes. Include a boundary composition model with fixed composition on the right boundary, and a boundary temperature model fixing temperatures on the bottom, top, and right boundaries, all set to 0°C. The boundary velocity model should have tangential velocity indicators on the left, bottom, and top, with a prescribed velocity on the right defined by a function of depth. 
+
+Incorporate a multicomponent material model with specific viscosities and densities for different layers, and define seven compositional fields. The initial composition model should also be defined by a function. The geometry model is a box with specified extents and repetitions. Include a vertical gravity model with a magnitude of 9.81 m/s². 
+
+Set the mesh refinement parameters for an initial adaptive refinement of 4 and a global refinement of 6, with a maximum refinement level of 10. The formulation should use the Boussinesq approximation. 
+
+For postprocessing, include various statistics and visualizations, specifying the output variables and the time between graphical outputs. Lastly, set termination criteria to checkpoint on termination and end the simulation at the specified end time.

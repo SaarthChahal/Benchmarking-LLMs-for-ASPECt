@@ -1,0 +1,29 @@
+Generate a 2D ASPECT model for melt transport in the lowermost mantle with the following configuration:  
+
+**Geometry**: 2D box with X extent 600,000 m, Y extent 200,000 m, 3 X repetitions, and Cartesian coordinates.  
+
+**Material Model**: "melt boukare" with thermal conductivity 8.5 W/m/K, reference viscosities 1e23 Pa·s, reference volumes for phases, thermal viscosity exponent 10, exponential melt weakening factor 20, and active melting/freezing with Fe/Mg melting temperatures (2774.5 K, 4171.2 K).  
+
+**Boundary Conditions**:  
+- Temperature: Fixed on bottom and top boundaries using "initial temperature" model with maximal temperature 4000 K.  
+- Velocity: Tangential on bottom, left, and right boundaries.  
+- Composition: Fixed on top boundary using "initial composition" model.  
+
+**Initial Conditions**:  
+- Temperature: Adiabatic layer (5e7 years age) + Gaussian function (amplitude 500 K, width 50,000 m).  
+- Composition: Function-defined values (0; 0.07; 0.07) and porosity.  
+
+**Compositional Fields**: 3 fields (porosity, molar_Fe_in_solid, molar_Fe_in_melt). Melt transport enabled with scaling factor threshold 1e20 (disabled initially).  
+
+**Mesh Refinement**: Initial global refinement 4, adaptive refinement 2, composition-based thresholds (2e-4, 1, 1), and minimum refinement function (7 in x=285,000–315,000 m, else 4).  
+
+**Physics**:  
+- Gravity: Vertical with magnitude 10.0 m/s².  
+- Heating: Adiabatic, shear, and latent heat for melt (entropy change retrieved from material model).  
+- Solver: Nonlinear "iterated Advection and Stokes" with GMRES restart length 200, reaction time step 4e3 years.  
+
+**Output**:  
+- Visualization (VTU, every 1e6 years) with material properties, melt fraction, and nonadiabatic temperature.  
+- Checkpointing every 900 seconds.  
+
+**Time Settings**: End time 1.5e8 years, maximum time step 1e6 years, surface pressure 1.25e11 Pa (125 GPa).

@@ -1,0 +1,12 @@
+Generate a 2D spherical convection model with the following specifications:  
+- **Geometry**: Sphere with radius 1,250,000 m.  
+- **Material Model**: "Simple" model with thermal expansion coefficient 4e-5 and viscosity 1e20 Pa·s.  
+- **Boundary Conditions**:  
+  - **Velocity**: Tangential velocity enforced on the "top" boundary.  
+  - **Temperature**: Fixed temperature of 0.0°C on the "top" boundary.  
+- **Initial Temperature**: Circular cold region (0°C) centered at (500,000, 500,000) with radius 100,000 m; surrounding temperature is 100°C.  
+- **Gravity**: Radial linear model with magnitude 0.0 at the bottom and 4.5 at the surface.  
+- **Mesh Refinement**: Initial global refinement level 5, adaptive refinement level 2, temperature-based refinement every 15 time steps.  
+- **Postprocessing**: Include visualization (VTU format, output every 1e6 years), velocity/temperature/heat flux statistics.  
+- **Output**: Save to "output-sphere" directory using years as time units. End simulation at 5.0e8 years.  
+- **Nullspace Removal**: Remove net rotation.

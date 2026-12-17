@@ -1,0 +1,29 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Design a 2D geodynamic model with melt transport and operator splitting, focusing on the following key characteristics:
+
+Simulation Setup:
+- Dimension: 2D
+- Total simulation time: 300 million years
+- Resume computation enabled
+- Nonlinear solver tolerance: 1e-4
+
+Melt Transport Configuration:
+- Enable melt transport
+- Melt scaling factor threshold: 1e-8
+
+Solver Parameters:
+- Use operator splitting with fixed-step reaction solver
+- Reaction time step: 200 years
+- 20 reaction time steps per advection step
+
+Material Model:
+- Use "Melt boukare" material model
+- Melting time scale for operator splitting: 1000 years
+
+Mesh Refinement Strategy:
+- Initial global refinement: 4 levels
+- Initial adaptive refinement: 2 levels
+- Perform mesh refinement every 3 time steps
+
+The model should support complex melt dynamics with careful time-stepping and adaptive mesh resolution.

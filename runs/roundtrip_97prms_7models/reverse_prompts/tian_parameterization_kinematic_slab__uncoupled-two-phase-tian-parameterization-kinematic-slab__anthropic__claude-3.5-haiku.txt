@@ -1,0 +1,31 @@
+Here's a concise reverse-engineering prompt for the source ASPECT .prm file:
+
+Generate a two-phase geodynamic model representing an uncoupled kinematic slab scenario with the following key characteristics:
+
+Geometry and Physics:
+- Based on the Tian parameterization kinematic slab cookbook example
+- Uses multiple compositional fields (at least 6 fields)
+- Includes Darcy velocity field
+- Melt transport is disabled
+- Uncoupled solid-fluid reaction handling
+
+Solver and Numerical Setup:
+- Use Stokes solver with a linear solver tolerance of 1e-8
+- Set maximum cheap Stokes solver steps to 1000
+- Use iterated Advection and Stokes solver approach
+
+Postprocessing:
+- Enable visualization output
+- Track composition and velocity statistics
+- Output material properties including:
+  * Density
+  * Viscosity
+  * Thermal expansivity
+- Visualize material properties and melt fraction
+
+Model Variant Notes:
+- This is a simplified version of a more complex two-phase model
+- Fluid is advected only with Darcy velocity
+- Derived from an existing cookbook parameter file
+
+Recommended approach: Modify the base two-phase kinematic slab cookbook parameter file, focusing on uncoupling the solid-fluid reactions and adjusting the compositional field and melt transport settings.

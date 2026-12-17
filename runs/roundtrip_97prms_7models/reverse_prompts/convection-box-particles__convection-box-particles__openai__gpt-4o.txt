@@ -1,0 +1,7 @@
+Create a 2D geodynamic model using ASPECT with a box geometry. The domain dimensions are 4.2e6 meters in the x-direction and 3e6 meters in the y-direction. The simulation uses physical units with time measured in years, and it runs until 3e10 years. The pressure is normalized to have a zero average at the surface, defined as the top boundary.
+
+The initial temperature is defined by a function that creates a linear profile with a small perturbation. The top boundary temperature is set to 273 K and the bottom to 3600 K, with a perturbation amplitude of -0.01. Boundary conditions for temperature are fixed at 300 K on the top and 3300 K on the bottom, while the sides are insulated.
+
+For velocity, all boundaries allow tangential flow with zero normal velocity. Gravity is vertical with a magnitude of 10 m/s². The material model is 'simple', with a viscosity of 3e24 Pa·s, reference density of 3000 kg/m³, thermal conductivity of 4.86 W/(m·K), thermal expansion coefficient of 2e-5 1/K, specific heat of 1000 J/(kg·K), and reference temperature of 0 K.
+
+The Boussinesq approximation is used for the formulation. The mesh is globally refined three times initially, with no adaptive refinement. Postprocessing includes velocity and temperature statistics, heat flux statistics, and visualization outputs every 1e7 years in VTU format. Additionally, particle tracking is enabled with 1000 particles, and particle data is output every 1e7 years. The temperature solver tolerance is set to 1e-10.

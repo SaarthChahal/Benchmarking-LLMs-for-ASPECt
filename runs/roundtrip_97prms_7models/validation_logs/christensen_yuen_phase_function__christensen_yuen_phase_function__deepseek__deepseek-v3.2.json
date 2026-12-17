@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp_utc": "2026-04-13T23:41:56+00:00",
+    "attempt_number": 1,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&cbfheatflux=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 54,148 (33,282+4,225+16,641)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 8+0 iterations.\n      Relative nonlinear residuals (temperature, Stokes system): 1.50897e-16, 0.12174\n      Relative nonlinear residual (total system) after nonlinear iteration 1: 0.12174\n\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 2+0 iterations.\n      Relative nonlinear residuals (temperature, Stokes system): 1.50897e-16, 1.4004e-09\n      Relative nonlinear residual (total system) after nonlinear iteration 2: 1.4004e-09\n\n\n   Postprocessing:\n     RMS, max velocity:                  0.0447 m/year, 0.126 m/year\n     Temperature min/avg/max:            0 K, 500 K, 1000 K\n     Heat fluxes through boundary parts: 0 W, 0 W, -1.388e+06 W, 1.388e+06 W\n     Heating rate (average/total):       0 W/kg, 0 W\n     Writing graphical output:           christensen_yuen/solution/solution-00000\n\n*** Timestep 1:  t=83759.6 years, dt=83759.6 years\n   Solving temperature system... 36 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2__attempt_1.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-13T23:45:17+00:00",
+    "attempt_number": 2,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&cbfheatflux=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 54,148 (33,282+4,225+16,641)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 8+0 iterations.\n      Relative nonlinear residuals (temperature, Stokes system): 1.50897e-16, 0.12174\n      Relative nonlinear residual (total system) after nonlinear iteration 1: 0.12174\n\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 2+0 iterations.\n      Relative nonlinear residuals (temperature, Stokes system): 1.50897e-16, 1.4004e-09\n      Relative nonlinear residual (total system) after nonlinear iteration 2: 1.4004e-09\n\n\n   Postprocessing:\n     RMS, max velocity:                  0.0447 m/year, 0.126 m/year\n     Temperature min/avg/max:            0 K, 500 K, 1000 K\n     Heat fluxes through boundary parts: 0 W, 0 W, -1.388e+06 W, 1.388e+06 W\n     Heating rate (average/total):       0 W/kg, 0 W\n     Writing graphical output:           christensen_yuen/solution/solution-00000\n\n*** Timestep 1:  t=83759.6 years, dt=83759.6 years\n   Solving temperature system... 36 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2__attempt_2.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-13T23:48:53+00:00",
+    "attempt_number": 3,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&cbfheatflux=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 54,148 (33,282+4,225+16,641)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 8+0 iterations.\n      Relative nonlinear residuals (temperature, Stokes system): 1.50897e-16, 0.12174\n      Relative nonlinear residual (total system) after nonlinear iteration 1: 0.12174\n\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 2+0 iterations.\n      Relative nonlinear residuals (temperature, Stokes system): 1.50897e-16, 1.4004e-09\n      Relative nonlinear residual (total system) after nonlinear iteration 2: 1.4004e-09\n\n\n   Postprocessing:\n     RMS, max velocity:                  0.0447 m/year, 0.126 m/year\n     Temperature min/avg/max:            0 K, 500 K, 1000 K\n     Heat fluxes through boundary parts: 0 W, 0 W, -1.388e+06 W, 1.388e+06 W\n     Heating rate (average/total):       0 W/kg, 0 W\n     Writing graphical output:           christensen_yuen/solution/solution-00000\n\n*** Timestep 1:  t=83759.6 years, dt=83759.6 years\n   Solving temperature system... 36 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2__attempt_3.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2.prm"
+  },
+  {
+    "timestamp_utc": "2026-04-13T23:53:18+00:00",
+    "attempt_number": 4,
+    "success": false,
+    "returncode": null,
+    "command": [
+      "wsl",
+      "docker",
+      "run",
+      "--rm",
+      "-v",
+      "/mnt/c/Users/mohdw/OneDrive/Desktop/geo/Latest/runs/roundtrip_97prms_7models/regenerated_prms:/workspace",
+      "geodynamics/aspect:latest",
+      "bash",
+      "-lc",
+      "cd /workspace && aspect \"christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2.prm\""
+    ],
+    "stdout": "-----------------------------------------------------------------------------\n--                             This is ASPECT                              --\n-- The Advanced Solver for Planetary Evolution, Convection, and Tectonics. --\n-----------------------------------------------------------------------------\n--     . version 3.1.0-pre (main, b69d0a4be)\n--     . using deal.II 9.6.0\n--     .       with 32 bit indices\n--     .       with vectorization level 0 (disabled, 1 doubles, 64 bits)\n--     . using Trilinos 13.2.0\n--     . using p4est 2.2.0\n--     . using Geodynamic World Builder 1.0.0\n--     . running in DEBUG mode\n--     . running with 1 MPI process\n-----------------------------------------------------------------------------\n\n-----------------------------------------------------------------------------\n-- For information on how to cite ASPECT, see:\n--   https://aspect.geodynamics.org/citing.html?ver=3.1.0-pre&cbfheatflux=1&mf=1&sha=b69d0a4be&src=code\n-----------------------------------------------------------------------------\nNumber of active cells: 4,096 (on 7 levels)\nNumber of degrees of freedom: 54,148 (33,282+4,225+16,641)\n\n*** Timestep 0:  t=0 years, dt=0 years\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 8+0 iterations.\n      Relative nonlinear residuals (temperature, Stokes system): 1.50897e-16, 0.12174\n      Relative nonlinear residual (total system) after nonlinear iteration 1: 0.12174\n\n   Solving temperature system... 0 iterations.\n   Solving Stokes system (GMG)... 2+0 iterations.\n      Relative nonlinear residuals (temperature, Stokes system): 1.50897e-16, 1.4004e-09\n      Relative nonlinear residual (total system) after nonlinear iteration 2: 1.4004e-09\n\n\n   Postprocessing:\n     RMS, max velocity:                  0.0447 m/year, 0.126 m/year\n     Temperature min/avg/max:            0 K, 500 K, 1000 K\n     Heat fluxes through boundary parts: 0 W, 0 W, -1.388e+06 W, 1.388e+06 W\n     Heating rate (average/total):       0 W/kg, 0 W\n     Writing graphical output:           christensen_yuen/solution/solution-00000\n\n*** Timestep 1:  t=83759.6 years, dt=83759.6 years\n   Solving temperature system... 36 iterations.\n   Solving Stokes system (GMG)... ",
+    "stderr": "\nValidation timed out.",
+    "attempt_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\attempt_prms\\christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2__attempt_4.prm",
+    "final_output_file": "C:\\Users\\mohdw\\OneDrive\\Desktop\\geo\\Latest\\runs\\roundtrip_97prms_7models\\regenerated_prms\\christensen_yuen_phase_function__christensen_yuen_phase_function__deepseek__deepseek-v3.2.prm"
+  }
+]

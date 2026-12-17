@@ -1,0 +1,32 @@
+Here's a concise reverse-engineering prompt for this ASPECT model:
+
+A 3D computational geodynamics model exploring crystal preferred orientation (CPO) development in a unit cube under simple shear. The model uses a box geometry centered at (-0.5, -0.5, -0.5) with dimensions 1x1x1, and applies a vertical shear velocity profile. Key features include:
+
+Physics:
+- Crystal Preferred Orientation (CPO) tracking
+- Particle-based grain tracking
+- Simple material properties
+- No thermal or compositional complexity
+- Zero gravity
+- Constant temperature
+
+Numerical Setup:
+- 3D domain
+- Single compositional field (water)
+- Initial global mesh refinement of 1
+- CFL number 0.01
+- Simulation duration of 300,000 time units
+- Nonlinear solver with single Advection, no Stokes
+
+Boundary Conditions:
+- Uniform temperature of 1 on all boundaries
+- Simple shear velocity boundary condition (z/1e5)
+- Prescribed Stokes solution matching velocity field
+
+Postprocessing:
+- Particle tracking
+- Crystal Preferred Orientation analysis
+- Visualization of stress, material properties, strain rate
+- D-Rex 2004 CPO evolution algorithm
+- 500 grains per particle
+- Mineral composition: 70% Olivine A-fabric, 30% Enstatite

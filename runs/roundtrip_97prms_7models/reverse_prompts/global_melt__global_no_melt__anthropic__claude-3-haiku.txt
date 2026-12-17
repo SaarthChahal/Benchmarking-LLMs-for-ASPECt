@@ -1,0 +1,15 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model as the provided source file:
+
+This is a 2D mantle convection model in a box geometry without melting. The model has the following key features:
+
+- 2D Cartesian domain with an aspect ratio of 3, extending to the base of the mantle in the vertical direction.
+- Adiabatic temperature profile as the initial condition, with conductive boundary layers at the top and bottom.
+- Free-slip boundary conditions on all sides.
+- Constant vertical gravity.
+- Melt global material model, which provides the necessary properties for potential future melt transport modeling.
+- Mesh is globally refined to level 5, with additional refinement near the top and bottom boundaries.
+- Includes adiabatic heating as the only heating mechanism.
+- Extensive postprocessing, including visualization, statistics, and depth-averaging.
+- Checkpoint files written regularly to enable restarts.
+
+The goal of this model is to serve as a starting point for adding melt transport capabilities to a mantle convection simulation.

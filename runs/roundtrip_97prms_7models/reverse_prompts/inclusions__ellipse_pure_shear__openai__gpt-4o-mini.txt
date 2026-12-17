@@ -1,0 +1,13 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry and Dimension**: Set the dimension to 2 and use an ellipse geometry model.
+
+2. **Material Model**: Include a material model that is appropriate for pure shear conditions.
+
+3. **Boundary Conditions**: Define a boundary velocity model with prescribed velocity boundary indicators on all sides (left, right, bottom, top). Use a function for each boundary condition.
+
+4. **Function Specifications**: For the prescribed velocity boundary indicators, set the variable names to `x` and `y`, define the function constants with `v=0.5`, and specify the function expression as `if (x<0.5,v,-v) ; if (y<0.5,-v,v)`.
+
+5. **Output Settings**: Set the output directory to `output-ellipse-pure-shear`.
+
+Ensure that all parameters are formatted correctly using `set` for assignments and `subsection` for nested configurations, closing each subsection with `end`.

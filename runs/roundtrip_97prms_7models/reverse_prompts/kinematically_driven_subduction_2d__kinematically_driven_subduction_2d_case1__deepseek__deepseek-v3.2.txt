@@ -1,0 +1,15 @@
+Generate a 2D oceanic subduction model in a box domain of 3000 km by 670 km. Use the Boussinesq approximation. The geometry is a box with X extent 3000e3 and Y extent 670e3, using X repetitions = 4.
+
+The material model is multicomponent with 7 compositional fields named BOC_OP, BOC_SP, SHB_OP, SHB_SP, thermal_OP, thermal_SP, WZ. Set reference temperature = 0.0, viscosity averaging scheme = maximum composition, viscosities = 1.e20, 1.e23, 1.e20, 1.e23, 1.e23, 1.e23, 1.e23, 1.e20, densities = 3200.0,3250.0,3250.0,3250.0,3250.0,3250.0,3250.0,3250.0, and thermal conductivities = 1.
+
+Apply a vertical gravity model with magnitude 9.81.
+
+For boundary conditions: fix temperature on bottom, top, and right boundaries to 0 using a box model. Fix composition on the right boundary. Apply tangential velocity on left, bottom, and top boundaries. Prescribe a piecewise linear inflow/outflow velocity function on the right boundary (x-direction) using a function with variable names x,z and a constant cm=100.0.
+
+Set initial temperature to 0 everywhere via a function model. Define initial composition with a complex piecewise function using many geometric constants to place the seven compositional layers (BOC_OP, BOC_SP, SHB_OP, SHB_SP, thermal_OP, thermal_SP, WZ) representing the overriding plate, subducting plate, and weak zone.
+
+Use adaptive mesh refinement with strategy = minimum refinement function, viscosity. Set initial global refinement = 6, initial adaptive refinement = 4, minimum refinement level = 6. The minimum refinement function uses depth coordinate system and a function to refine the crust and shallow regions more. Configure refinement/coarsening fractions and time steps between mesh refinement = 16.
+
+Include postprocessors: visualization (output material properties density and viscosity, strain rate, error indicator), velocity statistics, heating statistics, maximum depth of field, composition velocity statistics for fields BOC_SP, SHB_SP, thermal_SP, viscous dissipation statistics, and a custom trench location postprocessor for field BOC_OP. Load the additional shared library ./libsubduction_plate_cooling.so.
+
+Set adiabatic surface temperature = 0, use years instead of seconds, CFL number = 0.5, nonlinear solver scheme = single Advection, single Stokes. Run from time 0 to 15.01e6 years. Use checkpointing every 200 steps. Set linear solver tolerance for Stokes to 1e-6.

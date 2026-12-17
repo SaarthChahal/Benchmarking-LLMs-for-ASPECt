@@ -1,0 +1,17 @@
+Here is a concise natural-language prompt that could be used to regenerate the same ASPECT model:
+
+This model simulates a 2D subduction system with a kinematically-driven slab. The domain is a 100 km by 100 km box, with the slab dipping at 45 degrees and subducting at 5 cm/yr. The slab consists of distinct lithologies - sediment, MORB, and gabbro - with initial hydration states. As the slab subducts, the lithologies dehydrate according to a solid-fluid reaction scheme. The model uses the ASPECT melt transport framework to fully couple the solid and fluid phases. 
+
+Key features:
+- 2D Cartesian geometry with box domain
+- Slab dip of 45 degrees, subduction rate of 5 cm/yr
+- Slab consists of sediment, MORB, and gabbro layers with initial hydration
+- Dehydration reactions modeled using the Tian 2019 approximation
+- Melt transport fully coupled to solid deformation
+- Adaptive mesh refinement based on porosity
+- Boundary conditions:
+  - Fixed temperature on left (slab) boundary
+  - Prescribed velocity on left, bottom, top, right boundaries
+- Postprocessing includes melt material properties, composition statistics, velocity statistics
+
+The model aims to capture the complex solid-fluid interactions during subduction of a hydrated slab.

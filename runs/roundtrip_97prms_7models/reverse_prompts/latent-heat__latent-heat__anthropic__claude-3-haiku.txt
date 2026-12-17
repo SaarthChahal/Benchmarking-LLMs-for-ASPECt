@@ -1,0 +1,37 @@
+This ASPECT parameter file sets up a 2D box geometry model with the following key features:
+
+Geometry and Dimension:
+- 2D box geometry with extents of 1,000,000 m in both the x and y directions.
+
+Gravity:
+- Vertical gravity with a magnitude of 10 m/s^2.
+
+Heating Model:
+- Only includes latent heat heating, disabling other heating terms.
+
+Boundary Conditions:
+- Fixed temperature of 1000 K at the top boundary.
+- Prescribed downward velocity of 2.1422e-11 m/s at the top and bottom boundaries.
+- Free-slip conditions on the left and right boundaries.
+
+Initial Conditions:
+- Constant initial temperature of 1000 K.
+
+Material Model:
+- Latent heat material model with:
+  - Phase transition density jump of 115.6 kg/m^3
+  - Phase transition depth of 500,000 m
+  - Phase transition temperature of 1000 K
+  - Phase transition Clapeyron slope of 1e7 Pa/K
+  - Phase transition width of 5,000 m
+  - Constant reference density, specific heat, thermal conductivity, and viscosity
+
+Mesh Refinement:
+- Initial global refinement of 7 levels.
+- No adaptive mesh refinement during the simulation.
+
+Postprocessing:
+- Visualization output in VTU format, only saving the density field.
+- Output written every 5e17 seconds (approximately 15 billion years).
+
+This setup is designed to study the effects of latent heat on a simple 2D convection problem in a box geometry.

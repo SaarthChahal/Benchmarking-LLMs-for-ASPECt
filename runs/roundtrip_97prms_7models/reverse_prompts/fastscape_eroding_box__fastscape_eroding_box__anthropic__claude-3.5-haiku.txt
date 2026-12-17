@@ -1,0 +1,23 @@
+Here's a concise prompt to regenerate this ASPECT model:
+
+Create a 3D geomorphological model using FastScape for surface erosion, focusing on a mountain block erosion scenario. Use a 125x100x25 km box geometry with an initial 2.5 km high central mountain block. Configure the model to use FastScape for surface deformation with the following key characteristics:
+
+- Dimension: 3D
+- Total simulation time: 250,000 years
+- Surface with initial mountain block between x=32.5-92.5 km and y=20-80 km
+- Tangential velocity boundaries on all sides except top
+- No temperature effects
+- Vertical gravity set to zero
+- Surface erosion using:
+  * Stream Power Law
+  * Hillslope diffusion
+  * Bedrock river incision
+  * Multi-directional flow routing
+- Mesh refinement focused on surface region
+- Visualization of strain rate output
+- FastScape parameters:
+  * 5 FastScape timesteps per ASPECT timestep
+  * Maximum timestep of 10,000 years
+  * Bedrock diffusivity of 1e-2
+  * River incision rate of 1e-4
+  * Drainage area exponent of 0.4

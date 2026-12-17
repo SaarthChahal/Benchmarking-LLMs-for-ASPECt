@@ -1,0 +1,12 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D mantle convection model with melt transport. The key features are:
+
+- 2D Cartesian geometry
+- Melt transport is included, with a melt scaling factor threshold of 1e-8
+- Operator splitting is used for the reaction solver, with a fixed time step of 200 years and 20 reaction steps per advection step
+- The Melt Boukare material model is used, with a melting time scale of 1000 years for the operator splitting
+- The initial mesh has 4 global refinement levels and 2 levels of adaptive refinement, with mesh refinement every 3 time steps
+- The simulation runs for 3e8 years, continuing from a previous computation
+
+The model setup focuses on capturing melt transport and reaction-advection coupling in a mantle convection context. The key physics, material model, mesh refinement, and time stepping controls are all specified to enable this type of mantle dynamics simulation.

@@ -1,0 +1,27 @@
+Generate a 2D subduction model replicating the corner-flow style from van Keken et al. (2008). Use a specialized geometry model "vanKeken box". The slab has a thermal age of 50 Myr and subducts beneath a 50 km thick overriding plate at a constant dip of 45 degrees. Prescribe velocities: 5 cm/yr in the subducting plate and 0 in the overriding plate. Employ a custom mesh to avoid ill-posed pressure solutions at the triple point intersection.
+
+Load the plugin library `./plugin/libvankeken_subduction.so`. Use years instead of seconds. Set adiabatic surface temperature to 1600 K. Enable prescribed internal velocities.
+
+Use the Boussinesq approximation formulation. Employ a Q2-Q1 discretization (Stokes velocity polynomial degree = 2, locally conservative discretization = false). Set pressure normalization to "no" and surface pressure to 0. Use conduction timestep.
+
+Set end time to 3.4e8 years. Checkpoint every 200 steps.
+
+Initial temperature model: function-based half-space cooling on the left boundary and overriding plate. Constants: H (model Y extent) = 6.0e5, Hl (overriding plate thickness) = 5.0e4, TS (surface temperature) = 273.0, T0 (temperature at slab base) = 1573.0, kappa = 0.7272e-6, t50 (thermal age) = 1.5778463e15. Expression defines temperature distribution with slab cooling and linear gradient in overriding plate.
+
+Boundary traction: open bottom and right boundaries with zero traction.
+
+Boundary temperature: fixed temperature on top, left, and right boundaries using initial temperature model.
+
+Boundary velocity: prescribe velocity on left and top boundaries via function. Constants: H = 6.01e5, v = 0.035355339. Expression sets velocity components for subducting plate (5 cm/yr converted) and zero elsewhere.
+
+Gravity model: vertical with magnitude 0.
+
+Material model: simpler (isoviscous). Reference density = 3300 kg/m³, thermal expansion coefficient = 3.5e-5, thermal conductivity = 3 W/m·K, viscosity = 1e20 Pa·s, reference specific heat = 1250 J/kg·K.
+
+Mesh refinement: initial global refinement = 5, no adaptive refinement, no time steps between refinement, run postprocessors on initial refinement, refinement fraction = 1.0, coarsening fraction = 0.0.
+
+Prescribed velocities: indicator function and velocity function define regions and values for prescribed velocities. Constants: H = 6.0e5, W = 6.6e5, de = 100, v = 0.035355339, s2yr = 31557600. Expressions prescribe velocities along slab interface and overriding plate region.
+
+Postprocessors: visualization, temperature statistics, velocity statistics. Visualization outputs material properties (density, viscosity), strain rate, stress second invariant, heat flux map, depth. Use VTU format, interpolate output, time between graphical output = 1e7 years.
+
+Solver parameters: Stokes solver type = block AMG, maximum number of expensive Stokes solver steps = 1000.

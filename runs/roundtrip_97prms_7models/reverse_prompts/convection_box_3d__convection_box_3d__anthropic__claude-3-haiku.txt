@@ -1,0 +1,15 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the ASPECT model described in the provided .prm file:
+
+This model simulates 3D thermal convection in a box-shaped domain. The geometry is a unit cube with no-slip boundary conditions on all sides. The initial temperature profile is a linear gradient from hot (1) at the bottom to cold (0) at the top, with a small sinusoidal perturbation. Constant temperature boundary conditions are applied, with the bottom heated to 1 and the top cooled to 0. Gravity acts in the vertical direction with a magnitude set to match the Rayleigh number. The material model is a simple constant-property fluid with a small thermal expansion coefficient. 
+
+The model is discretized using a globally refined mesh with an initial refinement level of 3. Postprocessing includes velocity and temperature statistics, heat flux calculations, and regular visualization output.
+
+The key features of this model are:
+- 3D box geometry 
+- Thermal convection with linear temperature gradient initial condition
+- Constant temperature boundary conditions, heated from below and cooled from above
+- Vertical gravity field
+- Simple constant-property material model
+- Global mesh refinement
+- Velocity, temperature, and heat flux postprocessing
+- Regular visualization output

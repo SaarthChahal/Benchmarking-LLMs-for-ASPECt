@@ -1,0 +1,31 @@
+Here's a concise reverse prompt for regenerating this ASPECT model:
+
+Create a 2D spherical convection model with the following key characteristics:
+
+Geometry:
+- 2D spherical domain
+- Sphere radius of 1.25 million meters
+- Uses years as time unit
+
+Physics:
+- Simple material model with thermal expansion and viscosity
+- Radial linear gravity model transitioning from 0 to 4.5 at surface
+- Initial temperature distribution with a localized cool region
+- Thermal convection problem with temperature-driven flow
+
+Boundary Conditions:
+- Top boundary: fixed temperature at 0°C
+- Top boundary: tangential velocity
+- Nullspace removal for net rotation
+
+Numerical Setup:
+- Total simulation time of 500 million years
+- Initial global mesh refinement of 5
+- Adaptive refinement of 2 levels
+- Refinement strategy based on temperature
+- Mesh refinement every 15 time steps
+
+Postprocessing:
+- Visualization output in VTU format
+- Graphical output every 1 million years
+- Compute velocity, temperature, and heat flux statistics

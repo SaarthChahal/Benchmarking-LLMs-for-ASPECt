@@ -1,0 +1,307 @@
+set Top temperature = 273
+    set Bottom temperature = 1600
+  end
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = left, right
+  set Tangential velocity boundary indicators = top, bottom
+  subsection Left
+    set Function expression = 0; 0
+  end
+  subsection Right
+    set Function expression = 0; 0
+  end
+end
+
+subsection Material model
+  set Model name = simple
+  subsection Simple model
+    set Thermal conductivity = 4.7
+    set Reference specific heat = 1250
+    set Reference temperature = 1600
+    set Thermal expansion coefficient = 2e-5
+    set Reference viscosity = 1e21
+    set Reference density = 3300
+  end
+end
+
+subsection Gravity model
+  set Model name = vertical
+  subsection Vertical
+    set Magnitude = 9.81
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 4
+  set Strategy = temperature
+  set Refinement fraction = 0.3
+  set Coarsening fraction = 0.03
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, temperature statistics, heat flux statistics
+  subsection Visualization
+    set Output format = vtu
+    set Time between graphical output = 1e5
+  end
+end
+
+set End time = 1e6
+set Use years in output instead of seconds = true
+set Nonlinear solver scheme = single Advection, iterated Stokes
+set Max nonlinear iterations = 10
+set Nonlinear solver tolerance = 1e-5
+set CFL number = 0.5
+set Timing output frequency = 1000
+set Include melt transport = false
+set Include chemical reactions = false
+set Include free surface = false
+set Include particles = false
+set Include strain localization = false
+set Include adiabatic heating = true
+set Include shear heating = true
+set Include latent heat = false
+set Include radiogenic heating = true
+set Include phase transitions = false
+set Include compositional field = false
+set Include melt migration = false
+set Include melt freezing = false
+set Include melt segregation = false
+set Include melt percolation = false
+set Include melt extraction = false
+set Include melt focusing = false
+set Include melt channelization = false
+set Include melt reactive transport = false
+set Include melt reactive infiltration = false
+set Include melt reactive channelization = false
+set Include melt reactive focusing = false
+set Include melt reactive extraction = false
+set Include melt reactive segregation = false
+set Include melt reactive percolation = false
+set Include melt reactive migration = false
+set Include melt reactive freezing = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating = false
+set Include melt reactive radiogenic heating = false
+set Include melt reactive phase transitions = false
+set Include melt reactive compositional field = false
+set Include melt reactive melt transport = false
+set Include melt reactive chemical reactions = false
+set Include melt reactive free surface = false
+set Include melt reactive particles = false
+set Include melt reactive strain localization = false
+set Include melt reactive latent heat = false
+set Include melt reactive adiabatic heating = false
+set Include melt reactive shear heating shear heating shear heating shear heating shear heating shear heating shear heating shear heating shear heating shear heating shear heating shear heating shear heating shear heating

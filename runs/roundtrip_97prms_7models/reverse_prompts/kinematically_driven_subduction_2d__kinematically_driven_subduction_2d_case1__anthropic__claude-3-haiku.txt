@@ -1,0 +1,30 @@
+This ASPECT parameter file models oceanic subduction in a 2D box geometry of 3000 x 670 km.
+
+Key features:
+
+Geometry:
+- 2D box domain
+- 3000 km x 670 km extents
+
+Boundary conditions:
+- Fixed temperature on bottom, top, and right boundaries
+- Prescribed velocity inflow on the right boundary, with outflow underneath
+- Fixed composition on the right boundary
+
+Material model:
+- Multicomponent material model
+- Overriding and subducting plates have different compositions
+- Includes bulk oceanic composition, serpentinized harzburgite, and thermal layers
+
+Mesh refinement:
+- Initial global refinement of 6 levels
+- Additional adaptive refinement up to 4 more levels
+- Minimum refinement level of 6
+- Refinement based on minimum function and viscosity
+
+Postprocessing:
+- Visualization of material properties, strain rate, and error indicator
+- Velocity, heating, and viscous dissipation statistics
+- Trench location tracking based on composition
+
+This setup is designed to model the key features of oceanic subduction, including the weak zone between the subducting and overriding plates, and requires high resolution to capture the dynamics accurately.

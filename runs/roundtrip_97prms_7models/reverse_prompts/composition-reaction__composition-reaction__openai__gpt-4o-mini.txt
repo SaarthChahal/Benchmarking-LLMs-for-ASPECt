@@ -1,0 +1,16 @@
+Generate an ASPECT parameter file for a 2D convection model in a rectangular box with dimensions 2x1. The model should include the following features:
+
+1. **Geometry**: Use a box geometry model with X extent set to 2 and Y extent set to 1.
+2. **Compositional Fields**: Include 2 compositional fields.
+3. **Boundary Conditions**:
+   - **Temperature**: Fix the temperature at the bottom to 1 and at the top to 0, using fixed temperature boundary indicators for the bottom and top.
+   - **Velocity**: Prescribe a temporally variable velocity along the top boundary using a function. The tangential velocity boundary indicators should be set for the left, right, and bottom boundaries.
+4. **Gravity**: Implement a vertical gravity model.
+5. **Initial Conditions**:
+   - **Temperature**: Set an initial temperature model using a function that defines a vertical gradient.
+   - **Composition**: Set an initial composition model using a function that differentiates between two fields based on depth.
+6. **Material Model**: Use a composition reaction model with specified thermal conductivity, thermal expansion coefficient, viscosity, density differentials for the compositional fields, and reaction depth.
+7. **Mesh Refinement**: Set initial adaptive refinement to 0, initial global refinement to 5, and time steps between mesh refinements to 0.
+8. **Postprocessing**: Include visualization, temperature statistics, and heat flux statistics as postprocessors, with graphical output every 0.1 time units and material properties such as density.
+
+Ensure the output directory is set to "output-composition-reaction" and the simulation runs from time 0 to 20.

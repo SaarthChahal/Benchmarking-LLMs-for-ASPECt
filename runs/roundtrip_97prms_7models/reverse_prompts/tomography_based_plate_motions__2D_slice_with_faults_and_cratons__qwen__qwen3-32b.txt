@@ -1,0 +1,19 @@
+Generate a 2D spherical shell ASPECT model for mantle flow driven by observed heterogeneity, using WorldBuilder to define plate boundaries and cratons. The model should include the following features:
+
+- **Geometry**: Spherical shell with inner radius 3481 km and outer radius 6371 km.
+- **Dimension**: 2D.
+- **Time**: Instantaneous (start and end time both set to 0), with output in years.
+- **Output**: Save results in the directory "2D-slice-with-faults-cratons" using VTK format.
+- **Mesh Refinement**: Initial global refinement of 4, adaptive refinement of 1, with a minimum refinement function that refines to level 5 in the top 350 km and level 4 below.
+- **Compositional Fields**: 6 fields (grain_size, Vp, Vs, vs_anomaly, faults, continents), all static.
+- **Initial Composition**: Defined by an ASCII data file and WorldBuilder for faults and continents.
+- **Boundary Velocity**: Tangential velocity at the bottom and top boundaries.
+- **Nullspace Removal**: Remove net surface rotation to simulate a no-net-rotation frame.
+- **Boundary Temperature**: Fixed temperatures at top (273 K) and bottom (3700 K).
+- **Initial Temperature**: Defined by an ASCII data file and an adiabatic boundary model.
+- **Temperature Field**: Prescribed field (no time evolution).
+- **Heating**: Include adiabatic and shear heating.
+- **Gravity**: Defined by an ASCII data model.
+- **Material Model**: "Tomography based plate motions" model with diffusion and dislocation creep rheology, phase transitions at 410 km, 520 km, and 660 km, and depth-dependent scaling for density and temperature. Include faults and cratons with specified viscosities.
+- **Formulation**: Use reference density profile for mass conservation.
+- **Postprocessing**: Include boundary velocity residual statistics, velocity boundary statistics, visualization (adiabat, material properties, gravity, nonadiabatic temperature, heat flux map, strain rate, boundary velocity residual, named additional outputs), heat flux statistics, and depth average.

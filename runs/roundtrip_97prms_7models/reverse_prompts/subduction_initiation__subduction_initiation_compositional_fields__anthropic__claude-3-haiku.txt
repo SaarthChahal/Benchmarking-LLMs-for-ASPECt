@@ -1,0 +1,11 @@
+Here is a concise natural-language prompt that could be used to regenerate the same ASPECT model based on the provided source .prm file:
+
+This is a 2D subduction initiation model with a layered material structure. The domain is a rectangular box with a depth of 180 km and a width of 300 km. 
+
+The material model is a multicomponent model with five materials: left asthenosphere, right asthenosphere, left lithosphere, right lithosphere, and water. The materials have varying densities (3200, 3200, 3300, 3300, 1030 kg/m^3) and viscosities (1e21, 1e21, 1e22, 1e22, 1e18 Pa*s).
+
+The initial composition is defined using a piecewise function that creates four distinct compositional regions in the domain. 
+
+Boundary conditions include free slip on all sides. Postprocessing outputs include visualization of material properties and strain rate, as well as statistics on velocity, composition, pressure, and materials.
+
+The model is set up to run for a specified time period, with output generated at regular intervals. It uses the ASPECT solver with default numerical parameters.

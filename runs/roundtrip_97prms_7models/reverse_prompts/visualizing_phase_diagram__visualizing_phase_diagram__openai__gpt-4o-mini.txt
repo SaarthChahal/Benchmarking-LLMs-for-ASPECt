@@ -1,0 +1,7 @@
+Generate an ASPECT parameter file for a 2D box geometry model with specific boundary conditions and a visco-plastic material model. The model should have a CFL number of 1.0, an end time of 0, and an adiabatic surface temperature of 1673.0. The geometry should consist of 50 repetitions in both x and y directions, with extents of 800,000 meters in both dimensions. 
+
+Set the mesh refinement to have no initial adaptive or global refinement, and no time steps between mesh refinement. Use a vertical gravity model with a magnitude of 10.0. The temperature boundary conditions should fix the left boundary at 273 K and the right boundary at 2273 K. The initial temperature should be defined as a function of x and y, with a linear gradient from left to right.
+
+Include a compositional field named "spharz" with one field method. The material model should be visco-plastic with a reference temperature of 273 K, a maximum viscosity of 1e24, and defined phase transition depths, widths, temperatures, and Clapeyron slopes for both "background" and "spharz". Set densities to a constant value of 3300.0 and thermal expansivity to 0.0. 
+
+The boundary velocity model should include tangential velocity indicators for all sides (top, bottom, left, right). Finally, set up postprocessing to visualize material properties, outputting in VTU format with specified variables for density, thermal expansivity, and specific heat.

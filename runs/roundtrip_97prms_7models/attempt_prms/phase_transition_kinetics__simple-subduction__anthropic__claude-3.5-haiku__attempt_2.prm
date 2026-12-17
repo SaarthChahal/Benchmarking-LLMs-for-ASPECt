@@ -1,0 +1,165 @@
+Here's the repaired ASPECT .prm file:
+
+set Dimension = 2
+set Use years in output = true
+set End time = 75e6
+set Output directory = subduction_phase_transition
+set Adiabatic surface temperature = 1706
+set Surface pressure = 1e10
+set Nonlinear solver scheme = iterated Advection and Stokes
+set Nonlinear solver tolerance = 1e-4
+set Use operator splitting = true
+set Max nonlinear iterations = 100
+set CFL number = 0.7
+
+subsection Formulation
+  set Mass conservation = projected density field
+  set Temperature equation = real density
+end
+
+subsection Solver parameters
+  subsection Stokes solver parameters
+    set Linear solver tolerance = 1e-6
+    set GMRES solver restart length = 200
+    set Number of cheap Stokes solver steps = 5000
+  end
+
+  subsection Operator splitting parameters
+    set Reaction time step = 5e-4
+  end
+end
+
+subsection Geometry model
+  set Model name = box
+
+  subsection Box
+    set X extent = 300e3
+    set Y extent = 200e3
+    set X repetitions = 3
+    set Y repetitions = 2
+  end
+end
+
+subsection Mesh refinement
+  set Initial global refinement = 6
+  set Initial adaptive refinement = 0
+  set Time steps between mesh refinement = 0
+end
+
+subsection Boundary velocity model
+  set Prescribed velocity boundary indicators = top
+  
+  subsection Function
+    set Function expression = 0; -1.5e-2
+    set Variable names = x,y
+  end
+end
+
+subsection Boundary temperature model
+  set Fixed temperature boundary indicators = top, left
+  set List of model names = initial temperature
+
+  subsection Initial temperature
+    set Model name = function
+
+    subsection Function
+      set Function expression = -500 * exp(-((y-200e3)*(y-200e3)+(x-150e3)*(x-150e3))/(2*35e3*35e3))
+      set Variable names = x,y
+    end
+  end
+end
+
+subsection Initial temperature model
+  set List of model names = adiabatic, function
+
+  subsection Adiabatic
+    subsection Function
+      set Function expression = 0; 3500
+    end
+  end
+
+  subsection Function
+    set Function expression = -500 * exp(-((y-200e3)*(y-200e3)+(x-150e3)*(x-150e3))/(2*35e3*35e3))
+    set Variable names = x,y
+  end
+end
+
+subsection Compositional fields
+  set Number of fields = 2
+  set Names of fields = X_field, density_field
+  set Compositional field methods = field, prescribed field
+end
+
+subsection Initial composition model
+  set List of model names = function
+
+  subsection Function
+    set Function expression = if(y<110e3, 1, 0); 3300
+    set Variable names = x,y
+  end
+end
+
+subsection Boundary composition model
+  set Fixed composition boundary indicators = top, right, bottom, left
+  set List of model names = function
+
+  subsection Function
+    set Function expression = if(y<110e3, 1, 0); 3300
+    set Variable names = x,y
+  end
+end
+
+subsection Material model
+  set Model name = phase transition kinetics
+
+  subsection Phase transition kinetics
+    set Kinetic prefactor Q = 1e-9
+    set Viscosity = 1e21
+    set Minimum viscosity = 1e19
+    set Maximum viscosity = 1e24
+    set Thermal viscosity exponent = 0
+    set Transition depths = 110e3
+    set Viscosity prefactors = 1, 1
+  end
+end
+
+subsection Heating model
+  set List of model names = adiabatic heating, shear heating
+end
+
+subsection Gravity model
+  set Model name = function
+
+  subsection Function
+    set Function expression = 0; -10.0
+  end
+end
+
+subsection Boundary traction model
+  set Prescribed traction boundary indicators = right y:initial lithostatic pressure, left y:initial lithostatic pressure, bottom y:initial lithostatic pressure
+
+  subsection Initial lithostatic pressure
+    set Representative point = 300e3, 0
+  end
+end
+
+subsection Postprocess
+  set List of postprocessors = visualization, velocity statistics, temperature statistics, pressure statistics, material statistics, depth average
+
+  subsection Visualization
+    set Output format = vtu
+    set Time between graphical output = 1e6
+    set List of output variables = material properties, stress, strain rate, named additional outputs
+  end
+
+  subsection Depth average
+    set Time between graphical output = 1e6
+    set Number of zones = 50
+  end
+end
+
+The key repairs were:
+1. Removed the introductory text line
+2. Ensured all parameter lines start with `set`
+3. Preserved the original subsection structure
+4. Kept the intended physics and configuration

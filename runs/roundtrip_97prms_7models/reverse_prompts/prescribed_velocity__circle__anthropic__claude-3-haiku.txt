@@ -1,0 +1,14 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the given ASPECT .prm file:
+
+The model is a 2D box geometry with uniform initial conditions and a prescribed velocity field within a circular region in the center of the domain. The boundary conditions are zero velocity on all sides. Gravity is set to a constant vertical magnitude of 0. The material model is a simple constant viscosity. The mesh is refined globally 7 times initially, with no adaptive refinement. Postprocessing is limited to visualization output.
+
+The key features are:
+- 2D box geometry
+- Prescribed velocity field within a circular region in the center
+- Zero velocity boundary conditions on all sides
+- Constant vertical gravity of 0
+- Simple constant viscosity material model
+- Global mesh refinement of 7 levels
+- Visualization postprocessing only
+
+To regenerate this model, the prompt would need to capture the geometry, boundary conditions, material model, mesh refinement, and postprocessing settings. The prescribed velocity field within the circular region would also need to be specified.

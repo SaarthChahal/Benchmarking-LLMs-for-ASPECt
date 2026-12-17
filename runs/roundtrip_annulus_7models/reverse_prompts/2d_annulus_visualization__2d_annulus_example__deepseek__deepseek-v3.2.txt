@@ -1,0 +1,18 @@
+Generate a 2D spherical shell convection model in ASPECT with the following specifications:
+
+- **Geometry**: 2D spherical shell with inner radius 3481000 m and outer radius 6371000 m.
+- **Formulation**: Boussinesq approximation.
+- **Material Model**: Simple model with reference density 4000 kg/m³, reference specific heat 1250 J/(kg·K), reference temperature 0 K, thermal conductivity 4.0 W/(m·K), thermal expansion coefficient 3e-5 1/K, and viscosity 1e23 Pa·s.
+- **Boundary Conditions**:
+  - Temperature: Fixed temperatures on boundaries `bottom` and `top` using the `spherical constant` model with inner temperature 2000 K and outer temperature 0 K.
+  - Velocity: Tangential free-slip on boundaries `bottom` and `top`.
+- **Initial Conditions**: Initial temperature defined by a function in spherical coordinates (`r`, `phi`): `1600 + 10*sin(10*phi)` K.
+- **Gravity**: Radial constant gravity with magnitude 10.0 m/s².
+- **Mesh Refinement**: Initial global refinement level 4, no adaptive refinement.
+- **Postprocessing**: Include velocity statistics and visualization output every 5 time steps.
+- **Termination**: End after 100 time steps.
+- **Units**: Use years instead of seconds for time.
+- **Pressure Normalization**: Surface pressure normalization with surface pressure 0 Pa.
+- **Timestepping**: Use conduction-based timestep.
+
+Preserve the boundary indicator names `bottom` and `top` for the spherical shell geometry.

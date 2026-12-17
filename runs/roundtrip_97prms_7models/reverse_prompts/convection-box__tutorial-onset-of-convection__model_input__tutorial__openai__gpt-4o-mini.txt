@@ -1,0 +1,10 @@
+Generate an ASPECT parameter file with the following specifications:
+
+1. **Geometry**: Set the dimension to 2 and use a box geometry model with extents of X = 4.2e6 and Y = 3e6.
+2. **Global Settings**: Use years instead of seconds, set the end time to 1.00e10, and specify the output directory as "output-tutorial".
+3. **Mesh Refinement**: Set the initial global refinement to 3, initial adaptive refinement to 0, and time steps between mesh refinement to 0.
+4. **Gravity Model**: Use a vertical gravity model with a magnitude of 9.81.
+5. **Material Model**: Use a simple material model with a viscosity of 5.099e23.
+6. **Initial Temperature Model**: Set the model to function, with variable names x and y. Define function constants as p=-0.01, L=4.2e6, D=3e6, pi=3.1415926536, k=1, T_top=273, T_bottom=3600, and the function expression as T_top + (T_bottom-T_top)*(1-(y/D) - p*cos(k*pi*x/L)*sin(pi*y/D)).
+7. **Boundary Conditions**: For the boundary velocity model, set tangential velocity boundary indicators to left, right, bottom, and top. For the boundary temperature model, set fixed temperature boundary indicators to 2 and 3, and use the box model with bottom temperature 3600 and top temperature 273.
+8. **Postprocessing**: Include postprocessors for velocity statistics, temperature statistics, heat flux statistics, visualization, particles, and basic statistics. Set the time between graphical output to 1e7 and output format to vtu. For particles, set the time between data output to 1e7 and data output format to vtu, and generate 1000 random uniform particles.

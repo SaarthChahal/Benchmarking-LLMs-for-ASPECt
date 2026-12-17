@@ -1,0 +1,18 @@
+Generate an ASPECT parameter file for a 3D spherical chunk model that uses the output from the global convection cookbook `initial-condition-S20RTS`. The model applies velocity as boundary conditions using the Python script `contrib/python/scripts/extract_local_velocity.py`. The output directory should be set to `output-chunk-global-S20RTS`. 
+
+The boundary conditions include a free slip boundary on the surface, prescribed velocities on the four lateral boundaries (south, west, east, north) sourced from ASCII data, and an open basal boundary to improve convergence. 
+
+Include the following subsections:
+1. **Boundary velocity model**:
+   - Set `Tangential velocity boundary indicators` to `outer`.
+   - Set `Prescribed velocity boundary indicators` to `south:ascii data, west:ascii data, east:ascii data, north:ascii data`.
+   - Include a child subsection `Ascii data model` with:
+     - `Data directory` set to `$ASPECT_SOURCE_DIR/contrib/python/scripts/regional_velocity_files/`.
+     - `Data file name` set to `chunk_3d_%s.%d.txt`.
+
+2. **Boundary traction model**:
+   - Set `Prescribed traction boundary indicators` to `inner: initial lithostatic pressure`.
+   - Include a child subsection `Initial lithostatic pressure` with:
+     - `Representative point` set to `6370e3, 210, -20`.
+
+Ensure to include the necessary include statement for the free slip boundaries from `free_slip_boundaries.prm`.

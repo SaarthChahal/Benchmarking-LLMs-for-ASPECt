@@ -1,0 +1,12 @@
+Generate a 2D convection box model using the Boussinesq approximation with the following specifications:
+
+- **Geometry**: A box with X extent of 9.424777e6 meters and Y extent of 3e6 meters, divided into 3 X repetitions and 1 Y repetition.
+- **Time**: Use years as the time unit, with a simulation end step of 100 and conduction-based timestepping.
+- **Initial Temperature**: A function-based model with the expression `2500 * (1.0 - z/H) - p * cos(k*pi*x/L) * sin(pi*z/H)`, where `p=1`, `L=9.424777e6`, `H=3.0e6`, `pi=3.1415926536`, and `k=2`.
+- **Boundary Temperature**: Fixed temperatures at the bottom (2500 K) and top/left/right (0 K).
+- **Boundary Velocity**: Tangential velocity conditions on the left, right, bottom, and top boundaries.
+- **Gravity**: A vertical gravity model with a magnitude of 10.0 m/s².
+- **Material Model**: A simple model with reference density 4000 kg/m³, reference specific heat 1250 J/(kg·K), thermal conductivity 4.0 W/(m·K), thermal expansion coefficient 3e-5 1/K, and viscosity 1e23 Pa·s.
+- **Mesh Refinement**: Initial global refinement of 4, no adaptive refinement, and no mesh refinement during the simulation.
+- **Postprocessing**: Include velocity statistics and visualization output every 5 time steps.
+- **Pressure Normalization**: Use surface pressure normalization with a surface pressure of 0 Pa.

@@ -1,0 +1,27 @@
+This ASPECT parameter file describes a 2D box geometry model with the following key features:
+
+Geometry:
+- 2D box domain with X extent of 0.9142 and Y extent of 1.0
+
+Material Model:
+- Simple material model with reference density of 1010, constant viscosity of 1e2, and thermal expansion coefficient of 0
+- Density differential of -10 for the single compositional field
+
+Boundary Conditions:
+- Tangential velocity on left and right boundaries
+- Zero velocity on bottom and top boundaries
+
+Initial Conditions:
+- Initial temperature is constant 0
+- Initial composition is a smooth function of x and z, with a tanh profile
+
+Mesh Refinement:
+- Initial global refinement of 7
+- Refinement based on composition field
+- Coarsening fraction of 0.05, refinement fraction of 0.3
+
+Postprocessing:
+- Visualization output in VTU format every 100 time steps
+- Velocity and composition statistics
+
+This setup appears to be a 2D box convection model driven by a single compositional field, without any thermal effects. The smooth initial composition profile is meant to be an alternative to the discontinuous initial conditions used in the standard van Keken benchmark.

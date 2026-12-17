@@ -1,0 +1,13 @@
+Here is a concise but complete natural-language prompt that could be used to regenerate the given ASPECT model:
+
+This is a 2D plume model in a spherical chunk geometry, based on the setup from Kellogg & King (1997). The key features are:
+
+- 2D Cartesian geometry with a chunk-shaped domain defined by an inner and outer radius, and a longitude range
+- Visco-plastic material model with a reference temperature of 273 K, limited viscosity range, and isoviscous diffusion creep parameters
+- Fixed temperature boundary conditions, with 273 K at the top and 3273 K or 2773 K at the bottom depending on latitude
+- Constant 1023 K initial temperature
+- Radial constant gravity model with 9.81 m/s^2 magnitude
+- Initial global mesh refinement of 5 levels, no adaptive refinement
+- Postprocessing for visualization, velocity statistics, and temperature statistics
+
+The model is set to run for 200 billion years using an iterated Advection and Stokes nonlinear solver scheme.

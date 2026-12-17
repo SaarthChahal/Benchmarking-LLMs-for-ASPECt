@@ -1,0 +1,33 @@
+Here's a concise prompt to regenerate this inner core convection model:
+
+Generate a 3D spherical ASPECT model for inner core convection with the following key characteristics:
+
+Physics:
+- Non-dimensional thermal convection in a spherical inner core domain
+- Constant material properties except temperature-dependent density
+- Radiogenic heating rate of 6
+- Phase change resistance at inner core boundary
+- Gravity model with linear radial profile
+
+Geometry:
+- 3D sphere with radius 1
+- Non-dimensional setup
+- Time scale in seconds (not years)
+- Simulation duration of 1.5 billion seconds
+
+Boundary Conditions:
+- Zero traction at surface boundary
+- Fixed temperature at surface (0 at outer, 0.1 at inner)
+- Initial temperature with spherical hexagonal perturbation
+
+Numerical Setup:
+- Initial global mesh refinement of 3
+- Adaptive refinement strategy based on depth
+- Block AMG Stokes solver
+- Visualization and statistics postprocessors
+- Output variables include strain rate, gravity, material properties, heating
+
+Special Requirements:
+- Use custom shared library for inner core material model
+- Implement phase change resistance function
+- Postprocess with detailed material and velocity statistics

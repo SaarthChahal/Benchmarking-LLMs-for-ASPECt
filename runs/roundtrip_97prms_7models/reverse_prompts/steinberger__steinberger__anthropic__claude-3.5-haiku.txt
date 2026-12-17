@@ -1,0 +1,45 @@
+Here's a concise reverse-engineered prompt for regenerating this ASPECT model:
+
+Create a 2D spherical shell convection model with the following key characteristics:
+
+Geometry:
+- 2D spherical shell geometry
+- Quarter shell with 90-degree opening angle
+- Inner radius 3,481,000 m
+- Outer radius 6,371,000 m
+- Phi-periodic side boundaries
+
+Physics:
+- Compressible thermal convection
+- Steinberger material model with complex viscosity variations
+- Adiabatic heating and shear heating included
+- Projected density field formulation
+- Nonlinear solver with iterated Advection and Stokes scheme
+
+Boundary Conditions:
+- Free slip top and bottom boundaries
+- Fixed temperature boundaries
+- Top boundary temperature: 273 K
+- Bottom boundary temperature: 3,773 K
+- Net rotation nullspace removal
+
+Initial Conditions:
+- Adiabatic temperature profile
+- Harmonic temperature perturbation to initiate convection
+- Boundary layer ages of 100 million years
+
+Numerical Setup:
+- Initial global mesh refinement of 5
+- Adaptive refinement near boundaries and temperature variations
+- Mesh refinement strategy targeting transition zones
+- GMRES solver with extended restart length
+- Checkpoint every 10 time steps
+
+Simulation Parameters:
+- Total simulation time: 300 million years
+- Adiabatic surface temperature: 1,613 K
+- Nonlinear solver tolerance: 1e-3
+
+Postprocessing:
+- Visualization output
+- Velocity, temperature, and heat flux statistics

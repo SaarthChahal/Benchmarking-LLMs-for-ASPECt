@@ -1,0 +1,9 @@
+Here is a concise but complete natural-language prompt that another model could use to regenerate the same ASPECT model:
+
+This is a 2D spherical shell model of instantaneous mantle flow, using observed mantle heterogeneity and plate boundary constraints to drive the flow. The geometry is a full spherical shell with an inner radius of 3481 km and an outer radius of 6371 km. Adaptive mesh refinement is used to better resolve the plate boundaries and near-surface heterogeneity.
+
+The model uses a tomography-based material model with depth-dependent viscosity, density, and thermal expansivity profiles. It includes compositional fields for grain size, seismic velocities, fault zones, and continental regions. Plate boundaries and cratons are defined using the WorldBuilder plugin.
+
+Boundary conditions include fixed temperatures at the top (273 K) and bottom (3700 K), and tangential velocity boundary conditions at the top and bottom. The initial temperature field is prescribed from an ASCII data file, with the adiabatic gradient computed using a reference profile.
+
+The model uses a matrix-free solver with a geometric multigrid preconditioner to reduce memory usage. Postprocessing includes visualization of fields like adiabat, heat flux, and boundary velocity residuals.

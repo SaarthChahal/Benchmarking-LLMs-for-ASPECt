@@ -1,0 +1,19 @@
+This ASPECT parameter file sets up a 3D spherical chunk model that uses velocity boundary conditions extracted from a global convection model (the "initial-condition-S20RTS" cookbook). The key features of this model are:
+
+Geometry:
+- 3D spherical chunk geometry
+
+Boundary Conditions:
+- Free-slip boundary condition on the surface
+- Prescribed velocities from the global convection model on the four lateral boundaries
+- Open boundary condition on the basal boundary to allow for mass conservation
+
+Velocity Boundary Conditions:
+- The prescribed velocities are read from ASCII data files in the "regional_velocity_files/" directory
+- The file naming convention is "chunk_3d_%s.%d.txt" where %s is the boundary name and %d is the time step
+
+Other Settings:
+- The basal boundary has an initial lithostatic pressure condition
+- Output is written to the "output-chunk-global-S20RTS" directory
+
+This setup allows the regional 3D spherical chunk model to utilize the velocity field from a global convection model as boundary conditions, while maintaining an open basal boundary to improve convergence. The use of ASCII data files for the velocity boundary conditions provides flexibility in applying the global model results.

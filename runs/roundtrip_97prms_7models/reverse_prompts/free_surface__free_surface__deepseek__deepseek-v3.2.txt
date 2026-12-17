@@ -1,0 +1,14 @@
+Generate a 2D free surface convection model in a box domain (500 km x 200 km) with a rising hot blob. Use the following setup:
+
+- **Geometry**: Box model with extents 500 km in x-direction and 200 km in y-direction, subdivided into 5x2 cells initially.
+- **Formulation**: Free surface enabled on the top boundary with stabilization parameter theta = 0.5. Pressure normalization is disabled.
+- **Material Model**: Simpler model with reference density 3300 kg/m³, specific heat 1250 J/(kg·K), thermal conductivity 1 W/(m·K), thermal expansion coefficient 4e-5 K⁻¹, viscosity 1e20 Pa·s, and reference temperature 0°C.
+- **Boundary Conditions**:
+  - Temperature: Fixed at 0°C on all boundaries (left, right, bottom, top).
+  - Velocity: Free-slip (tangential velocity) on left, right, and bottom boundaries; top boundary is a free surface with zero stress.
+- **Initial Conditions**: A spherical hot blob of radius 25 km centered at (250 km, 100 km) with a temperature anomaly of 200°C above background.
+- **Gravity**: Vertical downward gravity with magnitude 10 m/s².
+- **Time Stepping**: Use years as time units. End time is 20 million years. Limit initial time step to 1000 years, allow maximum 30% increase per step, and use CFL number 1.0.
+- **Mesh Refinement**: Initial global refinement level 5, no adaptive refinement, refinement strategy based on temperature.
+- **Postprocessing**: Include visualization output every 1 million years, velocity statistics, and topography postprocessor to track min/max surface topography.
+- **Output Directory**: Set to "output-free_surface".
