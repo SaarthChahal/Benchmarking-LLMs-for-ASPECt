@@ -76,16 +76,11 @@ root `examples/` directory. Only explicit context paths enter supplied runs.
 `run_aspect_validation.ps1 -PrmDirectory <directory>` executes each `.prm` in a
 directory through WSL Docker; `-Backend docker` selects native Docker. Inputs
 control output directories, so separate simulations to avoid overwriting output.
-The `run_selected_aspect.ps1` and `run_aspect_comparison_*.ps1` scripts reproduce
-historical selections and expect the matching regenerated files in `runs/`.
-The remaining-output and repair scripts require an explicit `-BatchRoot`.
-The repair script applies case-specific edits, including replacing one input;
-it is an archival recovery tool, not part of LLM generation or evaluation.
 
-Poster generation is optional: install `latest/requirements-poster.txt`, provide
-Chrome/Chromium, and run `python latest/generate_research_poster_png.py`.
-It overwrites `latest/research_poster.png`. Poster/blog/experiment notes are
-historical material and are not added to explicitly configured model context.
+Publication cleanup removes historical recovery scripts and presentation drafts.
+The larger configs also omit the obsolete metric explainer from model context.
+For exact historical prompt reproduction, use the saved context manifest and
+artifacts for that run; the current context bundle has changed.
 
 Upstream: [ASPECT user documentation](https://aspect-documentation.readthedocs.io/en/stable/user/index.html)
 and [ASPECT source](https://github.com/geodynamics/aspect).
