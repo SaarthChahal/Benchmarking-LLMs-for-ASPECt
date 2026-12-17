@@ -215,6 +215,10 @@ If both scores are zero:
 physics_retention = 1
 ```
 
+This convention expresses equality of the two heuristic scores; two zero scores
+do not establish physical validity. If a PPS score is unavailable, the current
+implementation reports `physics_retention = 0` and `pps_delta = null`.
+
 Trend meaning:
 
 - higher is better

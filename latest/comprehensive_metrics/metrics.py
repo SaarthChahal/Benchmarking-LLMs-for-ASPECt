@@ -188,7 +188,7 @@ def regenerated_prm_metrics(baseline_prm: Path, regenerated_prm: Path) -> dict[s
         physics_retention = 0.0
         pps_delta = None
     else:
-        denom = max(abs(baseline_pps), abs(regenerated_pps), 1e-9)
+        denom = max(abs(baseline_pps), abs(regenerated_pps))
         physics_retention = 1.0 if denom == 0 else min(abs(baseline_pps), abs(regenerated_pps)) / denom
         pps_delta = round(regenerated_pps - baseline_pps, 4)
 

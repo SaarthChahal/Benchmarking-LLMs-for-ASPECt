@@ -29,5 +29,8 @@ Use cookbook examples when:
 
 Local project note:
 
-- you already have many source files under `F1/source_prm_dataset/files/`
-- those files should eventually be linked or mirrored here by category
+- the repository contains 97 source inputs under `source_prm_dataset/files/`
+  (relative to the repository root)
+- these form a source corpus; some need upstream includes, data, or plugins
+- see [dataset availability](../../source_prm_dataset/README.md) and the
+  [runnable annulus example](../../examples/annulus/README.md)

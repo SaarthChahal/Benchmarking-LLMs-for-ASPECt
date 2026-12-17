@@ -1,45 +1,54 @@
-# Source PRM Dataset
+# Source PRM dataset
 
-This folder contains the real baseline `.prm` inputs used by the refactored `F1` study.
+This directory contains ASPECT parameter files used as source inputs for the
+roundtrip workflow: source `.prm` -> reverse prompt -> regenerated `.prm`.
 
-The study now assumes:
+## What is included
 
-1. start from a real source ASPECT `.prm`
-2. reverse-engineer it into a prompt
-3. regenerate a new `.prm`
-4. compare source `.prm` vs regenerated `.prm`
-5. optionally compare actual ASPECT run behavior
+| Path | Contents |
+| --- | --- |
+| `files/` | 97 cookbook-derived source parameter files used by the supplied configs |
+| `catalog.csv` | 97 metadata rows corresponding to those bundled files |
+| `catalog_full.csv` | Historical metadata for a broader 1,700-input source pool; the full pool is not bundled |
+| Top-level `.prm` files | 12 convenience copies of inputs also present under `files/` |
 
-## Source Pools
+There is no `all_files/` directory in this repository. References to it in
+`catalog_full.csv` describe the original study workspace, not available local
+inputs. The broader catalog is retained as historical metadata.
 
-Two pools are available:
+`catalog.csv` contains `prompt_id`, `category`, `source_hint`, `file_path`, and
+`original_source`. The broader catalog additionally includes `source_type` and
+`relative_path`. Original absolute Windows paths are provenance records; use the
+matching filename under `files/` for the bundled inputs. The current evaluator
+matches that catalog metadata by filename across platforms.
 
-- `files/`
-  Cookbook-focused copied `.prm` set.
+## Source corpus versus runnable cases
 
-- `all_files/`
-  Much larger official ASPECT `.prm` pool gathered from cookbooks, benchmarks, and tests.
+The 97 files are a source corpus for generation experiments, not a guaranteed
+standalone runnable benchmark suite. Some depend on other cookbook files,
+external data, restart files, or compiled ASPECT plugins that are not bundled.
+There are 20 `include` directives across the corpus. For example:
 
-## Catalogs
+- `inclusions__ellipse_pure_shear.prm` includes `ellipse_ref.prm`; the copied
+  reference has the flattened name `inclusions__ellipse_ref.prm`.
+- `future__mantle_setup_restart.prm` includes `./mantle_setup_start.prm` and
+  requires the associated restart setup.
+- `vankeken_subduction__vankeken_corner_flow.prm` loads
+  `./plugin/libvankeken_subduction.so`, which is not included here.
+- Other files use `$ASPECT_SOURCE_DIR` to locate upstream cookbook inputs/data.
 
-Use:
+Before running a dependent case, obtain its supporting files/plugins from a
+matching ASPECT source tree and preserve or reconstruct the expected directory
+layout. The configuration metric parser does not expand `include` directives;
+use complete inputs when interpreting structural or physics scores. Selecting
+a file successfully with `--check-config` verifies input/context paths, not its
+ASPECT dependencies, compatibility, or convergence.
 
-- `catalog.csv`
-- `catalog_full.csv`
+For the supplied execution example, use
+[examples/annulus](../examples/annulus/README.md). It includes original and
+regenerated inputs plus recorded timestep-zero output from the pinned ASPECT
+image. This verifies initialization and the initial solve, not full-run
+convergence or physical equivalence.
 
-Main columns:
-
-- `prompt_id`
-- `source_type`
-- `category`
-- `source_hint`
-- `file_path`
-- `relative_path`
-- `original_source`
-
-## Notes
-
-- `catalog.csv` is the smaller cookbook-facing set.
-- `catalog_full.csv` is broader and includes many benchmark and test inputs.
-- The larger pool is useful for breadth, but not all entries are equally suitable as cheap, research-style benchmark cases.
-- Some files may depend on external assets or may be slow to run, so this dataset is a source pool, not yet a curated guaranteed-runnable subset.
+The inputs originate from the [ASPECT source repository](https://github.com/geodynamics/aspect).
+Preserve upstream notices when redistributing source examples.
